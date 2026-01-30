@@ -112,6 +112,7 @@ def process_single(args):
         graph_data = torch.load(graph_file)
         physical_features = graph_data['x']
         positions = graph_data['pos']
+        dna_backbone_pos = graph_data.get('dna_backbone_pos') # NEW
         num_atoms = physical_features.shape[0]
     except Exception as e:
         return f"error_load_graph: {e}"
@@ -119,6 +120,17 @@ def process_single(args):
     # Load ESM2
     # Try finding ESM2 file
     esm2_file = esm2_dir / f"{uniprot_id}_esm2.pt"
+    
+    # Enhanced matching for negative samples (which have complex names)
+    if not esm2_file.exists():
+        # Try matching any part of the stem to an existing ESM2 file
+        for part in parts:
+            candidate = esm2_dir / f"{part}_esm2.pt"
+            if candidate.exists():
+                esm2_file = candidate
+                uniprot_id = part # Update ID to match
+                break
+    
     # Also define protein structure file to look for
     protein_file = None
     
@@ -202,11 +214,22 @@ def process_single(args):
     
     # To ensure synchronization, we re-parse interface in exactly same way
     parser = PDBParser(QUIET=True)
-    struct_int = parser.get_structure('int', str(interface_pdb))
-    atoms_int = list(struct_int.get_atoms())
+    try:
+        struct_int = parser.get_structure('int', str(interface_pdb))
+    except Exception as e:
+        return f"error_parse_interface: {e}"
+        
+    all_atoms = list(struct_int.get_atoms())
+    # Identify heavy atoms (H often removed by APBS/PDB2PQR during feature extraction)
+    heavy_atoms = [a for a in all_atoms if a.element.strip().upper() != 'H' and not a.get_name().strip().startswith('H')]
     
-    if len(atoms_int) != num_atoms:
-        return f"error_atom_mismatch {len(atoms_int)} vs {num_atoms}"
+    if len(all_atoms) == num_atoms:
+        atoms_int = all_atoms
+    elif len(heavy_atoms) == num_atoms:
+        atoms_int = heavy_atoms
+    else:
+        # Final mismatch report
+        return f"error_atom_mismatch {len(all_atoms)}(all)/{len(heavy_atoms)}(heavy) vs {num_atoms}"
         
     res_esm_map = {} # (chain, resnum) -> embedding
     
@@ -267,6 +290,9 @@ def process_single(args):
         's_p': esm2_features, # Keeping separate just in case
         'sample_id': stem
     }
+    
+    if dna_backbone_pos is not None:
+        final_data['dna_backbone_pos'] = dna_backbone_pos
     
     torch.save(final_data, output_file)
     return 'success'

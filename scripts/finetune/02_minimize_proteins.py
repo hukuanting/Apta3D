@@ -1,21 +1,24 @@
-
 import os
 import argparse
 import logging
 from pathlib import Path
 from multiprocessing import Pool
 from tqdm import tqdm
-from openmm.app import PDBFile, ForceField, Simulation, HBonds
+from openmm.app import PDBFile, ForceField, Simulation, HBonds, NoCutoff
 from openmm import LangevinMiddleIntegrator, unit, Platform
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 def minimize_pdb(input_path, output_path):
+    if output_path.exists():
+        return True
+        
     try:
         pdb = PDBFile(str(input_path))
         forcefield = ForceField('amber14-all.xml', 'amber14/tip3pfb.xml')
-        system = forcefield.createSystem(pdb.topology, nonbondedMethod=unit.NoCutoff, constraints=HBonds)
+        # Fix: use NoCutoff imported from openmm.app
+        system = forcefield.createSystem(pdb.topology, nonbondedMethod=NoCutoff, constraints=HBonds)
         integrator = LangevinMiddleIntegrator(300*unit.kelvin, 1/unit.picosecond, 0.004*unit.picoseconds)
         
         try:

@@ -59,6 +59,13 @@ class InterfaceSelect(Select):
         res_id = residue.id
         return (chain_id, res_id) in self.interface_residues
 
+class DNASelect(Select):
+    """Selects DNA residues from a structure."""
+    def accept_residue(self, residue):
+        resname = residue.get_resname().strip().upper()
+        dna_resnames = {'DA', 'DT', 'DC', 'DG', 'DI', 'A', 'T', 'C', 'G', 'U'}
+        return resname in dna_resnames or (len(resname) == 2 and resname[0] == 'D' and resname[1] in 'ATCG')
+
 def get_interface_residues(structure, cutoff=10.0):
     dna_resnames = {'DA', 'DT', 'DC', 'DG', 'DI', 'A', 'T', 'C', 'G', 'U'}
     dna_atoms = []
@@ -236,6 +243,13 @@ def process_row(args):
             return {'sample_id': sample_id, 'status': 'no interface found in AF3'}
             
         io = PDBIO()
+        
+        # --- NEW: Save DNA Structure ---
+        dna_output_pdb = output_dir / f"{sample_id}_dna.pdb"
+        io.set_structure(complex_structure)
+        io.save(str(dna_output_pdb), DNASelect())
+        # ------------------------------
+        
         mapped_success = False
         
         # 3. Map to Minimized Protein (The actual structure used for features)

@@ -37,6 +37,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 from scripts.modeling.config import PretrainConfig, NUCLEIC_ACID_VOCAB
 from scripts.modeling.core_models import AptaGen3D, count_parameters
 from scripts.modeling.dataset import create_dataloader
+from scripts.modeling.pretrain_structural_losses import DNAStructureLoss
 
 # Setup logging
 logging.basicConfig(
@@ -266,8 +267,18 @@ class Trainer:
             eps=config.eps
         )
         
-        # Loss function with label smoothing
-        self.criterion = nn.CrossEntropyLoss(
+        # Multi-task loss: sequence + structure
+        self.criterion = DNAStructureLoss(
+            lambda_seq=config.lambda_seq_loss,
+            lambda_dist=config.lambda_structure_loss,
+            lambda_coord=config.lambda_coord_loss,
+            ignore_index=NUCLEIC_ACID_VOCAB['<pad>'],
+            use_distance_loss=config.use_structure_loss,
+            use_coord_loss=config.use_coord_loss
+        )
+        
+        # Legacy single-task loss (for backward compatibility)
+        self.seq_criterion = nn.CrossEntropyLoss(
             ignore_index=NUCLEIC_ACID_VOCAB['<pad>'],
             label_smoothing=config.label_smoothing
         )
@@ -373,7 +384,7 @@ class Trainer:
             return None
 
     def train_step(self, batch):
-        """Single training step with NaN-safe input validation."""
+        """Single training step with NaN-safe input validation and structure supervision."""
         # Move to device
         x = batch['x'].to(self.device)
         edge_index = batch['edge_index'].to(self.device)
@@ -381,6 +392,14 @@ class Trainer:
         dna_tokens = batch['dna_tokens'].to(self.device)
         dna_padding_mask = batch['dna_padding_mask'].to(self.device)
         edge_attr = batch['edge_attr'].to(self.device)
+        
+        # DNA structure data (if available)
+        dna_pos = batch.get('dna_pos', None)
+        has_dna_structure = batch.get('has_dna_structure', None)
+        if dna_pos is not None:
+            dna_pos = dna_pos.to(self.device)
+        if has_dna_structure is not None:
+            has_dna_structure = has_dna_structure.to(self.device)
 
         # Input validation: Skip batch if input contains NaN/Inf
         if torch.isnan(x).any() or torch.isinf(x).any():
@@ -400,26 +419,52 @@ class Trainer:
         target_tokens = dna_tokens[:, 1:]
         input_mask = dna_padding_mask[:, :-1]
         
-        # Forward (use device_type for new autocast API)
+        # Forward with structure prediction
         with autocast(device_type='cuda', enabled=self.use_amp):
-            logits = self.model(x, edge_index, batch_idx, input_tokens, edge_attr=edge_attr, tgt_padding_mask=input_mask)
+            logits, pred_pos = self.model(
+                x, edge_index, batch_idx, input_tokens, 
+                edge_attr=edge_attr, 
+                tgt_padding_mask=input_mask,
+                return_structure=True
+            )
             
             # Check model output for NaN (catch issues before loss)
             if torch.isnan(logits).any() or torch.isinf(logits).any():
                 logger.warning("NaN/Inf in model output! Skipping batch.")
                 return None
+            if torch.isnan(pred_pos).any() or torch.isinf(pred_pos).any():
+                logger.warning("NaN/Inf in predicted positions! Skipping batch.")
+                return None
             
-            # Loss computation in float32 for numerical stability
-            logits_flat = logits.reshape(-1, logits.size(-1)).float()
-            targets_flat = target_tokens.reshape(-1)
-            loss = self.criterion(logits_flat, targets_flat)
+            # Multi-task loss: sequence + structure
+            if dna_pos is not None and has_dna_structure is not None:
+                # Align target positions with input tokens (shift by 1 for teacher forcing)
+                target_pos = dna_pos[:, 1:]  # [B, L-1, 3] - align with logits
+                target_mask = input_mask  # [B, L-1]
+                
+                loss_dict = self.criterion(
+                    logits=logits,
+                    target_seq=target_tokens,
+                    pred_pos=pred_pos,
+                    target_pos=target_pos,
+                    has_structure=has_dna_structure,
+                    padding_mask=target_mask
+                )
+                loss = loss_dict['total_loss']
+            else:
+                # Fallback to sequence-only loss if no structure data
+                logits_flat = logits.reshape(-1, logits.size(-1)).float()
+                targets_flat = target_tokens.reshape(-1)
+                loss = self.seq_criterion(logits_flat, targets_flat)
+                loss_dict = {'total_loss': loss, 'seq_loss': loss, 'dist_loss': torch.tensor(0.0), 
+                           'coord_loss': torch.tensor(0.0), 'has_structure_samples': 0}
         
         # Check for NaN loss
         if torch.isnan(loss) or torch.isinf(loss):
             logger.warning(f"NaN/Inf loss detected! Skipping batch.")
             return None
         
-        return loss
+        return loss, loss_dict
 
     def train_epoch(self, train_loader, scheduler, epoch):
         """Train for one epoch with improved logging."""
@@ -435,12 +480,20 @@ class Trainer:
         for batch_idx, batch in enumerate(pbar):
             try:
                 # Forward and loss
-                loss = self.train_step(batch)
+                result = self.train_step(batch)
                 
                 # Skip NaN batches
-                if loss is None:
+                if result is None:
                     nan_count += 1
                     continue
+                
+                # Unpack result (loss or (loss, loss_dict))
+                if isinstance(result, tuple):
+                    loss, loss_dict = result
+                else:
+                    loss = result
+                    loss_dict = {'total_loss': loss, 'seq_loss': loss, 'dist_loss': torch.tensor(0.0), 
+                               'coord_loss': torch.tensor(0.0), 'has_structure_samples': 0}
                 
                 loss = loss / self.config.gradient_accumulation
                 
@@ -490,7 +543,17 @@ class Trainer:
                 # Progress bar with loss
                 avg_loss = total_loss / num_batches if num_batches > 0 else 0
                 lr = self.optimizer.param_groups[0]['lr']
-                pbar.set_postfix({'loss': f'{avg_loss:.4f}', 'lr': f'{lr:.2e}', 'nan': nan_count})
+                
+                # Add structure loss info if available
+                postfix = {'loss': f'{avg_loss:.4f}', 'lr': f'{lr:.2e}', 'nan': nan_count}
+                if 'seq_loss' in loss_dict:
+                    postfix['seq'] = f'{loss_dict["seq_loss"].item():.4f}'
+                if 'dist_loss' in loss_dict and loss_dict['dist_loss'].item() > 0:
+                    postfix['dist'] = f'{loss_dict["dist_loss"].item():.4f}'
+                if 'has_structure_samples' in loss_dict:
+                    postfix['struct'] = loss_dict['has_structure_samples']
+                
+                pbar.set_postfix(postfix)
                 
                 # Periodic logging (every log_every batches)
                 if (batch_idx + 1) % self.config.log_every == 0:
@@ -546,13 +609,42 @@ class Trainer:
             target_tokens = dna_tokens[:, 1:]
             input_mask = dna_padding_mask[:, :-1]
             
+            # DNA structure data (if available)
+            dna_pos = batch.get('dna_pos', None)
+            has_dna_structure = batch.get('has_dna_structure', None)
+            if dna_pos is not None:
+                dna_pos = dna_pos.to(self.device)
+            if has_dna_structure is not None:
+                has_dna_structure = has_dna_structure.to(self.device)
+            
             # Use autocast for consistent precision with training
             with autocast(device_type='cuda', enabled=self.use_amp):
-                logits = self.model(x, edge_index, batch_idx, input_tokens, edge_attr=edge_attr, tgt_padding_mask=input_mask)
+                logits, pred_pos = self.model(
+                    x, edge_index, batch_idx, input_tokens, 
+                    edge_attr=edge_attr, 
+                    tgt_padding_mask=input_mask,
+                    return_structure=True
+                )
                 
-                logits_flat = logits.reshape(-1, logits.size(-1)).float()  # Ensure float32 for loss
-                targets_flat = target_tokens.reshape(-1)
-                loss = self.criterion(logits_flat, targets_flat)
+                # Multi-task loss
+                if dna_pos is not None and has_dna_structure is not None and has_dna_structure.any():
+                    target_pos = dna_pos[:, 1:]
+                    target_mask = input_mask
+                    
+                    loss_dict = self.criterion(
+                        logits=logits,
+                        target_seq=target_tokens,
+                        pred_pos=pred_pos,
+                        target_pos=target_pos,
+                        has_structure=has_dna_structure,
+                        padding_mask=target_mask
+                    )
+                    loss = loss_dict['total_loss']
+                else:
+                    # Fallback to sequence-only
+                    logits_flat = logits.reshape(-1, logits.size(-1)).float()
+                    targets_flat = target_tokens.reshape(-1)
+                    loss = self.seq_criterion(logits_flat, targets_flat)
             
             # Skip NaN losses
             if torch.isnan(loss) or torch.isinf(loss):
@@ -841,7 +933,7 @@ def main():
     parser.add_argument('--dna_csv', default='data/pretrain/dna_sequences.csv')
     parser.add_argument('--output_dir', default='checkpoints/pretrain')
     parser.add_argument('--batch_size', type=int, default=1)  # Default 1 for memory safety
-    parser.add_argument('--epochs', type=int, default=100)
+    parser.add_argument('--epochs', type=int, default=1000)
     parser.add_argument('--lr', type=float, default=3e-4)
     parser.add_argument('--no_amp', action='store_true')
     parser.add_argument('--no_ema', action='store_true')

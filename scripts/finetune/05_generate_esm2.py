@@ -18,6 +18,7 @@ import time
 import psutil
 import gc
 import warnings
+import pandas as pd
 from pathlib import Path
 from tqdm import tqdm
 from Bio.PDB import PDBParser, MMCIFParser
@@ -94,7 +95,7 @@ def load_esm2_model(model_name='esm2_t30_150M_UR50D', device='cuda'):
         logger.error(f"Failed to load model: {e}")
         raise
 
-def generate_embedding(model, batch_converter, sequence, device='cuda', repr_layer=33, 
+def generate_embedding(model, batch_converter, sequence, device='cuda', repr_layer=30, 
                       max_seq_len=1022, overlap=256):
     """
     Generate ESM-2 embedding using sliding window for long sequences.
@@ -215,69 +216,86 @@ def process_single_file(structure_file, output_dir, model, batch_converter, devi
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mapping_csv', default='data/finetune/processed/finetune_metadata_mapping.csv')
-    parser.add_argument('--minimized_dir', default='data/finetune/processed/minimized_proteins')
+    parser.add_argument('--mapping_csv', help='Optional: CSV mapping for target IDs')
+    parser.add_argument('--minimized_dir', required=True, help='Directory containing minimized PDBs')
     parser.add_argument('--complex_dir', default='data/finetune/finetune_dataset_pass')
     parser.add_argument('--output_dir', default='data/finetune/processed/esm2')
     parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
-    parser.add_argument('--model', default='esm2_t30_150M_UR50D') # Use 150M (640 dims) to match pretrain
+    parser.add_argument('--model', default='esm2_t30_150M_UR50D')
     parser.add_argument('--batch_interval', type=int, default=10)
     args = parser.parse_args()
-    
-    import pandas as pd
-    df = pd.read_csv(args.mapping_csv)
-    
-    # Get unique UniProt IDs and their mapped structures
-    unique_uniprots = df.drop_duplicates('uniprot_id')
-    logger.info(f"Targeting {len(unique_uniprots)} unique UniProt IDs")
-    
-    # Layer map
-    layer_map = {'esm2_t12_35M_UR50D': 12, 'esm2_t30_150M_UR50D': 30, 'esm2_t33_650M_UR50D': 33}
-    repr_layer = layer_map.get(args.model, 33)
     
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     minimized_dir = Path(args.minimized_dir)
-    complex_dir = Path(args.complex_dir)
+    
+    # Determine which files to process
+    targets = [] # List of (source_path, target_id)
+    processed_ids = set()
+    
+    # 1. Load from CSV
+    if args.mapping_csv and Path(args.mapping_csv).exists():
+        df = pd.read_csv(args.mapping_csv)
+        for idx, row in df.iterrows():
+            if pd.notna(row.get('uniprot_id')) and str(row.get('uniprot_id', '')).strip():
+                target_id = str(row['uniprot_id'])
+            elif pd.notna(row.get('pdb_id')) and str(row.get('pdb_id', '')).strip():
+                target_id = str(row['pdb_id'])
+            elif pd.notna(row.get('sample_id')) and str(row.get('sample_id', '')).strip():
+                target_id = str(row['sample_id'])
+            else:
+                target_id = f"unknown_{idx}"
+                
+            if target_id in processed_ids: continue
+            
+            # Find source file
+            source_path = None
+            if row.get('protein_exists', False):
+                orig_path = Path(str(row['protein_pdb_path']))
+                min_file = minimized_dir / f"{orig_path.stem}_minimized.pdb"
+                if min_file.exists(): 
+                    source_path = min_file
+                elif orig_path.exists(): 
+                    source_path = orig_path
+            
+            if source_path and source_path.exists():
+                targets.append((source_path, target_id))
+                processed_ids.add(target_id)
+    
+    # 2. ADDITION: Also scan directory for files NOT in targets (orphans)
+    all_minimized = list(minimized_dir.glob("*.pdb"))
+    existing_source_paths = {t[0].resolve() for t in targets}
+    
+    for pdb_f in all_minimized:
+        if pdb_f.resolve() not in existing_source_paths:
+            target_id = get_clean_id(pdb_f.stem)
+            if target_id not in processed_ids:
+                targets.append((pdb_f, target_id))
+                processed_ids.add(target_id)
+            
+    logger.info(f"Targeting {len(targets)} protein structures for ESM-2")
+    
+    # Layer map
+    layer_map = {'esm2_t12_35M_UR50D': 12, 'esm2_t30_150M_UR50D': 30, 'esm2_t33_650M_UR50D': 33}
+    repr_layer = layer_map.get(args.model, 30)
     
     model, alphabet, batch_converter = load_esm2_model(args.model, args.device)
     
     success, skip, error = 0, 0, 0
-    pbar = tqdm(unique_uniprots.iterrows(), total=len(unique_uniprots), desc="ESM-2")
+    pbar = tqdm(targets, desc="ESM-2")
     
-    for idx, (_, row) in enumerate(pbar):
-        uniprot_id = str(row['uniprot_id'])
-        output_file = output_dir / f"{uniprot_id}_esm2.pt"
+    for idx, (source_path, target_id) in enumerate(pbar):
+        output_file = output_dir / f"{target_id}_esm2.pt"
         
+        # SOTA: Skip already processed
         if output_file.exists():
             skip += 1
-            continue
-            
-        # Determine source structure
-        source_path = None
-        if row['protein_exists']:
-            # Try minimized first
-            orig_path = Path(str(row['protein_pdb_path']))
-            min_file = minimized_dir / f"{orig_path.stem}_minimized.pdb"
-            if min_file.exists():
-                source_path = min_file
-            elif orig_path.exists():
-                source_path = orig_path
-        
-        # Fallback to AF3 complex
-        if source_path is None:
-            cif_path = complex_dir / str(row['cif_filename'])
-            if cif_path.exists():
-                source_path = cif_path
-        
-        if source_path is None:
-            logger.warning(f"No structural source for {uniprot_id}")
-            error += 1
+            pbar.set_postfix(s=success, k=skip, e=error)
             continue
             
         # Process
         res = process_single_file(source_path, output_dir, model, batch_converter, 
-                                args.device, repr_layer, overlap=256, target_id=uniprot_id)
+                                args.device, repr_layer, overlap=256, target_id=target_id)
         
         if res['status'] == 'success':
             success += 1
@@ -285,7 +303,7 @@ def main():
             skip += 1
         else:
             error += 1
-            logger.warning(f"Error {uniprot_id}: {res.get('error')}")
+            logger.warning(f"Error {target_id}: {res.get('error')}")
             
         pbar.set_postfix(s=success, k=skip, e=error)
         

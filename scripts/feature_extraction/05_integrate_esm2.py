@@ -123,6 +123,10 @@ def process_single_fragment(args):
         graph_data = torch.load(graph_file)
         physical_features = graph_data['x']
         positions = graph_data['pos']
+        
+        # Check for DNA backbone features
+        dna_backbone_pos = graph_data.get('dna_backbone_pos')
+        
         num_atoms = physical_features.shape[0]
         physical_dim = physical_features.shape[1]
         
@@ -229,6 +233,9 @@ def process_single_fragment(args):
             'pdb_id': pdb_id,
             'mapping_status': mapping_status
         }
+        
+        if dna_backbone_pos is not None:
+            integrated_data['dna_backbone_pos'] = dna_backbone_pos
         
         torch.save(integrated_data, output_file)
         

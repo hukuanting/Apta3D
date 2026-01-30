@@ -41,6 +41,13 @@ class InterfaceSelect(Select):
         res_id = residue.id
         return (chain_id, res_id) in self.interface_residues
 
+class ChainSelect(Select):
+    def __init__(self, chain_id):
+        self.chain_id = chain_id
+
+    def accept_chain(self, chain):
+        return chain.id == self.chain_id
+
 def get_interface_residues(structure, dna_chain_id, cutoff=10.0):
     """Identify protein residues within cutoff of a SPECIFIC DNA chain."""
     dna_atoms = []
@@ -226,8 +233,9 @@ def extract_interface(args):
         for dna_chain_id in dna_chains:
             output_file = output_dir / f"{pdb_id}_{dna_chain_id}_interface.pdb"
             pocket_file = pocket_dir / f"{pdb_id}_{dna_chain_id}_pocket_atoms.pkl"
+            dna_output_file = output_dir / f"{pdb_id}_{dna_chain_id}_dna.pdb"
             
-            if output_file.exists() and pocket_file.exists():
+            if output_file.exists() and pocket_file.exists() and dna_output_file.exists():
                 continue
                 
             # Find interface residues for THIS DNA chain
@@ -241,6 +249,11 @@ def extract_interface(args):
             io = PDBIO()
             io.set_structure(min_structure)
             io.save(str(output_file), InterfaceSelect(interface_set))
+
+            # Save DNA chain from Raw Structure
+            io_dna = PDBIO()
+            io_dna.set_structure(raw_structure)
+            io_dna.save(str(dna_output_file), ChainSelect(dna_chain_id))
             
             # 5. Map pocket atoms to this interface fragment
             # Parse the saved interface fragment to get its atom serial numbers

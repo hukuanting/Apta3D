@@ -13,6 +13,7 @@ Output: data/finetune/processed/finetune_metadata_mapping.csv
 
 import os
 import re
+import argparse
 import pandas as pd
 from pathlib import Path
 import logging
@@ -21,11 +22,19 @@ logging.basicConfig(level=logging.INFO, format='%(message)s')
 logger = logging.getLogger(__name__)
 
 def main():
+    parser = argparse.ArgumentParser(description='Create finetune metadata mapping')
+    parser.add_argument('--complex_dir', default='data/finetune/finetune_dataset_pass', help='Directory containing *_dna_complex.cif files')
+    parser.add_argument('--protein_dir', default='data/finetune/protein_structures', help='Directory containing protein structures')
+    parser.add_argument('--aptamer_csv', default='data/finetune/unified_aptamers_with_uniprot_verified_updated_v6.csv', help='Path to source aptamer CSV')
+    parser.add_argument('--output_csv', default='data/finetune/processed/finetune_metadata_mapping.csv', help='Output mapping CSV path')
+    
+    args = parser.parse_args()
+
     # Paths
-    complex_dir = Path('data/finetune/finetune_dataset_pass')
-    protein_dir = Path('data/finetune/protein_structures')
-    aptamer_csv = 'data/finetune/unified_aptamers_with_uniprot_verified_updated_v6.csv'
-    output_csv = Path('data/finetune/processed/finetune_metadata_mapping.csv')
+    complex_dir = Path(args.complex_dir)
+    protein_dir = Path(args.protein_dir)
+    aptamer_csv = args.aptamer_csv
+    output_csv = Path(args.output_csv)
     output_csv.parent.mkdir(parents=True, exist_ok=True)
     
     # 1. Load Aptamer CSV
@@ -132,7 +141,13 @@ def main():
     
     # Reorder columns
     cols = ['sample_id', 'cif_filename', 'row_index', 'uniprot_id', 'dna_sequence', 'kd_nm', 'structure_filename', 'protein_pdb_path', 'protein_exists']
-    df_out = df_out[cols]
+    
+    if df_out.empty:
+        logger.error("No mapping data found! Check if CIF files exist in the specified directory.")
+        # Create empty DF with columns to avoid crash, but warn loudly
+        df_out = pd.DataFrame(columns=cols)
+    else:
+        df_out = df_out[cols]
     
     df_out.to_csv(output_csv, index=False)
     logger.info(f"Saved mapping to {output_csv}")

@@ -353,7 +353,7 @@ class SequenceDecoder(nn.Module):
         mask = mask.masked_fill(mask == 1, float('-inf'))
         return mask
 
-    def forward(self, tgt_seq, protein_encoding, tgt_padding_mask=None, protein_padding_mask=None):
+    def forward(self, tgt_seq, protein_encoding, tgt_padding_mask=None, protein_padding_mask=None, return_embedding=False):
         batch_size, seq_len = tgt_seq.shape
         device = tgt_seq.device
         
@@ -382,8 +382,11 @@ class SequenceDecoder(nn.Module):
         
         x = self.final_norm(x)
         logits = self.output_proj(x)
-        coords = self.coord_proj(x)
+        coords = self.coord_proj(x)  # [B, seq_len, 3] - Predicted DNA backbone coordinates
         
+        if return_embedding:
+            return logits, coords, x
+            
         return logits, coords
 
     @torch.no_grad()
@@ -474,7 +477,17 @@ class AptaGen3D(nn.Module):
             nn.init.zeros_(module.bias)
 
     def forward(self, atom_x, edge_index, batch, tgt_seq, 
-                edge_attr=None, tgt_padding_mask=None):
+                edge_attr=None, tgt_padding_mask=None, return_structure=False):
+        """
+        Forward pass with optional DNA structure prediction.
+        
+        Args:
+            return_structure: If True, also return predicted DNA 3D coordinates
+        
+        Returns:
+            logits: [B, seq_len, vocab_size] - Sequence logits
+            pred_pos: [B, seq_len, 3] - Predicted DNA coordinates (if return_structure=True)
+        """
         batch_size = int(batch.max()) + 1
         
         # Encode protein
@@ -482,9 +495,11 @@ class AptaGen3D(nn.Module):
             atom_x, edge_index, batch, edge_attr, batch_size
         )
         
-        # Decode DNA
-        logits = self.decoder(tgt_seq, protein_encoding, tgt_padding_mask, protein_mask)
+        # Decode DNA (returns both logits and coordinates)
+        logits, pred_pos = self.decoder(tgt_seq, protein_encoding, tgt_padding_mask, protein_mask)
         
+        if return_structure:
+            return logits, pred_pos
         return logits
 
     @torch.no_grad()
@@ -622,7 +637,7 @@ class AptaGen3DFinetune(nn.Module):
             raise ValueError(f"Unknown mode: {mode}")
     
     def forward(self, atom_x, edge_index, batch, tgt_seq, 
-                edge_attr=None, tgt_padding_mask=None, return_kd=True):
+                edge_attr=None, tgt_padding_mask=None, return_kd=True, return_embedding=False):
         """
         Forward pass with optional Kd prediction.
         
@@ -639,6 +654,10 @@ class AptaGen3DFinetune(nn.Module):
         )
         
         # Decode DNA
+        if return_embedding:
+            logits, pred_pos, embedding = self.decoder(tgt_seq, protein_encoding, tgt_padding_mask, protein_mask, return_embedding=True)
+            return logits, pred_pos, embedding
+            
         logits, pred_pos = self.decoder(tgt_seq, protein_encoding, tgt_padding_mask, protein_mask)
         
         if return_kd:

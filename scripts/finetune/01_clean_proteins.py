@@ -1,36 +1,78 @@
-
 import os
 import argparse
 import logging
 from pathlib import Path
 from multiprocessing import Pool
 from tqdm import tqdm
-from Bio.PDB import PDBParser, PDBIO, Select
 from pdbfixer import PDBFixer
 from openmm.app import PDBFile
+from Bio.PDB import PDBParser, PDBIO, Select
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-class ProteinSelect(Select):
+class NonHetSelect(Select):
     def accept_residue(self, residue):
-        return residue.id[0] == " "  # Standard residues only
+        return residue.id[0] == " "
+
+def sanitize_pdb(input_path, temp_path):
+    """
+    Read PDB with Biopython, remove bad B-factors/Occupancies, save to temp.
+    """
+    try:
+        parser = PDBParser(QUIET=True)
+        structure = parser.get_structure('temp', str(input_path))
+        
+        # Clean bad values
+        for atom in structure.get_atoms():
+            if atom.bfactor is None or isinstance(atom.bfactor, str):
+                atom.set_bfactor(0.0)
+            if atom.occupancy is None or isinstance(atom.occupancy, str):
+                atom.set_occupancy(1.0)
+                
+        io = PDBIO()
+        io.set_structure(structure)
+        io.save(str(temp_path), NonHetSelect())
+        return True
+    except Exception as e:
+        logger.warning(f"Sanitization failed for {input_path.name}: {e}")
+        return False
 
 def clean_pdb(input_path, output_path):
+    if output_path.exists():
+        return True
+        
+    # Temp file for sanitized input
+    temp_path = output_path.parent / f"temp_{input_path.name}"
+    
+    if not sanitize_pdb(input_path, temp_path):
+        # If sanitization fails, try using original (might fail in PDBFixer)
+        temp_path = input_path
+        
     try:
-        fixer = PDBFixer(filename=str(input_path))
+        fixer = PDBFixer(filename=str(temp_path))
         fixer.findMissingResidues()
         fixer.findNonstandardResidues()
         fixer.replaceNonstandardResidues()
+        fixer.removeHeterogens(keepWater=False) # Explicitly remove heterogens
         fixer.findMissingAtoms()
         fixer.addMissingAtoms()
         fixer.addMissingHydrogens(7.0)
         
         with open(output_path, 'w') as f:
             PDBFile.writeFile(fixer.topology, fixer.positions, f, keepIds=True)
+            
+        # Cleanup temp
+        if temp_path != input_path and temp_path.exists():
+            os.remove(temp_path)
+            
         return True
     except Exception as e:
         logger.error(f"Error cleaning {input_path.name}: {e}")
+        # Cleanup temp
+        if temp_path != input_path and temp_path.exists():
+            try: os.remove(temp_path)
+            except: pass
         return False
 
 def main():

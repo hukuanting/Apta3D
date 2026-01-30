@@ -134,6 +134,13 @@ class PretrainConfig(ModelConfig):
     early_stopping_patience: int = 20     # Epochs without improvement before stopping
     early_stopping_min_delta: float = 0.001  # Minimum improvement to count as progress
     
+    # ============ DNA Structure Supervision ============
+    use_structure_loss: bool = True          # Enable DNA structure prediction loss
+    lambda_seq_loss: float = 1.0             # Weight for sequence loss
+    lambda_structure_loss: float = 0.05      # Reduced from 0.5 to prevent gradient explosion
+    lambda_coord_loss: float = 0.0          # Weight for coordinate MSE loss (optional, requires alignment)
+    use_coord_loss: bool = False            # Whether to use coordinate loss (experimental)
+    
     # ============ Evaluation Metrics ============
     compute_sequence_accuracy: bool = True   # Track nucleotide accuracy
     compute_perplexity: bool = True          # Language modeling quality

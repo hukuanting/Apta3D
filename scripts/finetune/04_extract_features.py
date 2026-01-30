@@ -83,10 +83,28 @@ def get_atom_features(atom, residue, electric, hydro, sasa, is_in_pocket, is_don
     features = atom_type_vec + res_vec + [electric, hydro, sasa, float(is_in_pocket), float(is_donor), float(is_acceptor)]
     return features
 
-def pdb_to_graph(pdb_file, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_pkl):
+def pdb_to_graph(pdb_file, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_pkl, dna_pdb_file=None):
     """Convert molecules to Graph."""
     parser = PDBParser(QUIET=True)
     
+    # Load DNA structure if available
+    dna_coords = []
+    if dna_pdb_file and dna_pdb_file.exists():
+        try:
+            struct_dna = parser.get_structure('dna', str(dna_pdb_file))
+            for model in struct_dna:
+                for chain in model:
+                    for residue in chain:
+                        # Try to find C1' or C1*
+                        c1 = None
+                        if 'C1\'' in residue: c1 = residue['C1\'']
+                        elif 'C1*' in residue: c1 = residue['C1*']
+                        
+                        if c1:
+                            dna_coords.append(c1.get_coord())
+        except Exception as e:
+            logger.warning(f"Failed to load DNA structure from {dna_pdb_file}: {e}")
+
     # Load structures
     try:
         struct_orig = parser.get_structure('orig', str(pdb_file))
@@ -119,25 +137,44 @@ def pdb_to_graph(pdb_file, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_
             logger.warning(f"Error loading hbond pkl {hbond_pkl}: {e}")
         
     atoms_orig = list(struct_orig.get_atoms())
-    atoms_elec = list(struct_elec.get_atoms())
-    atoms_hydro = list(struct_hydro.get_atoms())
-    atoms_sasa = list(struct_sasa.get_atoms())
     
-    if not (len(atoms_orig) == len(atoms_elec) == len(atoms_hydro) == len(atoms_sasa)):
-        logger.error(f"Atom count mismatch for {pdb_file.name}: Orig={len(atoms_orig)}, Elec={len(atoms_elec)}")
-        return None
-        
+    # Helper to map atoms: (res_id, atom_name) -> atom object
+    def map_atoms(structure):
+        mapping = {}
+        for atom in structure.get_atoms():
+            key = (atom.get_parent().id, atom.name)
+            mapping[key] = atom
+        return mapping
+
+    map_elec = map_atoms(struct_elec)
+    map_hydro = map_atoms(struct_hydro)
+    map_sasa = map_atoms(struct_sasa)
+    
+    # Count mismatches for logging
+    missing_elec = 0
+    
     node_features = []
     coords = []
     
     for i in range(len(atoms_orig)):
         atom = atoms_orig[i]
         res = atom.get_parent()
+        key = (res.id, atom.name)
         
-        # Get B-factor encoded features
-        elec_val = atoms_elec[i].get_bfactor()
-        hydro_val = atoms_hydro[i].get_bfactor()
-        sasa_val = atoms_sasa[i].get_bfactor()
+        # Get B-factor encoded features with fallback
+        elec_val = 0.0
+        if key in map_elec:
+            elec_val = map_elec[key].get_bfactor()
+        else:
+            missing_elec += 1
+            
+        hydro_val = 0.0
+        if key in map_hydro:
+            hydro_val = map_hydro[key].get_bfactor()
+            
+        sasa_val = 0.0
+        if key in map_sasa:
+            sasa_val = map_sasa[key].get_bfactor()
         
         atom_serial = atom.get_serial_number()
         
@@ -151,10 +188,16 @@ def pdb_to_graph(pdb_file, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_
         node_features.append(feat)
         coords.append(atom.get_coord())
         
+    if missing_elec > 0:
+        logger.warning(f"{pdb_file.name}: {missing_elec}/{len(atoms_orig)} atoms missing electric features (used 0.0).")
+
     x = torch.tensor(node_features, dtype=torch.float)
     pos = torch.tensor(np.array(coords), dtype=torch.float)
     
     data = {'x': x, 'pos': pos}
+    if dna_coords:
+        data['dna_backbone_pos'] = torch.tensor(np.array(dna_coords), dtype=torch.float)
+        
     return data
 
 def process_single_file(args):
@@ -218,8 +261,12 @@ def process_single_file(args):
              process_pqr_file(pqr_file, hbond_dir)
         hbond_pkl = hbond_dir / f"{output_stem}_hbond.pkl"
         
+        # --- NEW: Identify DNA PDB ---
+        dna_pdb_file = f.parent / f"{full_stem.replace('_interface', '_dna')}.pdb"
+        # -----------------------------
+        
         # 6. Build Graph
-        data = pdb_to_graph(f, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_pkl)
+        data = pdb_to_graph(f, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_pkl, dna_pdb_file)
         
         if data is not None:
             torch.save(data, output_graph)

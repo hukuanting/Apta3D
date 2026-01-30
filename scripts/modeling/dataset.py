@@ -237,6 +237,9 @@ class PretrainDataset(Dataset):
         x = graph_data['x']  # [num_atoms, 671]
         pos = graph_data['pos']  # [num_atoms, 3]
         
+        # --- GEOMETRIC NORMALIZATION: Center the protein graph at (0,0,0) ---
+        pos = pos - pos.mean(dim=0, keepdim=True)
+        
         # Build edges from positions
         edge_index = self.build_knn_edges(pos)
         
@@ -251,6 +254,42 @@ class PretrainDataset(Dataset):
         # Create padding mask (True = padding)
         padding_mask = (dna_tokens == self.vocab['<pad>'])
         
+        # Extract DNA 3D structure coordinates (if available)
+        # Try to get DNA coordinates from graph_data, or set to None
+        dna_pos = None
+        has_dna_structure = False
+        
+        if 'dna_pos' in graph_data:
+            # DNA coordinates are stored in graph file
+            dna_pos = graph_data['dna_pos']  # [num_dna_atoms, 3]
+            has_dna_structure = True
+        elif 'dna_backbone_pos' in graph_data:
+            # Alternative: backbone coordinates only
+            dna_pos = graph_data['dna_backbone_pos']  # [seq_len, 3] - one per nucleotide
+            has_dna_structure = True
+        
+        # If DNA structure is available, align it with sequence length
+        if has_dna_structure and dna_pos is not None:
+            # Match the truncation logic in tokenize_sequence (max_seq_len - 2 for SOS/EOS)
+            seq_len = min(len(sample['dna_seq']), self.max_seq_len - 2)
+            
+            # Pad or truncate to match sequence length (excluding SOS/EOS)
+            if dna_pos.size(0) > seq_len:
+                dna_pos = dna_pos[:seq_len]
+            elif dna_pos.size(0) < seq_len:
+                # Pad with last coordinate (simple approach)
+                padding = dna_pos[-1:].repeat(seq_len - dna_pos.size(0), 1)
+                dna_pos = torch.cat([dna_pos, padding], dim=0)
+            
+            # Create full position tensor: [SOS] + coords + [EOS] + [PAD...]
+            full_dna_pos = torch.zeros(self.max_seq_len, 3, dtype=torch.float)
+            full_dna_pos[1:1+seq_len] = dna_pos[:seq_len]  # Place after SOS token
+            dna_pos = full_dna_pos
+        else:
+            # No structure available - use zeros (will be masked in loss)
+            dna_pos = torch.zeros(self.max_seq_len, 3, dtype=torch.float)
+            has_dna_structure = False
+        
         return {
             'x': x,
             'pos': pos,
@@ -258,6 +297,8 @@ class PretrainDataset(Dataset):
             'edge_attr': edge_attr,
             'dna_tokens': dna_tokens,
             'dna_padding_mask': padding_mask,
+            'dna_pos': dna_pos,  # [max_seq_len, 3] - DNA 3D coordinates
+            'has_dna_structure': torch.tensor(1.0 if has_dna_structure else 0.0, dtype=torch.float),
             'pdb_id': sample['pdb_id'],
             'chain_id': sample['chain_id']
         }
@@ -278,6 +319,9 @@ def collate_fn(batch):
     pdb_ids = []
     chain_ids = []
     
+    dna_pos_list = []
+    has_structure_list = []
+    
     for item in batch:
         # Create PyG Data object
         data = Data(
@@ -290,15 +334,19 @@ def collate_fn(batch):
         
         dna_tokens_list.append(item['dna_tokens'])
         dna_mask_list.append(item['dna_padding_mask'])
+        dna_pos_list.append(item['dna_pos'])
+        has_structure_list.append(item['has_dna_structure'])
         pdb_ids.append(item['pdb_id'])
         chain_ids.append(item['chain_id'])
     
     # Batch graphs
     batched_graph = Batch.from_data_list(graph_list)
     
-    # Stack sequences
+    # Stack sequences and structures
     dna_tokens = torch.stack(dna_tokens_list)
     dna_padding_mask = torch.stack(dna_mask_list)
+    dna_pos = torch.stack(dna_pos_list)  # [B, max_seq_len, 3]
+    has_dna_structure = torch.stack(has_structure_list)  # [B]
     
     return {
         'x': batched_graph.x,
@@ -308,6 +356,8 @@ def collate_fn(batch):
         'pos': batched_graph.pos,
         'dna_tokens': dna_tokens,
         'dna_padding_mask': dna_padding_mask,
+        'dna_pos': dna_pos,  # DNA 3D coordinates
+        'has_dna_structure': has_dna_structure,  # Binary mask for samples with structure
         'pdb_ids': pdb_ids,
         'chain_ids': chain_ids
     }

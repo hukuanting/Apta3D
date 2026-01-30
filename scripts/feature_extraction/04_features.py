@@ -62,7 +62,7 @@ def get_atom_features(atom, residue, electric, hydro, sasa, is_in_pocket, is_don
     features = atom_type_vec + res_vec + [electric, hydro, sasa, float(is_in_pocket), float(is_donor), float(is_acceptor)]
     return features
 
-def pdb_to_graph(pdb_file, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_pkl):
+def pdb_to_graph(pdb_file, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_pkl, dna_pdb_file=None):
     """Convert PDB and feature files to PyG Data object."""
     parser = PDBParser(QUIET=True)
     
@@ -72,6 +72,33 @@ def pdb_to_graph(pdb_file, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_
     struct_hydro = parser.get_structure('hydro', str(hydro_pdb))
     struct_sasa = parser.get_structure('sasa', str(sasa_pdb))
     
+    # Load DNA structure if available
+    dna_coords = []
+    if dna_pdb_file and dna_pdb_file.exists():
+        try:
+            struct_dna = parser.get_structure('dna', str(dna_pdb_file))
+            # Extract C1' (or C1*) from each residue
+            for model in struct_dna:
+                for chain in model:
+                    for residue in chain:
+                        # Try to find C1' or C1*
+                        c1 = None
+                        if 'C1\'' in residue:
+                            c1 = residue['C1\'']
+                        elif 'C1*' in residue:
+                            c1 = residue['C1*']
+                        
+                        if c1:
+                            dna_coords.append(c1.get_coord())
+                        else:
+                            # Fallback: use first atom (often P or O5') if sugar is missing?
+                            # Or skip? Better to skip or use center of mass.
+                            # For now, let's try to get ANY atom to maintain sequence length if possible,
+                            # but strictly C1' is better for backbone.
+                            pass
+        except Exception as e:
+            logger.warning(f"Failed to load DNA structure from {dna_pdb_file}: {e}")
+
     # Load pocket atoms
     pocket_atoms_indices = set()
     if pocket_pkl.exists():
@@ -124,6 +151,10 @@ def pdb_to_graph(pdb_file, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_
     pos = torch.tensor(np.array(coords), dtype=torch.float)
     
     data = {'x': x, 'pos': pos}
+    
+    if dna_coords:
+        data['dna_backbone_pos'] = torch.tensor(np.array(dna_coords), dtype=torch.float)
+        
     return data
 
 def process_single_file(args):
@@ -182,8 +213,11 @@ def process_single_file(args):
             process_pqr_file(pqr_file, hbond_dir)
         hbond_pkl = hbond_dir / f"{output_stem}_hbond.pkl"
         
+        # DNA PDB File
+        dna_pdb_file = input_path / f"{output_stem}_dna.pdb"
+
         # 6. Build Graph
-        data = pdb_to_graph(f, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_pkl)
+        data = pdb_to_graph(f, electric_pdb, hydro_pdb, sasa_pdb, pocket_pkl, hbond_pkl, dna_pdb_file)
         
         if data is not None:
             torch.save(data, output_graph)
