@@ -1,0 +1,38 @@
+benchmark_name: thrombin_exosite_site_specificity
+version: 0.1
+description: >
+  Site-specific benchmark scaffold for thrombin aptamer tasks.
+  Compares target-site occupancy against offsite occupancy across known controls.
+
+inputs:
+  target_protein:
+    id: thrombin
+    allowed_formats: [pdb, cif, mmcif]
+  reference_complex:
+    required: true
+    purpose: define residue-level target site
+  candidate_structures:
+    source: final_screening_results/top5_pdbs
+
+site_definitions:
+  exosite1:
+    residues: []
+  exosite2:
+    residues: []
+
+metrics:
+  - target_contacts
+  - offsite_contacts
+  - site_contact_ratio
+  - site_specificity_index
+  - wash_persistence_score
+
+acceptance:
+  min_site_contact_ratio: 0.60
+  min_site_specificity_index: 1.50
+  allow_wash_away: false
+
+notes:
+  - Fill site residue lists from curated complex mapping before running this benchmark.
+  - Keep threshold values synchronized with wet-lab calibration.
+

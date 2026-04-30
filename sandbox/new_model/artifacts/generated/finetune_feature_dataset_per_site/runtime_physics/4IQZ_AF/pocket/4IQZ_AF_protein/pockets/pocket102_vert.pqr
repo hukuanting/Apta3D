@@ -1,0 +1,41 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket   102:
+HEADER 0  - Pocket Score                      : -0.0599
+HEADER 1  - Drug Score                        : 0.0003
+HEADER 2  - Number of V. Vertices             :    19
+HEADER 3  - Mean alpha-sphere radius          : 4.0283
+HEADER 4  - Mean alpha-sphere SA              : 0.6561
+HEADER 5  - Mean B-factor                     : 0.6030
+HEADER 6  - Hydrophobicity Score              : 8.5714
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 3.7143
+HEADER 9  - Real volume (approximation)       : 301.1161
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 4.0000
+HEADER 12 - Number of apolar alpha sphere     :     5
+HEADER 13 - Proportion of apolar alpha sphere : 0.2632
+ATOM      1    O STP   102     -12.255  45.768 -40.420    0.00     3.53
+ATOM      2    C STP   102     -13.019  45.537 -42.055    0.00     4.28
+ATOM      3    C STP   102     -11.691  48.279 -42.484    0.00     3.56
+ATOM      4    C STP   102     -11.406  47.286 -41.491    0.00     3.41
+ATOM      5    C STP   102     -12.027  47.855 -42.235    0.00     3.78
+ATOM      6    O STP   102     -12.375  45.873 -41.185    0.00     4.01
+ATOM      7    O STP   102     -12.182  46.001 -41.502    0.00     4.12
+ATOM      8    O STP   102     -14.312  46.592 -40.875    0.00     3.89
+ATOM      9    O STP   102     -12.427  45.880 -41.528    0.00     4.24
+ATOM     10    O STP   102     -12.490  45.898 -41.657    0.00     4.32
+ATOM     11    O STP   102     -12.422  45.891 -41.621    0.00     4.29
+ATOM     12    O STP   102     -12.395  45.905 -41.623    0.00     4.28
+ATOM     13    O STP   102     -13.625  41.307 -45.031    0.00     4.43
+ATOM     14    O STP   102     -14.265  42.449 -44.118    0.00     4.51
+ATOM     15    O STP   102     -13.319  43.677 -42.742    0.00     3.70
+ATOM     16    O STP   102     -13.401  43.605 -42.829    0.00     3.74
+ATOM     17    C STP   102     -13.323  43.638 -42.736    0.00     3.68
+ATOM     18    O STP   102     -14.647  46.801 -41.255    0.00     4.19
+ATOM     19    O STP   102     -14.384  46.584 -41.863    0.00     4.57
+TER
+END

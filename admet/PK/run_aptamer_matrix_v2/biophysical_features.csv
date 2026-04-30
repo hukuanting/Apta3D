@@ -1,0 +1,2 @@
+seq_id,sequence_length,molecular_weight_Da,gc_content,net_charge_pH74,delta_G_kcal_mol,hydrodynamic_radius_nm,nuclease_stability_score,is_peg,is_fluoro_2,is_lna,is_ps,is_ome,is_galnac,is_cholesterol,purine_fraction,pyrimidine_fraction,au_content
+APT001,52,40819.4,0.5,-46.9,-16.6,1.832,1.0,True,True,False,True,False,True,False,0.5962,0.4038,0.5

@@ -1,0 +1,73 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket   234:
+HEADER 0  - Pocket Score                      : -0.3284
+HEADER 1  - Drug Score                        : 0.0006
+HEADER 2  - Number of V. Vertices             :    51
+HEADER 3  - Mean alpha-sphere radius          : 4.0207
+HEADER 4  - Mean alpha-sphere SA              : 0.5533
+HEADER 5  - Mean B-factor                     : 0.6650
+HEADER 6  - Hydrophobicity Score              : 15.5714
+HEADER 7  - Polarity Score                    :     5
+HEADER 8  - Volume Score                      : 3.5000
+HEADER 9  - Real volume (approximation)       : 717.7564
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 9.1429
+HEADER 12 - Number of apolar alpha sphere     :    14
+HEADER 13 - Proportion of apolar alpha sphere : 0.2745
+ATOM      1    O STP   234      -9.193 -12.797  37.916    0.00     4.27
+ATOM      2    O STP   234      -8.890 -12.738  37.508    0.00     3.92
+ATOM      3    O STP   234      -9.282 -12.979  37.628    0.00     4.15
+ATOM      4    O STP   234      -5.271 -12.505  30.613    0.00     3.96
+ATOM      5    O STP   234      -5.959 -14.114  31.610    0.00     3.53
+ATOM      6    O STP   234     -10.699 -15.307  34.143    0.00     4.14
+ATOM      7    O STP   234      -6.887 -15.252  30.423    0.00     3.63
+ATOM      8    O STP   234      -9.550 -13.181  37.492    0.00     4.19
+ATOM      9    O STP   234     -10.648 -15.255  34.291    0.00     4.13
+ATOM     10    O STP   234     -10.589 -15.377  34.126    0.00     4.14
+ATOM     11    O STP   234      -9.986 -15.428  33.893    0.00     3.85
+ATOM     12    O STP   234      -6.410  -9.258  32.476    0.00     3.56
+ATOM     13    O STP   234      -4.886  -8.945  30.827    0.00     4.32
+ATOM     14    C STP   234      -4.473 -10.691  31.551    0.00     4.50
+ATOM     15    O STP   234      -9.942 -13.597  36.594    0.00     3.95
+ATOM     16    C STP   234     -10.334 -14.699  34.873    0.00     3.85
+ATOM     17    C STP   234     -10.186 -14.601  34.950    0.00     3.76
+ATOM     18    O STP   234      -6.609  -9.158  32.450    0.00     3.45
+ATOM     19    O STP   234      -5.056  -8.818  30.733    0.00     4.21
+ATOM     20    O STP   234      -4.879  -9.700  32.124    0.00     4.44
+ATOM     21    C STP   234      -4.532 -10.365  31.734    0.00     4.51
+ATOM     22    O STP   234      -4.435  -9.069  33.121    0.00     4.00
+ATOM     23    C STP   234      -3.548  -9.296  32.340    0.00     4.56
+ATOM     24    O STP   234      -5.612  -9.540  33.023    0.00     3.92
+ATOM     25    O STP   234      -6.851 -15.269  30.450    0.00     3.66
+ATOM     26    O STP   234     -10.409 -15.769  33.753    0.00     4.13
+ATOM     27    O STP   234      -9.755 -15.804  33.517    0.00     3.88
+ATOM     28    C STP   234      -5.163 -12.692  30.016    0.00     4.13
+ATOM     29    O STP   234      -5.274 -12.633  30.407    0.00     4.00
+ATOM     30    C STP   234      -5.348 -13.003  30.171    0.00     4.02
+ATOM     31    O STP   234     -12.715 -15.172  32.036    0.00     4.45
+ATOM     32    O STP   234      -9.730 -15.816  33.492    0.00     3.87
+ATOM     33    O STP   234     -10.410 -15.772  33.748    0.00     4.13
+ATOM     34    O STP   234     -12.627 -15.352  32.258    0.00     4.52
+ATOM     35    O STP   234     -11.926 -15.528  33.085    0.00     4.37
+ATOM     36    O STP   234      -8.792 -16.208  33.123    0.00     3.48
+ATOM     37    O STP   234     -12.043 -14.699  31.051    0.00     3.61
+ATOM     38    O STP   234     -11.241 -14.165  36.647    0.00     4.52
+ATOM     39    C STP   234     -10.786 -13.663  37.051    0.00     4.50
+ATOM     40    C STP   234     -10.860 -13.801  36.853    0.00     4.45
+ATOM     41    C STP   234      -4.105 -16.554  28.363    0.00     4.40
+ATOM     42    O STP   234      -6.779 -15.272  30.467    0.00     3.70
+ATOM     43    O STP   234      -7.945 -15.848  32.144    0.00     3.54
+ATOM     44    O STP   234      -7.910 -15.840  32.046    0.00     3.53
+ATOM     45    O STP   234      -6.065 -14.536  31.458    0.00     3.64
+ATOM     46    C STP   234      -5.346 -14.974  29.514    0.00     4.15
+ATOM     47    O STP   234      -6.725 -15.237  30.436    0.00     3.72
+ATOM     48    C STP   234      -5.896 -14.607  30.403    0.00     3.96
+ATOM     49    O STP   234     -10.444 -16.485  33.728    0.00     3.69
+ATOM     50    C STP   234     -13.104 -17.632  32.555    0.00     3.89
+ATOM     51    C STP   234      -3.470 -17.084  28.680    0.00     4.17
+TER
+END

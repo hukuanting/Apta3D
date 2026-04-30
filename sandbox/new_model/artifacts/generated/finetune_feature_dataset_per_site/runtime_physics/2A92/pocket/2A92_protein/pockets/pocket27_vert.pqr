@@ -1,0 +1,41 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    27:
+HEADER 0  - Pocket Score                      : 0.0103
+HEADER 1  - Drug Score                        : 0.0016
+HEADER 2  - Number of V. Vertices             :    19
+HEADER 3  - Mean alpha-sphere radius          : 3.8754
+HEADER 4  - Mean alpha-sphere SA              : 0.6673
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : 24.2727
+HEADER 7  - Polarity Score                    :     6
+HEADER 8  - Volume Score                      : 4.6364
+HEADER 9  - Real volume (approximation)       : 231.4772
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 5.0000
+HEADER 12 - Number of apolar alpha sphere     :     6
+HEADER 13 - Proportion of apolar alpha sphere : 0.3158
+ATOM      1    C STP    27     -36.078 -38.156  24.481    0.00     3.91
+ATOM      2    O STP    27     -35.706 -39.052  22.351    0.00     4.58
+ATOM      3    C STP    27     -35.315 -38.149  21.519    0.00     3.90
+ATOM      4    O STP    27     -35.019 -39.064  21.289    0.00     3.83
+ATOM      5    O STP    27     -36.064 -37.993  21.618    0.00     4.00
+ATOM      6    O STP    27     -35.631 -38.305  21.876    0.00     4.24
+ATOM      7    O STP    27     -35.600 -38.301  21.857    0.00     4.22
+ATOM      8    C STP    27     -35.510 -37.888  23.442    0.00     3.59
+ATOM      9    C STP    27     -35.941 -37.906  24.601    0.00     3.73
+ATOM     10    C STP    27     -37.895 -37.969  24.008    0.00     3.88
+ATOM     11    O STP    27     -34.963 -41.824  21.582    0.00     4.03
+ATOM     12    O STP    27     -36.077 -37.929  21.531    0.00     3.91
+ATOM     13    C STP    27     -38.252 -37.307  23.903    0.00     3.44
+ATOM     14    O STP    27     -34.745 -42.167  20.577    0.00     3.41
+ATOM     15    O STP    27     -34.959 -41.822  21.570    0.00     4.02
+ATOM     16    O STP    27     -34.943 -41.828  21.574    0.00     4.01
+ATOM     17    O STP    27     -35.098 -40.677  20.547    0.00     3.93
+ATOM     18    O STP    27     -34.941 -40.893  19.747    0.00     3.58
+ATOM     19    O STP    27     -34.860 -41.170  19.633    0.00     3.43
+TER
+END

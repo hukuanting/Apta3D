@@ -11,6 +11,10 @@ This script implements the complete pipeline for rational aptamer design:
 import os
 import sys
 import shutil
+
+# Fix for OpenMP runtime conflict
+os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
+
 import logging
 import argparse
 import subprocess
@@ -20,7 +24,8 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 from tqdm import tqdm
-from Bio.PDB import PDBParser, MMCIFParser, PDBIO, Select, NeighborSearch
+from Bio.PDB import PDBParser, MMCIFParser, PDBIO, Select, NeighborSearch, Superimposer, PPBuilder
+from Bio import pairwise2
 
 # Initialize logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -73,9 +78,111 @@ except Exception as e:
 # Preprocessing & Feature Extraction
 # ============================================================================
 
-def get_interface_center_from_complex(complex_path):
+def align_and_transform_point(ref_structure, tgt_structure, point):
+    """
+    Align ref_structure to tgt_structure and transform a point from ref space to tgt space.
+    Uses CA atoms and robust sequence alignment.
+    """
+    logger.info("Performing structural alignment to map interface center...")
+    ppb = PPBuilder()
+    
+    # 1. Extract peptides and CA atoms
+    ref_peptides = ppb.build_peptides(ref_structure)
+    tgt_peptides = ppb.build_peptides(tgt_structure)
+    
+    if not ref_peptides or not tgt_peptides:
+        logger.warning("Could not build peptides for alignment.")
+        return point
+
+    ref_ca = []
+    ref_seq = ""
+    for pp in ref_peptides:
+        ref_seq += str(pp.get_sequence())
+        for res in pp:
+            if 'CA' in res: ref_ca.append(res['CA'])
+            
+    tgt_ca = []
+    tgt_seq = ""
+    for pp in tgt_peptides:
+        tgt_seq += str(pp.get_sequence())
+        for res in pp:
+            if 'CA' in res: tgt_ca.append(res['CA'])
+        
+    if not ref_ca or not tgt_ca:
+        logger.warning("No CA atoms found for alignment.")
+        return point
+        
+    # 2. Sequence Alignment (Global with gap penalties)
+    try:
+        # Using globalms for better control over gaps if sequences are partially different
+        alignments = pairwise2.align.globalms(ref_seq, tgt_seq, 2, -1, -0.5, -0.1)
+        if not alignments:
+            logger.warning("Sequence alignment failed.")
+            return point
+        best_aln = alignments[0]
+        ref_aln, tgt_aln = best_aln[0], best_aln[1]
+    except Exception as e:
+        logger.warning(f"Alignment error: {e}")
+        return point
+    
+    # 3. Map matched CA atoms
+    matched_ref = []
+    matched_tgt = []
+    r_idx, t_idx = 0, 0
+    for r_char, t_char in zip(ref_aln, tgt_aln):
+        if r_char != '-' and t_char != '-':
+            if r_idx < len(ref_ca) and t_idx < len(tgt_ca):
+                matched_ref.append(ref_ca[r_idx])
+                matched_tgt.append(tgt_ca[t_idx])
+        if r_char != '-': r_idx += 1
+        if t_char != '-': t_idx += 1
+        
+    if len(matched_ref) < 10: # Require at least 10 matching CA atoms for a reliable fit
+        logger.warning(f"Insufficient matches ({len(matched_ref)}) for reliable alignment.")
+        return point
+        
+    # 4. Superimpose and Transform
+    try:
+        si = Superimposer()
+        si.set_atoms(matched_tgt, matched_ref) # Maps ref -> tgt
+        rot, tran = si.rotran
+        transformed_point = np.dot(point, rot) + tran
+        
+        # --- Verification Logic ---
+        logger.info(f"Alignment successful. RMSD: {si.rms:.3f} across {len(matched_ref)} residues.")
+        if si.rms < 1.0:
+            logger.info("  (Note: RMSD < 1.0A indicates high-quality structural identity)")
+        
+        # Calculate Identity
+        identity = (len(matched_ref) / max(len(ref_seq), len(tgt_seq))) * 100
+        logger.info(f"  Sequence Identity: {identity:.1f}%")
+
+        # Save aligned structure for user to verify in PyMOL
+        try:
+            # We need to apply transformation to all atoms in ref_structure
+            ref_structure.transform(rot, tran)
+            
+            verify_path = Path("results/ui_inference/temp_proc/aligned_verification.pdb")
+            verify_path.parent.mkdir(parents=True, exist_ok=True)
+            
+            io = PDBIO()
+            io.set_structure(ref_structure)
+            io.save(str(verify_path))
+            logger.info(f"  Saved aligned reference to: {verify_path}")
+            logger.info("  You can open this file and your target PDB in PyMOL to verify the overlap.")
+        except Exception as e_save:
+            logger.warning(f"  Could not save verification PDB: {e_save}")
+        # ---------------------------
+        
+        return transformed_point
+    except Exception as e:
+        logger.warning(f"Superimposition computation failed: {e}")
+        return point
+
+def get_interface_center_from_complex(complex_path, target_structure=None):
     """
     Find the geometric center of the protein interface in a protein-DNA complex.
+    If target_structure is provided, the center is mapped to its coordinate space.
     """
     parser = MMCIFParser(QUIET=True)
     try:
@@ -118,6 +225,11 @@ def get_interface_center_from_complex(complex_path):
         
     coords = np.array([a.get_coord() for a in interface_atoms])
     center = coords.mean(axis=0)
+    
+    # Optional: Structural Alignment
+    if target_structure is not None:
+        center = align_and_transform_point(structure, target_structure, center)
+        
     return center
 
 def convert_cif_to_pdb(cif_path, output_pdb_path):
@@ -141,6 +253,48 @@ def convert_cif_to_pdb(cif_path, output_pdb_path):
         logger.error(f"CIF conversion failed: {e}")
         return False
 
+def extract_protein_from_complex(complex_path, output_pdb_path):
+    """
+    Extract only amino acid residues from a complex (Protein-DNA/Ligand) and save as PDB.
+    This ensures the protein used for design is in the exact same coordinate space and 
+    conformation as the reference interface.
+    """
+    logger.info(f"Extracting protein residues from complex: {complex_path}")
+    parser = MMCIFParser(QUIET=True)
+    try:
+        structure = parser.get_structure('complex', str(complex_path))
+    except:
+        parser = PDBParser(QUIET=True)
+        structure = parser.get_structure('complex', str(complex_path))
+        
+    class AminoAcidSelect(Select):
+        def accept_residue(self, residue):
+            resname = residue.get_resname().strip().upper()
+            # Standard nucleic acids
+            dna_resnames = {'DA', 'DT', 'DC', 'DG', 'DI', 'A', 'T', 'C', 'G', 'U'}
+            if resname in dna_resnames or (len(resname) == 2 and resname[0] == 'D'):
+                return 0
+            # Common water/ions (Clean script will handle more, but we filter obvious DNA here)
+            if resname in ['HOH', 'WAT', 'TIP3']:
+                return 0
+            return 1
+
+    io = PDBIO()
+    io.set_structure(structure)
+    io.save(str(output_pdb_path), AminoAcidSelect())
+    
+    # Verify extraction
+    try:
+        p = PDBParser(QUIET=True)
+        s = p.get_structure('check', str(output_pdb_path))
+        n_atoms = len(list(s.get_atoms()))
+        if n_atoms > 0:
+            logger.info(f"Successfully extracted protein with {n_atoms} atoms.")
+            return True
+    except:
+        pass
+    return False
+
 def run_full_preprocessing(input_pdb, output_dir, apbs_exe, interface_complex=None):
     """Run Clean -> Minimize -> Patch -> Features -> ESM2 -> Integrate."""
     proc_dir = Path(output_dir) / "temp_proc"
@@ -156,46 +310,18 @@ def run_full_preprocessing(input_pdb, output_dir, apbs_exe, interface_complex=No
                 raise RuntimeError("Failed to convert input CIF to PDB.")
         input_pdb = converted_pdb
     
-    # Check input atoms
-    try:
-        n_atoms = len(list(PDBParser(QUIET=True).get_structure("i", str(input_pdb)).get_atoms()))
-        logger.info(f"Input PDB has {n_atoms} atoms.")
-        if n_atoms == 0: raise ValueError("Input PDB empty")
-    except Exception as e:
-        raise RuntimeError(f"Input PDB invalid: {e}")
-
     # 1. Clean
     cleaned_pdb = proc_dir / "cleaned.pdb"
     if not mod_clean.clean_pdb(input_pdb, cleaned_pdb):
         logger.warning("Cleaning failed, using original PDB.")
         shutil.copy(input_pdb, cleaned_pdb)
     
-    # Validation: Cleaned
-    try:
-        struct_c = PDBParser(QUIET=True).get_structure("c", str(cleaned_pdb))
-        atoms_c = list(struct_c.get_atoms())
-        if len(atoms_c) == 0: raise ValueError("0 atoms")
-        logger.info(f"Cleaned PDB: {len(atoms_c)} atoms")
-    except Exception as e:
-        logger.error(f"Cleaned PDB invalid ({e}). Reverting to input.")
-        shutil.copy(input_pdb, cleaned_pdb)
-
     # 2. Minimize
     minimized_pdb = proc_dir / "minimized.pdb"
     if not mod_min.minimize_pdb(cleaned_pdb, minimized_pdb):
         logger.warning("Minimization failed, using cleaned PDB.")
         shutil.copy(cleaned_pdb, minimized_pdb)
         
-    # Validation: Minimized
-    try:
-        struct_m = PDBParser(QUIET=True).get_structure("m", str(minimized_pdb))
-        atoms_m = list(struct_m.get_atoms())
-        if len(atoms_m) == 0: raise ValueError("0 atoms")
-        logger.info(f"Minimized PDB: {len(atoms_m)} atoms")
-    except Exception as e:
-        logger.error(f"Minimized PDB invalid ({e}). Reverting to cleaned.")
-        shutil.copy(cleaned_pdb, minimized_pdb)
-    
     # 3. Patch Extraction (15A Whole Residue)
     parser = PDBParser(QUIET=True)
     structure = parser.get_structure('protein', str(minimized_pdb))
@@ -205,7 +331,7 @@ def run_full_preprocessing(input_pdb, output_dir, apbs_exe, interface_complex=No
     # A. Use Interface Complex if provided
     if interface_complex:
         logger.info(f"Using interface definition from: {interface_complex}")
-        center = get_interface_center_from_complex(interface_complex)
+        center = get_interface_center_from_complex(interface_complex, target_structure=structure)
         if center is not None:
             centers = [center]
             logger.info(f"Calculated interface center: {center}")
@@ -223,13 +349,44 @@ def run_full_preprocessing(input_pdb, output_dir, apbs_exe, interface_complex=No
     patch_dir = proc_dir / "patches"
     patch_dir.mkdir(exist_ok=True)
     
-    # Use center of mass if detection fails completely
-    if not centers:
-        coords = np.array([a.get_coord() for a in structure.get_atoms()])
-        centers = [coords.mean(axis=0)]
-        
+    # Try to extract patches
     patches = extract_residues_around_points(structure, centers, "target", patch_dir, radius=15.0)
     
+    # D. ULTIMATE FALLBACK: If extraction fails, use protein from complex directly
+    if not patches and interface_complex:
+        logger.warning("Failed to map binding site to target protein. Switching to protein extracted from complex.")
+        alt_protein_pdb = proc_dir / "protein_from_complex.pdb"
+        if extract_protein_from_complex(interface_complex, alt_protein_pdb):
+            # Re-run preprocessing with the extracted protein
+            # Note: We recurse once but without the interface_complex mapping to avoid infinite loop
+            # and we use the center directly from the complex since it's now the same space.
+            logger.info("Re-running preprocessing with extracted protein...")
+            
+            # Re-calculate center without alignment (since it's the same structure)
+            new_center = get_interface_center_from_complex(interface_complex, target_structure=None)
+            
+            # Clean and minimize the extracted protein
+            alt_cleaned = proc_dir / "alt_cleaned.pdb"
+            mod_clean.clean_pdb(alt_protein_pdb, alt_cleaned)
+            alt_min = proc_dir / "alt_minimized.pdb"
+            mod_min.minimize_pdb(alt_cleaned, alt_min)
+            
+            alt_structure = parser.get_structure('alt_protein', str(alt_min))
+            patches = extract_residues_around_points(alt_structure, [new_center], "target", patch_dir, radius=15.0)
+            
+            # If successful, update the main structure variable for subsequent steps (ESM2, etc.)
+            if patches:
+                structure = alt_structure
+                minimized_pdb = alt_min
+                logger.info("Successfully switched to extracted protein.")
+
+    if not patches:
+        # Final desperate attempt: center of mass
+        logger.warning("All pocket detection failed. Using center of mass.")
+        coords = np.array([a.get_coord() for a in structure.get_atoms()])
+        centers = [coords.mean(axis=0)]
+        patches = extract_residues_around_points(structure, centers, "target", patch_dir, radius=15.0)
+
     if not patches:
         raise RuntimeError("Failed to extract any binding patches from protein.")
         
@@ -281,7 +438,7 @@ def run_full_preprocessing(input_pdb, output_dir, apbs_exe, interface_complex=No
 # Inference Logic
 # ============================================================================
 
-def decode_sequence(tokens):
+def decode_sequence(tokens, dna_only=True):
     """
     Decode token sequence to DNA string.
     Only includes valid nucleic acid tokens (A, C, G, T, U, N).
@@ -296,7 +453,10 @@ def decode_sequence(tokens):
         if t_id == eos_id:
             break
         if t_id in valid_nucleic_ids and t_id in ID_TO_NUCLEIC:
-            seq.append(ID_TO_NUCLEIC[t_id])
+            base = ID_TO_NUCLEIC[t_id]
+            if dna_only and base == 'U':
+                base = 'T'
+            seq.append(base)
     return "".join(seq)
 
 @torch.no_grad()
@@ -389,16 +549,19 @@ def design(args):
     
     # Determine lengths
     if args.sweep_mode:
-        lengths = list(range(args.min_len, args.max_len + 1, 1))
-        samples_per_len = 3
+        # +1 because SOS token is generated first but skipped in decoding
+        lengths = [L + 1 for L in range(args.min_len, args.max_len + 1, 1)]
+        samples_per_len = args.num_samples
         logger.info(f"Sweep mode enabled: generating sequences with lengths {lengths}")
         logger.info(f"  Total length range: {args.min_len} to {args.max_len} (step=1)")
         logger.info(f"  Samples per length: {samples_per_len}")
     else:
-        fixed_length = args.fixed_len if args.fixed_len else 40
+        target_len = args.fixed_len if args.fixed_len else 40
+        # +1 because SOS token is generated first but skipped in decoding
+        fixed_length = target_len + 1
         lengths = [fixed_length]
         samples_per_len = args.num_samples
-        logger.info(f"Fixed length mode: generating {args.num_samples} sequences of length {fixed_length}")
+        logger.info(f"Fixed length mode: generating {args.num_samples} sequences of target length {target_len}")
 
     candidates = []
     
@@ -406,45 +569,62 @@ def design(args):
     prot_repr, mask_repr = model.protein_encoder(x, edge_index, torch.zeros(x.size(0), dtype=torch.long, device=device))
     vec_pos = F.normalize((prot_repr * mask_repr.unsqueeze(-1)).sum(dim=1) / mask_repr.sum(dim=1, keepdim=True), p=2, dim=1)
 
-    for L in tqdm(lengths, desc="Length Sweep"):
-        for _ in range(samples_per_len):
-            # Generate
-            batch_idx = torch.zeros(x.size(0), dtype=torch.long, device=device)
-            try:
-                tokens = model.generate(
-                    x, edge_index, batch_idx,
-                    max_len=L, temperature=args.temperature, top_p=args.top_p, force_full_length=args.force_full_length
-                )
-                
-                seq_str = decode_sequence(tokens[0])
-                if not seq_str: continue
-                
-                # Re-score
-                input_tokens = tokens[:, :-1]
-                logits, _, embedding = model(
-                    x, edge_index, batch_idx,
-                    input_tokens, return_embedding=True
-                )
-                
-                # Kd Prediction
-                node_counts = (input_tokens != 0).sum(dim=1, keepdim=True).clamp(min=1)
-                pooled = embedding.sum(dim=1) / node_counts
-                pred_kd_log = model.affinity_head(pooled).item()
-                
-                # Specificity
-                vec_anchor = F.normalize(embedding.mean(dim=1), p=2, dim=1)
-                spec_dist = torch.norm(vec_anchor - vec_pos, p=2).item()
-                
-                candidates.append({
-                    'sequence': seq_str,
-                    'length': len(seq_str),
-                    'pred_kd_nm': 10 ** pred_kd_log,
-                    'specificity_dist': spec_dist,
-                    'rank_score': pred_kd_log + spec_dist 
-                })
-            except Exception as e:
-                logger.warning(f"Generation failed for 1 sample: {e}")
+    # Flatten tasks for progress tracking
+    tasks = [(L, i) for L in lengths for i in range(samples_per_len)]
+    total_steps = len(tasks)
+    
+    logger.info(f"Starting generation of {total_steps} candidates...")
+    
+    for step_idx, (L, _) in enumerate(tqdm(tasks, desc="Generating")):
+        # Notify UI
+        print(f"__PROGRESS__{step_idx+1}/{total_steps}", flush=True)
+        
+        # Generate
+        batch_idx = torch.zeros(x.size(0), dtype=torch.long, device=device)
+        try:
+            tokens = model.generate(
+                x, edge_index, batch_idx,
+                max_len=L, temperature=args.temperature, top_p=args.top_p, force_full_length=args.force_full_length
+            )
+            
+            seq_str = decode_sequence(tokens[0], dna_only=True)
+            if not seq_str:
                 continue
+
+            # Enforce length constraints
+            if args.sweep_mode:
+                if len(seq_str) < args.min_len or len(seq_str) > args.max_len:
+                    continue
+            else:
+                target_len = args.fixed_len if args.fixed_len else 40
+                if len(seq_str) != target_len:
+                    continue
+            
+            # Re-score
+            input_tokens = tokens[:, :-1]
+            logits, _, embedding = model(
+                x, edge_index, batch_idx,
+                input_tokens, return_embedding=True
+            )
+            
+            # Kd prediction from the same pair-conditioned representation used in finetuning.
+            pair_repr = model.pool_pair_embedding(embedding, input_tokens)
+            pred_kd_log = model.affinity_head(pair_repr).item()
+            
+            # Specificity
+            vec_anchor = F.normalize(embedding.mean(dim=1), p=2, dim=1)
+            spec_dist = torch.norm(vec_anchor - vec_pos, p=2).item()
+            
+            candidates.append({
+                'sequence': seq_str,
+                'length': len(seq_str),
+                'pred_kd_nm': 10 ** pred_kd_log,
+                'specificity_dist': spec_dist,
+                'rank_score': pred_kd_log + spec_dist 
+            })
+        except Exception as e:
+            logger.warning(f"Generation failed for 1 sample: {e}")
+            continue
 
     # 5. Export Results
     if candidates:

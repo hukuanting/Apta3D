@@ -1,0 +1,42 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    43:
+HEADER 0  - Pocket Score                      : -0.0985
+HEADER 1  - Drug Score                        : 0.0006
+HEADER 2  - Number of V. Vertices             :    20
+HEADER 3  - Mean alpha-sphere radius          : 4.1546
+HEADER 4  - Mean alpha-sphere SA              : 0.7494
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : -29.6000
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Volume Score                      : 4.4000
+HEADER 9  - Real volume (approximation)       : 404.5482
+HEADER 10 - Charge Score                      :     2
+HEADER 11 - Local hydrophobic density Score   : 6.0000
+HEADER 12 - Number of apolar alpha sphere     :     7
+HEADER 13 - Proportion of apolar alpha sphere : 0.3500
+ATOM      1    C STP    43      -3.276  14.063  84.484    0.00     4.03
+ATOM      2    O STP    43       1.163   9.648  82.438    0.00     4.64
+ATOM      3    O STP    43       1.070   9.580  82.157    0.00     4.39
+ATOM      4    O STP    43      -1.058   9.143  83.042    0.00     3.89
+ATOM      5    O STP    43      -1.069   9.144  83.038    0.00     3.89
+ATOM      6    O STP    43       1.970   8.068  82.478    0.00     4.60
+ATOM      7    O STP    43       2.570  13.771  80.008    0.00     4.45
+ATOM      8    O STP    43       1.651  12.644  80.874    0.00     4.35
+ATOM      9    C STP    43       1.537  12.453  80.960    0.00     4.35
+ATOM     10    O STP    43       1.102  10.588  81.797    0.00     4.29
+ATOM     11    O STP    43       1.054  11.833  81.703    0.00     4.63
+ATOM     12    C STP    43       1.505  12.405  81.035    0.00     4.37
+ATOM     13    O STP    43       1.152  10.733  81.898    0.00     4.42
+ATOM     14    O STP    43       1.247  10.811  81.768    0.00     4.31
+ATOM     15    C STP    43      -2.460  13.769  83.023    0.00     3.87
+ATOM     16    C STP    43      -1.186  12.148  82.200    0.00     3.89
+ATOM     17    O STP    43       0.498  11.269  80.575    0.00     3.46
+ATOM     18    C STP    43       0.621  11.702  80.825    0.00     3.86
+ATOM     19    C STP    43       0.587  11.714  80.674    0.00     3.74
+ATOM     20    O STP    43       0.548  11.510  80.676    0.00     3.65
+TER
+END

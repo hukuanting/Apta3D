@@ -1,0 +1,47 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket   157:
+HEADER 0  - Pocket Score                      : -0.1128
+HEADER 1  - Drug Score                        : 0.0003
+HEADER 2  - Number of V. Vertices             :    25
+HEADER 3  - Mean alpha-sphere radius          : 4.1341
+HEADER 4  - Mean alpha-sphere SA              : 0.5234
+HEADER 5  - Mean B-factor                     : 0.7667
+HEADER 6  - Hydrophobicity Score              : 14.1429
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 4.2857
+HEADER 9  - Real volume (approximation)       : 415.9484
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 4.6667
+HEADER 12 - Number of apolar alpha sphere     :     6
+HEADER 13 - Proportion of apolar alpha sphere : 0.2400
+ATOM      1    O STP   157      16.899  64.925  -4.552    0.00     4.04
+ATOM      2    O STP   157      16.039  65.316  -5.266    0.00     4.36
+ATOM      3    O STP   157      15.152  65.887  -5.477    0.00     4.45
+ATOM      4    O STP   157      18.432  66.326  -5.795    0.00     3.93
+ATOM      5    C STP   157      19.020  67.354  -6.023    0.00     4.24
+ATOM      6    O STP   157      17.465  66.069  -5.370    0.00     4.12
+ATOM      7    O STP   157      17.929  66.863  -5.550    0.00     4.14
+ATOM      8    O STP   157      17.097  63.286  -3.669    0.00     4.08
+ATOM      9    O STP   157      15.123  65.956  -5.498    0.00     4.45
+ATOM     10    C STP   157      16.242  62.500  -3.444    0.00     4.12
+ATOM     11    O STP   157      17.119  63.262  -3.661    0.00     4.08
+ATOM     12    C STP   157      16.113  57.863  -2.790    0.00     4.46
+ATOM     13    O STP   157      16.962  63.183  -3.705    0.00     4.10
+ATOM     14    O STP   157      16.880  63.070  -3.634    0.00     4.09
+ATOM     15    O STP   157      17.055  63.236  -3.672    0.00     4.09
+ATOM     16    C STP   157      16.083  62.406  -3.455    0.00     4.16
+ATOM     17    O STP   157      15.227  59.101  -1.886    0.00     4.56
+ATOM     18    O STP   157      16.208  62.305  -3.340    0.00     4.09
+ATOM     19    O STP   157      17.769  62.960  -3.169    0.00     3.66
+ATOM     20    O STP   157      17.697  62.839  -3.118    0.00     3.62
+ATOM     21    O STP   157      15.525  59.459  -1.704    0.00     4.17
+ATOM     22    C STP   157      15.918  60.551  -2.754    0.00     4.07
+ATOM     23    C STP   157      15.731  60.363  -2.712    0.00     4.21
+ATOM     24    O STP   157      16.519  62.378  -3.315    0.00     3.98
+ATOM     25    O STP   157      16.222  62.264  -3.314    0.00     4.08
+TER
+END

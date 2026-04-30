@@ -1,0 +1,31 @@
+{
+  "checkpoint_path": "sandbox\\new_model\\artifacts\\checkpoints\\finetune_all_official_v6\\best.pt",
+  "generator_ckpt": "sandbox\\new_model\\artifacts\\checkpoints\\generator_dpo_official_v3\\best.pt",
+  "complex_path": "C:\\Users\\User\\Desktop\\mLab\\code\\project\\temp_ui_uploads\\hd22_ans.cif",
+  "pure_path": "C:\\Users\\User\\Desktop\\mLab\\code\\project\\temp_ui_uploads\\thrombin.cif",
+  "mode": "all",
+  "candidate_mode": "generator_only",
+  "target_min_len": 11,
+  "target_max_len": 40,
+  "num_detected_dna_chains": 1,
+  "num_sites_built": 2,
+  "sites": [
+    {
+      "site_id": "D_S1",
+      "dna_chain_id": "D",
+      "pure_contact_residues": "H:403;H:404;H:405;H:406;H:407;H:408;H:409;H:411;H:412;H:414;H:417;H:418;H:449;H:451;H:452;H:453;H:454;H:489;H:490;H:494;H:495;H:502;H:503;H:504;H:572;H:574;H:576;H:577",
+      "complex_contact_residues": "H:87;H:88;H:89;H:90;H:91;H:92;H:93;H:95;H:96;H:97;H:100;H:101;H:129;H:131;H:132;H:133;H:134;H:164;H:165;H:169;H:170;H:177;H:178;H:179;H:240;H:242;H:244;H:245"
+    },
+    {
+      "site_id": "D_S2",
+      "dna_chain_id": "D",
+      "pure_contact_residues": "H:443;H:564",
+      "complex_contact_residues": "H:126;H:232"
+    }
+  ],
+  "all_site_output_dir": "C:\\Users\\User\\Desktop\\mLab\\code\\project\\sandbox\\new_model\\artifacts\\inference\\official_v3_hd22_final\\ALL_SITES",
+  "top_sequence": "TGGGGGCGTAGTGGGTGGGTAGGTGGTGGTGGGGA",
+  "top_all_site_score": 3.6130753517150875,
+  "top_min_compatibility_score": 3.067570686340332,
+  "top_mean_compatibility_score": 4.885919570922852
+}

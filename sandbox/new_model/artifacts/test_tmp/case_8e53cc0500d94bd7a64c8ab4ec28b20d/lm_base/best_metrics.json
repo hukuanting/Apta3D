@@ -1,0 +1,12 @@
+{
+  "loss": 1.4939008243066891,
+  "perplexity": 4.454437651370589,
+  "grad_norm": 0.0,
+  "skipped_steps": 0,
+  "seq_validity": 1.0,
+  "seq_unique_frac": 1.0,
+  "seq_distinct_1": 0.08333333333333333,
+  "seq_distinct_2": 0.2826086956521739,
+  "seq_mean_len": 24.0,
+  "seq_median_len": 24.0
+}

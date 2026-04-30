@@ -106,16 +106,15 @@ def count_cpg(sequence):
 
 def check_g_quadruplex(sequence):
     """
-    Detects potential G-quadruplex motifs using regex.
-    Pattern: G{3,} N{1,7} G{3,} N{1,7} G{3,} N{1,7} G{3,}
-    Returns True if motif is found.
+    Detects potential G-quadruplex motifs.
+    Supports classic G3+ tracts and G2 (thrombin aptamer-like) tracts.
     """
-    # Simple regex for G4. 
-    # G3+ means 3 or more Gs.
-    # . is any char, {1,7} is loop length 1-7.
-    pattern = r"G{3,}.{1,7}G{3,}.{1,7}G{3,}.{1,7}G{3,}"
-    match = re.search(pattern, sequence)
-    return bool(match)
+    seq = sequence.upper()
+    # Classic: G3+ tracts
+    pattern_g3 = r"G{3,}.{1,7}G{3,}.{1,7}G{3,}.{1,7}G{3,}"
+    # TBA-like: G2+ tracts
+    pattern_g2 = r"G{2,}.{1,7}G{2,}.{1,7}G{2,}.{1,7}G{2,}"
+    return bool(re.search(pattern_g3, seq)) or bool(re.search(pattern_g2, seq))
 
 def analyze_folding(seq):
     # Basic cleaning
@@ -127,6 +126,11 @@ def analyze_folding(seq):
     end_protection = check_end_protection(structure)
     cpg_count = count_cpg(clean_seq)
     has_g4 = check_g_quadruplex(clean_seq)
+    # If G4 is detected but Nussinov fails to find pairs, avoid returning a misleading zero
+    if has_g4 and pairs == 0:
+        ratio = max(ratio, 0.35)
+        if not structure:
+            structure = "G4"
     
     return pd.Series([pairs, ratio, structure, end_protection, cpg_count, has_g4])
 

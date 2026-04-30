@@ -1,0 +1,79 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    69:
+HEADER 0  - Pocket Score                      : -0.0292
+HEADER 1  - Drug Score                        : 0.0211
+HEADER 2  - Number of V. Vertices             :    57
+HEADER 3  - Mean alpha-sphere radius          : 3.9015
+HEADER 4  - Mean alpha-sphere SA              : 0.4974
+HEADER 5  - Mean B-factor                     : 0.7014
+HEADER 6  - Hydrophobicity Score              : 20.4545
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 4.2727
+HEADER 9  - Real volume (approximation)       : 329.4958
+HEADER 10 - Charge Score                      :     2
+HEADER 11 - Local hydrophobic density Score   : 28.0000
+HEADER 12 - Number of apolar alpha sphere     :    29
+HEADER 13 - Proportion of apolar alpha sphere : 0.5088
+ATOM      1    C STP    69     -29.399 -12.716  35.347    0.00     4.34
+ATOM      2    O STP    69     -30.840 -16.637  39.493    0.00     4.34
+ATOM      3    O STP    69     -30.887 -16.738  39.920    0.00     4.41
+ATOM      4    O STP    69     -31.170 -15.508  38.635    0.00     3.82
+ATOM      5    C STP    69     -29.847 -12.708  35.107    0.00     4.30
+ATOM      6    O STP    69     -30.424 -14.179  35.954    0.00     3.99
+ATOM      7    C STP    69     -30.532 -13.967  35.732    0.00     3.99
+ATOM      8    O STP    69     -31.014 -14.138  36.085    0.00     3.69
+ATOM      9    O STP    69     -30.704 -13.792  35.574    0.00     3.97
+ATOM     10    O STP    69     -31.228 -15.462  38.571    0.00     3.76
+ATOM     11    O STP    69     -31.188 -15.493  38.681    0.00     3.80
+ATOM     12    O STP    69     -31.405 -15.111  39.385    0.00     3.44
+ATOM     13    O STP    69     -31.308 -15.630  39.521    0.00     3.73
+ATOM     14    O STP    69     -31.331 -15.543  39.535    0.00     3.67
+ATOM     15    C STP    69     -31.830 -13.410  34.153    0.00     3.56
+ATOM     16    C STP    69     -31.735 -13.539  34.345    0.00     3.53
+ATOM     17    O STP    69     -31.947 -13.361  34.080    0.00     3.52
+ATOM     18    C STP    69     -30.564 -14.501  35.503    0.00     3.55
+ATOM     19    C STP    69     -31.753 -13.570  34.311    0.00     3.50
+ATOM     20    O STP    69     -30.603 -12.962  35.068    0.00     4.10
+ATOM     21    O STP    69     -31.498 -12.213  34.142    0.00     3.82
+ATOM     22    C STP    69     -26.706 -10.661  34.844    0.00     3.67
+ATOM     23    C STP    69     -26.737 -10.730  34.781    0.00     3.74
+ATOM     24    C STP    69     -27.506 -10.752  34.920    0.00     3.71
+ATOM     25    C STP    69     -27.820 -10.651  35.089    0.00     3.62
+ATOM     26    C STP    69     -30.031 -12.681  35.040    0.00     4.27
+ATOM     27    C STP    69     -30.181 -12.653  34.993    0.00     4.24
+ATOM     28    C STP    69     -30.245 -12.706  34.999    0.00     4.22
+ATOM     29    C STP    69     -30.736 -12.824  34.833    0.00     4.06
+ATOM     30    C STP    69     -31.768 -13.336  34.162    0.00     3.59
+ATOM     31    O STP    69     -31.695 -12.955  34.083    0.00     3.66
+ATOM     32    O STP    69     -31.616 -12.691  33.947    0.00     3.67
+ATOM     33    O STP    69     -31.512 -12.579  34.096    0.00     3.80
+ATOM     34    O STP    69     -30.430 -14.269  35.915    0.00     3.91
+ATOM     35    O STP    69     -30.545 -14.573  35.535    0.00     3.53
+ATOM     36    O STP    69     -30.388 -14.209  35.996    0.00     3.99
+ATOM     37    O STP    69     -30.008 -14.734  36.821    0.00     4.02
+ATOM     38    O STP    69     -29.719 -14.135  36.290    0.00     4.06
+ATOM     39    O STP    69     -29.808 -14.454  36.610    0.00     4.03
+ATOM     40    O STP    69     -31.555 -12.017  34.079    0.00     3.77
+ATOM     41    O STP    69     -31.641 -11.831  34.036    0.00     3.69
+ATOM     42    O STP    69     -31.634 -11.876  33.982    0.00     3.68
+ATOM     43    C STP    69     -31.542 -11.086  34.171    0.00     3.42
+ATOM     44    C STP    69     -30.204 -12.632  34.966    0.00     4.23
+ATOM     45    O STP    69     -31.322 -12.331  34.213    0.00     3.90
+ATOM     46    C STP    69     -31.213 -12.410  34.282    0.00     3.94
+ATOM     47    O STP    69     -31.267 -12.397  34.232    0.00     3.93
+ATOM     48    C STP    69     -27.920 -10.934  35.057    0.00     3.72
+ATOM     49    C STP    69     -27.631 -10.878  34.942    0.00     3.74
+ATOM     50    C STP    69     -28.365 -12.810  33.829    0.00     3.63
+ATOM     51    C STP    69     -28.528 -12.146  35.254    0.00     4.19
+ATOM     52    C STP    69     -29.123 -12.604  35.235    0.00     4.35
+ATOM     53    C STP    69     -29.828 -12.692  35.080    0.00     4.30
+ATOM     54    C STP    69     -29.803 -12.700  35.028    0.00     4.26
+ATOM     55    C STP    69     -29.946 -12.679  35.046    0.00     4.28
+ATOM     56    C STP    69     -28.038 -12.553  35.038    0.00     4.37
+ATOM     57    C STP    69     -27.921 -12.552  34.990    0.00     4.37
+TER
+END

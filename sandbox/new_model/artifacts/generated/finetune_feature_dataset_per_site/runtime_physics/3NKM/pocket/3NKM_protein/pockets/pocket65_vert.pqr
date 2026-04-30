@@ -1,0 +1,43 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    65:
+HEADER 0  - Pocket Score                      : -0.0959
+HEADER 1  - Drug Score                        : 0.0001
+HEADER 2  - Number of V. Vertices             :    21
+HEADER 3  - Mean alpha-sphere radius          : 3.9115
+HEADER 4  - Mean alpha-sphere SA              : 0.4534
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : -1.2500
+HEADER 7  - Polarity Score                    :     8
+HEADER 8  - Volume Score                      : 5.2500
+HEADER 9  - Real volume (approximation)       : 188.8852
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 0.0000
+HEADER 12 - Number of apolar alpha sphere     :     0
+HEADER 13 - Proportion of apolar alpha sphere : 0.0000
+ATOM      1    O STP    65       0.350  11.498   9.025    0.00     3.56
+ATOM      2    O STP    65       1.403  13.004   9.602    0.00     4.08
+ATOM      3    O STP    65      -0.551  10.728  10.790    0.00     4.29
+ATOM      4    O STP    65       1.750  12.839   8.899    0.00     3.78
+ATOM      5    O STP    65       1.496  13.015   9.717    0.00     4.06
+ATOM      6    O STP    65       0.079  11.679   9.644    0.00     3.91
+ATOM      7    O STP    65      -0.164  11.480  10.122    0.00     4.08
+ATOM      8    O STP    65       0.707  12.438   9.801    0.00     4.00
+ATOM      9    O STP    65       0.492  12.216   9.963    0.00     4.00
+ATOM     10    O STP    65       1.193  13.544   9.411    0.00     3.80
+ATOM     11    O STP    65       0.806  13.316   9.491    0.00     3.66
+ATOM     12    O STP    65       1.699  12.996   9.731    0.00     3.97
+ATOM     13    O STP    65       1.505  12.862  10.063    0.00     3.98
+ATOM     14    O STP    65       1.512  12.746  11.050    0.00     3.70
+ATOM     15    O STP    65      -0.722   9.792  10.957    0.00     4.31
+ATOM     16    O STP    65       1.322  12.387  10.824    0.00     3.91
+ATOM     17    O STP    65       1.295  12.606  11.748    0.00     3.55
+ATOM     18    O STP    65       1.446  12.582  11.258    0.00     3.73
+ATOM     19    O STP    65      -0.163  11.077  10.851    0.00     4.11
+ATOM     20    O STP    65       0.757  12.002  10.821    0.00     3.94
+ATOM     21    O STP    65       0.727  12.114  11.332    0.00     3.71
+TER
+END

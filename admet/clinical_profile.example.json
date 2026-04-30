@@ -1,0 +1,28 @@
+{
+  "name": "custom_iv_profile",
+  "use_case": "therapeutic",
+  "administration_route": "iv",
+  "target_location": "blood",
+  "exposure_goal": "sustained",
+  "target_type": "protein",
+  "need_internalization": false,
+  "biofluid": "serum",
+  "serum_percent": 100.0,
+  "ionic_strength_mM": 150.0,
+  "magnesium_mM": 1.0,
+  "potassium_mM": 5.0,
+  "ph": 7.4,
+  "temperature_c": 37.0,
+  "species": "human",
+  "formulation": "naked",
+  "selected_modifications": [
+    "2'-O-methyl",
+    "PEGylation"
+  ],
+  "dose_nM": 10.0,
+  "safety_tolerance": "standard",
+  "preferred_length_min": 25,
+  "preferred_length_max": 55,
+  "allow_g4": true,
+  "max_cpg": 1
+}

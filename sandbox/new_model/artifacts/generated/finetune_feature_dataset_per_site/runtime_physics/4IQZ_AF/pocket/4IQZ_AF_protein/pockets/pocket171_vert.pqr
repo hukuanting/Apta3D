@@ -1,0 +1,41 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket   171:
+HEADER 0  - Pocket Score                      : -0.1321
+HEADER 1  - Drug Score                        : 0.0002
+HEADER 2  - Number of V. Vertices             :    19
+HEADER 3  - Mean alpha-sphere radius          : 3.9115
+HEADER 4  - Mean alpha-sphere SA              : 0.4281
+HEADER 5  - Mean B-factor                     : 0.8525
+HEADER 6  - Hydrophobicity Score              : 11.0000
+HEADER 7  - Polarity Score                    :     5
+HEADER 8  - Volume Score                      : 4.0000
+HEADER 9  - Real volume (approximation)       : 215.6803
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 2.0000
+HEADER 12 - Number of apolar alpha sphere     :     3
+HEADER 13 - Proportion of apolar alpha sphere : 0.1579
+ATOM      1    O STP   171     -42.937   0.629 -18.316    0.00     3.80
+ATOM      2    O STP   171     -41.711   0.177 -17.541    0.00     3.53
+ATOM      3    O STP   171     -41.382  -1.635 -17.763    0.00     4.44
+ATOM      4    C STP   171     -41.397  -2.307 -15.236    0.00     3.65
+ATOM      5    C STP   171     -40.355  -1.615 -17.575    0.00     4.00
+ATOM      6    O STP   171     -40.818  -1.851 -17.488    0.00     4.23
+ATOM      7    C STP   171     -40.750  -1.614 -17.774    0.00     4.22
+ATOM      8    O STP   171     -40.916  -1.673 -17.777    0.00     4.31
+ATOM      9    O STP   171     -41.387  -2.505 -15.666    0.00     3.91
+ATOM     10    O STP   171     -41.309  -1.845 -17.414    0.00     4.35
+ATOM     11    O STP   171     -41.268  -1.923 -17.131    0.00     4.24
+ATOM     12    O STP   171     -40.840  -1.857 -17.474    0.00     4.23
+ATOM     13    O STP   171     -40.813  -1.860 -17.478    0.00     4.22
+ATOM     14    O STP   171     -39.610  -3.090 -15.003    0.00     3.46
+ATOM     15    O STP   171     -38.002  -3.408 -15.556    0.00     3.53
+ATOM     16    O STP   171     -38.636  -4.035 -14.427    0.00     3.42
+ATOM     17    O STP   171     -38.648  -3.300 -14.906    0.00     3.60
+ATOM     18    O STP   171     -38.194  -3.122 -15.532    0.00     3.65
+ATOM     19    O STP   171     -37.801  -2.822 -15.699    0.00     3.54
+TER
+END

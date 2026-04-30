@@ -1,0 +1,14 @@
+{
+  "total_rows": 543,
+  "branch_counts": {
+    "literature_af3": 421,
+    "rcsb_real": 122
+  },
+  "with_kd_count": 421,
+  "strong_structure_count": 122,
+  "sequence_loss_enabled_count": 504,
+  "ready_count": 543,
+  "unique_uniprot": 185,
+  "output_csv": "sandbox\\new_model\\artifacts\\generated\\finetune_master_metadata.csv",
+  "output_parquet": "sandbox\\new_model\\artifacts\\generated\\finetune_master_metadata.parquet"
+}

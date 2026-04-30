@@ -1,0 +1,55 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    45:
+HEADER 0  - Pocket Score                      : -0.0110
+HEADER 1  - Drug Score                        : 0.0036
+HEADER 2  - Number of V. Vertices             :    33
+HEADER 3  - Mean alpha-sphere radius          : 3.7276
+HEADER 4  - Mean alpha-sphere SA              : 0.4764
+HEADER 5  - Mean B-factor                     : 0.8832
+HEADER 6  - Hydrophobicity Score              : 33.3636
+HEADER 7  - Polarity Score                    :     5
+HEADER 8  - Volume Score                      : 4.4545
+HEADER 9  - Real volume (approximation)       : 339.3801
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 12.8571
+HEADER 12 - Number of apolar alpha sphere     :    14
+HEADER 13 - Proportion of apolar alpha sphere : 0.4242
+ATOM      1    O STP    45      22.321  39.979   8.732    0.00     3.65
+ATOM      2    O STP    45      24.894  42.890   7.838    0.00     4.64
+ATOM      3    O STP    45      22.357  42.191   6.702    0.00     4.07
+ATOM      4    C STP    45      22.173  39.913   8.815    0.00     3.56
+ATOM      5    O STP    45      22.075  41.953   6.878    0.00     3.98
+ATOM      6    O STP    45      21.975  40.307   8.677    0.00     3.87
+ATOM      7    O STP    45      22.095  40.670   8.686    0.00     4.03
+ATOM      8    C STP    45      21.851  40.246   8.750    0.00     3.79
+ATOM      9    C STP    45      21.190  40.689   9.336    0.00     3.71
+ATOM     10    O STP    45      24.185  41.303   8.963    0.00     4.51
+ATOM     11    O STP    45      24.749  39.598   9.022    0.00     3.88
+ATOM     12    C STP    45      24.434  39.866   9.027    0.00     3.87
+ATOM     13    C STP    45      23.736  41.532   9.860    0.00     3.94
+ATOM     14    O STP    45      23.250  41.566  10.270    0.00     3.62
+ATOM     15    C STP    45      20.627  40.979   9.344    0.00     3.44
+ATOM     16    C STP    45      20.917  40.301   9.489    0.00     3.50
+ATOM     17    C STP    45      20.973  40.388   9.412    0.00     3.57
+ATOM     18    C STP    45      20.967  40.342   9.405    0.00     3.56
+ATOM     19    O STP    45      20.713  43.619   6.173    0.00     3.77
+ATOM     20    C STP    45      20.634  44.269   6.211    0.00     3.67
+ATOM     21    O STP    45      21.810  46.026   6.895    0.00     3.50
+ATOM     22    O STP    45      21.783  46.050   6.923    0.00     3.48
+ATOM     23    O STP    45      23.735  44.745   7.558    0.00     3.61
+ATOM     24    O STP    45      19.970  43.386   6.419    0.00     3.72
+ATOM     25    O STP    45      20.182  43.661   6.234    0.00     3.78
+ATOM     26    O STP    45      20.216  44.649   6.275    0.00     3.68
+ATOM     27    O STP    45      21.551  46.089   6.987    0.00     3.40
+ATOM     28    O STP    45      20.203  44.756   6.296    0.00     3.67
+ATOM     29    C STP    45      20.900  45.348   6.441    0.00     3.56
+ATOM     30    O STP    45      21.331  45.777   6.668    0.00     3.51
+ATOM     31    C STP    45      21.024  45.662   6.409    0.00     3.50
+ATOM     32    C STP    45      20.072  44.842   6.092    0.00     3.50
+ATOM     33    C STP    45      19.987  45.184   6.084    0.00     3.45
+TER
+END

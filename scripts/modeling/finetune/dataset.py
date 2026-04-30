@@ -13,6 +13,7 @@ from torch.utils.data import Dataset
 from torch_geometric.data import Data
 from pathlib import Path
 import logging
+import random
 
 logger = logging.getLogger(__name__)
 
@@ -22,28 +23,79 @@ NUCLEIC_ACID_VOCAB = {
 }
 
 class AptamerAugmentation:
-    """Data augmentation for aptamer sequences and protein graphs."""
+    """Strong augmentation for small-data finetuning."""
     
-    def __init__(self, coord_noise_std=0.1, edge_dropout=0.1, feature_mask_prob=0.15):
+    def __init__(self,
+                 coord_noise_std=0.1,
+                 edge_dropout=0.1,
+                 feature_mask_prob=0.15,
+                 rot_prob=0.5,
+                 trans_std=0.5,
+                 esm2_dropout_prob=0.0,
+                 esm2_dropout_mode='node',
+                 esm2_scale=1.0,
+                 physchem_noise_std=0.0,
+                 physchem_dim=31,
+                 esm2_dim=640,
+                 seq_mutation_prob=0.0):
         self.coord_noise_std = coord_noise_std
         self.edge_dropout = edge_dropout
         self.feature_mask_prob = feature_mask_prob
+        self.rot_prob = rot_prob
+        self.trans_std = trans_std
+        self.esm2_dropout_prob = esm2_dropout_prob
+        self.esm2_dropout_mode = esm2_dropout_mode
+        self.esm2_scale = esm2_scale
+        self.physchem_noise_std = physchem_noise_std
+        self.physchem_dim = physchem_dim
+        self.esm2_dim = esm2_dim
+        self.seq_mutation_prob = seq_mutation_prob
         self.complement = {'A': 'T', 'T': 'A', 'C': 'G', 'G': 'C', 'N': 'N'}
     
     def reverse_complement(self, seq):
         """DNA reverse complement - effectively doubles dataset."""
         return ''.join(self.complement.get(b, b) for b in reversed(seq))
+
+    def augment_sequence(self, seq):
+        if self.seq_mutation_prob <= 0:
+            return seq
+        bases = ['A', 'C', 'G', 'T']
+        out = []
+        for b in seq:
+            if b in bases and random.random() < self.seq_mutation_prob:
+                choices = [x for x in bases if x != b]
+                out.append(random.choice(choices))
+            else:
+                out.append(b)
+        return ''.join(out)
+
+    def _random_rotation(self, pos):
+        if pos is None or pos.numel() == 0:
+            return pos
+        if random.random() > self.rot_prob:
+            return pos
+        a = torch.randn(3, 3, device=pos.device)
+        q, r = torch.linalg.qr(a)
+        if torch.det(q) < 0:
+            q[:, 0] = -q[:, 0]
+        return pos @ q
     
     def augment_coords(self, pos):
-        """Add Gaussian noise to atom coordinates."""
-        if pos is not None and self.coord_noise_std > 0:
+        """Rotation + translation + noise."""
+        if pos is None:
+            return pos
+        pos = self._random_rotation(pos)
+        if self.trans_std > 0:
+            shift = torch.randn(1, 3, device=pos.device) * self.trans_std
+            pos = pos + shift
+        if self.coord_noise_std > 0:
             noise = torch.randn_like(pos) * self.coord_noise_std
-            return pos + noise
+            pos = pos + noise
         return pos
     
     def augment_edges(self, edge_index, num_nodes):
         """Randomly drop edges."""
-        if edge_index is not None and self.edge_dropout > 0:
+        if edge_index is not None and edge_index.numel() > 0 and self.edge_dropout > 0:
             mask = torch.rand(edge_index.size(1)) > self.edge_dropout
             return edge_index[:, mask]
         return edge_index
@@ -55,6 +107,55 @@ class AptamerAugmentation:
             x = x.clone()
             x[mask.expand_as(x)] = 0
         return x
+
+    def apply_physchem_noise(self, x):
+        if self.physchem_noise_std <= 0 or x is None:
+            return x
+        if x.size(1) >= self.physchem_dim:
+            x = x.clone()
+            noise = torch.randn_like(x[:, :self.physchem_dim]) * self.physchem_noise_std
+            x[:, :self.physchem_dim] += noise
+        return x
+
+    def apply_esm2_dropout(self, x):
+        if self.esm2_dropout_prob <= 0 or x is None:
+            return x
+        start = self.physchem_dim
+        end = self.physchem_dim + self.esm2_dim
+        if x.size(1) < end:
+            return x
+        x = x.clone()
+        esm = x[:, start:end]
+        if self.esm2_dropout_mode == 'feature':
+            mask = torch.rand_like(esm) < self.esm2_dropout_prob
+            esm[mask] = 0
+        else:
+            mask = (torch.rand(esm.size(0), 1, device=esm.device) < self.esm2_dropout_prob)
+            esm = esm * (~mask)
+        x[:, start:end] = esm
+        return x
+
+    def apply_esm2_scale(self, x):
+        if x is None:
+            return x
+        if self.esm2_scale == 1.0:
+            return x
+        start = self.physchem_dim
+        end = self.physchem_dim + self.esm2_dim
+        if x.size(1) < end:
+            return x
+        x = x.clone()
+        x[:, start:end] = x[:, start:end] * self.esm2_scale
+        return x
+
+    def apply_graph_augmentation(self, x, pos, edge_index):
+        x = self.mask_features(x)
+        x = self.apply_physchem_noise(x)
+        x = self.apply_esm2_scale(x)
+        x = self.apply_esm2_dropout(x)
+        pos = self.augment_coords(pos)
+        edge_index = self.augment_edges(edge_index, x.size(0))
+        return x, pos, edge_index
 
 
 class AptaFinetuneDataset(Dataset):
@@ -70,7 +171,7 @@ class AptaFinetuneDataset(Dataset):
     """
     
     def __init__(self, graph_dir, csv_file, max_seq_len=150, 
-                 augment=True, use_reverse_complement=True):
+                 augment=True, use_reverse_complement=True, augment_config=None):
         self.graph_dir = Path(graph_dir)
         self.max_seq_len = max_seq_len
         self.augment = augment
@@ -90,8 +191,12 @@ class AptaFinetuneDataset(Dataset):
                     'sample_id': sample_id,
                     'graph_path': graph_path,
                     'dna_sequence': str(row['dna_sequence']),
-                    'kd_nm': float(row['kd_nm']) if pd.notna(row['kd_nm']) else 100.0,
+                    'kd_nm': float(row['kd_nm']) if pd.notna(row['kd_nm']) else float('nan'),
                     'iptm': float(row['iptm']) if pd.notna(row['iptm']) else 0.5,
+                    'sample_weight_cls': float(row['sample_weight_cls']) if 'sample_weight_cls' in row and pd.notna(row['sample_weight_cls']) else 1.0,
+                    'sample_weight_kd': float(row['sample_weight_kd']) if 'sample_weight_kd' in row and pd.notna(row['sample_weight_kd']) else 1.0,
+                    'source_group': str(row['source_group']) if 'source_group' in row and pd.notna(row['source_group']) else 'UNKNOWN',
+                    'evidence_tier': str(row['evidence_tier']) if 'evidence_tier' in row and pd.notna(row['evidence_tier']) else 'C',
                     'is_rc': False  # Original sequence
                 })
                 
@@ -101,15 +206,23 @@ class AptaFinetuneDataset(Dataset):
                         'sample_id': sample_id,
                         'graph_path': graph_path,
                         'dna_sequence': self._reverse_complement(str(row['dna_sequence'])),
-                        'kd_nm': float(row['kd_nm']) if pd.notna(row['kd_nm']) else 100.0,
+                        'kd_nm': float(row['kd_nm']) if pd.notna(row['kd_nm']) else float('nan'),
                         'iptm': float(row['iptm']) if pd.notna(row['iptm']) else 0.5,
+                        'sample_weight_cls': float(row['sample_weight_cls']) if 'sample_weight_cls' in row and pd.notna(row['sample_weight_cls']) else 1.0,
+                        'sample_weight_kd': float(row['sample_weight_kd']) if 'sample_weight_kd' in row and pd.notna(row['sample_weight_kd']) else 1.0,
+                        'source_group': str(row['source_group']) if 'source_group' in row and pd.notna(row['source_group']) else 'UNKNOWN',
+                        'evidence_tier': str(row['evidence_tier']) if 'evidence_tier' in row and pd.notna(row['evidence_tier']) else 'C',
                         'is_rc': True  # Reverse complement
                     })
         
         logger.info(f"Loaded {len(self.samples)} samples ({len(self.df)} original + RC)")
         
         # Augmentation
-        self.augmenter = AptamerAugmentation() if augment else None
+        if augment:
+            augment_config = augment_config or {}
+            self.augmenter = AptamerAugmentation(**augment_config)
+        else:
+            self.augmenter = None
         
         # Vocab
         self.vocab = NUCLEIC_ACID_VOCAB
@@ -142,14 +255,14 @@ class AptaFinetuneDataset(Dataset):
         else:
             edge_index = graph_data['edge_index']
         
-        # Apply augmentation
+        # Apply augmentation (graph)
         if self.augmenter is not None:
-            x = self.augmenter.mask_features(x)
-            pos = self.augmenter.augment_coords(pos)
-            edge_index = self.augmenter.augment_edges(edge_index, x.size(0))
+            x, pos, edge_index = self.augmenter.apply_graph_augmentation(x, pos, edge_index)
         
         # Encode DNA sequence
         seq_str = sample['dna_sequence']
+        if self.augmenter is not None:
+            seq_str = self.augmenter.augment_sequence(seq_str)
         seq_indices = [self.vocab['<sos>']] + \
                       [self.vocab.get(c.upper(), self.vocab['N']) for c in seq_str] + \
                       [self.vocab['<eos>']]
@@ -183,8 +296,12 @@ class AptaFinetuneDataset(Dataset):
             tgt_pos = torch.zeros((self.max_seq_len, 3), dtype=torch.float)
             has_struct = torch.tensor(0.0, dtype=torch.float)
 
-        # Kd: convert to log10 scale for regression
-        kd_log = np.log10(max(sample['kd_nm'], 0.01))  # Avoid log(0)
+        # Kd supervision can be missing (e.g., structure-only RCSB rows).
+        kd_nm = float(sample['kd_nm']) if sample['kd_nm'] is not None else float('nan')
+        kd_available = float(np.isfinite(kd_nm) and kd_nm > 0.0)
+        kd_log = np.log10(max(kd_nm, 0.01)) if kd_available > 0 else 0.0
+        kd_weight = float(sample.get('sample_weight_kd', 1.0)) * kd_available
+        cls_weight = float(sample.get('sample_weight_cls', 1.0))
         
         return {
             'x': x,
@@ -195,6 +312,11 @@ class AptaFinetuneDataset(Dataset):
             'has_struct': has_struct,
             'kd_log': torch.tensor(kd_log, dtype=torch.float),
             'iptm': torch.tensor(sample['iptm'], dtype=torch.float),
+            'kd_weight': torch.tensor(kd_weight, dtype=torch.float),
+            'cls_weight': torch.tensor(cls_weight, dtype=torch.float),
+            'kd_available': torch.tensor(kd_available, dtype=torch.float),
+            'source_group': sample.get('source_group', 'UNKNOWN'),
+            'evidence_tier': sample.get('evidence_tier', 'C'),
             'sample_id': sample['sample_id']
         }
     
@@ -242,6 +364,11 @@ def finetune_collate_fn(batch):
     has_structs = []
     kd_logs = []
     iptms = []
+    kd_weights = []
+    cls_weights = []
+    kd_avails = []
+    source_groups = []
+    evidence_tiers = []
     sample_ids = []
     
     for item in batch:
@@ -257,6 +384,11 @@ def finetune_collate_fn(batch):
         has_structs.append(item['has_struct'])
         kd_logs.append(item['kd_log'])
         iptms.append(item['iptm'])
+        kd_weights.append(item.get('kd_weight', torch.tensor(1.0)))
+        cls_weights.append(item.get('cls_weight', torch.tensor(1.0)))
+        kd_avails.append(item.get('kd_available', torch.tensor(1.0)))
+        source_groups.append(item.get('source_group', 'UNKNOWN'))
+        evidence_tiers.append(item.get('evidence_tier', 'C'))
         sample_ids.append(item['sample_id'])
     
     # Batch graphs
@@ -272,5 +404,10 @@ def finetune_collate_fn(batch):
         'has_struct': torch.stack(has_structs),
         'kd_log': torch.stack(kd_logs),
         'iptm': torch.stack(iptms),
+        'kd_weight': torch.stack(kd_weights),
+        'cls_weight': torch.stack(cls_weights),
+        'kd_available': torch.stack(kd_avails),
+        'source_group': source_groups,
+        'evidence_tier': evidence_tiers,
         'sample_ids': sample_ids
     }

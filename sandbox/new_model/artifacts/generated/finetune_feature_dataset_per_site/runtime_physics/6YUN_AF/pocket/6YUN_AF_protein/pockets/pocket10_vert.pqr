@@ -1,0 +1,40 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    10:
+HEADER 0  - Pocket Score                      : -0.0357
+HEADER 1  - Drug Score                        : 0.0001
+HEADER 2  - Number of V. Vertices             :    18
+HEADER 3  - Mean alpha-sphere radius          : 3.9591
+HEADER 4  - Mean alpha-sphere SA              : 0.4676
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : -9.1250
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 4.1250
+HEADER 9  - Real volume (approximation)       : 351.6996
+HEADER 10 - Charge Score                      :     1
+HEADER 11 - Local hydrophobic density Score   : 3.0000
+HEADER 12 - Number of apolar alpha sphere     :     4
+HEADER 13 - Proportion of apolar alpha sphere : 0.2222
+ATOM      1    O STP    10      -5.855   7.271  10.644    0.00     4.52
+ATOM      2    O STP    10      -7.498   7.935  11.249    0.00     4.94
+ATOM      3    O STP    10      -3.171   8.872  11.150    0.00     4.42
+ATOM      4    O STP    10      -2.736   7.648  11.041    0.00     4.24
+ATOM      5    O STP    10      -8.399   5.778  10.975    0.00     3.76
+ATOM      6    O STP    10      -1.413   7.276  10.486    0.00     4.19
+ATOM      7    O STP    10      -5.122   6.894  10.677    0.00     4.27
+ATOM      8    O STP    10      -4.012   5.154  11.779    0.00     3.52
+ATOM      9    O STP    10      -5.492   6.608   9.979    0.00     3.93
+ATOM     10    C STP    10      -3.748   5.110  11.836    0.00     3.53
+ATOM     11    C STP    10      -1.943   6.583  10.184    0.00     3.86
+ATOM     12    O STP    10      -3.016   6.930  10.917    0.00     4.18
+ATOM     13    O STP    10      -2.557   6.838  10.736    0.00     4.10
+ATOM     14    O STP    10      -3.254   6.049  11.376    0.00     3.74
+ATOM     15    O STP    10      -1.630   6.318   9.586    0.00     3.61
+ATOM     16    C STP    10      -1.581   6.209   9.493    0.00     3.53
+ATOM     17    O STP    10      -3.968   4.224  12.598    0.00     3.46
+ATOM     18    C STP    10      -3.958   4.236  12.588    0.00     3.46
+TER
+END

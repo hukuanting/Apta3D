@@ -1,0 +1,37 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    71:
+HEADER 0  - Pocket Score                      : -0.1501
+HEADER 1  - Drug Score                        : 0.0006
+HEADER 2  - Number of V. Vertices             :    15
+HEADER 3  - Mean alpha-sphere radius          : 3.7850
+HEADER 4  - Mean alpha-sphere SA              : 0.4186
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : 26.1429
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 4.5714
+HEADER 9  - Real volume (approximation)       : 111.5770
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 10.0000
+HEADER 12 - Number of apolar alpha sphere     :    11
+HEADER 13 - Proportion of apolar alpha sphere : 0.7333
+ATOM      1    C STP    71     -46.150   0.475  32.806    0.00     3.97
+ATOM      2    C STP    71     -46.228   0.453  32.456    0.00     3.83
+ATOM      3    O STP    71     -46.431   0.081  33.210    0.00     3.93
+ATOM      4    O STP    71     -44.995   0.200  33.577    0.00     3.69
+ATOM      5    C STP    71     -45.752   0.201  33.202    0.00     3.83
+ATOM      6    O STP    71     -46.902  -0.230  32.034    0.00     3.42
+ATOM      7    O STP    71     -46.912  -0.447  33.125    0.00     3.72
+ATOM      8    C STP    71     -46.050   1.490  32.365    0.00     3.88
+ATOM      9    C STP    71     -45.180   1.454  32.577    0.00     3.77
+ATOM     10    C STP    71     -45.051   1.794  32.638    0.00     3.64
+ATOM     11    C STP    71     -45.045   1.804  32.638    0.00     3.63
+ATOM     12    C STP    71     -45.073   1.787  32.631    0.00     3.64
+ATOM     13    C STP    71     -45.943   1.261  32.339    0.00     3.98
+ATOM     14    C STP    71     -45.956   1.303  32.338    0.00     3.97
+ATOM     15    C STP    71     -46.030   1.176  32.066    0.00     3.88
+TER
+END

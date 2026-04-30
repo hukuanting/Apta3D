@@ -1,0 +1,13 @@
+seq_id,organ,auc_suv_h,cmax_suv,support_class,provenance
+APT001,aorta,2.0836800152348007,197.17714285714288,paper_supported,paper_or_reported
+APT001,venous,1.8701011457112255,15.86437208617362,paper_supported,paper_or_reported
+APT001,heart,0.5819263438265306,4.30855198605549,paper_supported,paper_table_s6
+APT001,lung,1.1839317449591573,8.441958357000294,paper_supported,paper_table_s6
+APT001,liver,0.47554725671840153,2.0192062323991893,paper_supported,paper_table_s6
+APT001,kidney,0.8116312284867516,13.693797671085433,paper_supported,paper_table_s6
+APT001,spleen,0.7484436422951357,8.36068240987046,paper_supported,paper_table_s6
+APT001,stomach,0.3199817710972561,1.8902980670083283,paper_supported,paper_table_s6
+APT001,pancreas,0.5643187259106964,1.9146051639558657,extension,surrogate_alias_of_other
+APT001,bone,0.07935711472604812,0.36652570154252423,paper_supported,paper_table_s6
+APT001,muscle,0.08687749778466103,0.3809248087976157,paper_supported,paper_table_s6
+APT001,tumor,0.36954349625851857,3.619345072000746,extension,inferred_extension

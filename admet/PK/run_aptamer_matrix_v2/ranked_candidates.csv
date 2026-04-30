@@ -1,0 +1,2 @@
+rank,seq_id,modifications,target_organ,target_auc_suv_h,kidney_auc_suv_h,liver_auc_suv_h,tumor_auc_suv_h,bladder_amount_auc_h,composite_score
+1,APT001,"peg,fluoro_2,ps,galnac",tumor,1.0453872867775513,2.285731644271247,1.3381717893185323,1.0453872867775513,0.003240965961417007,0.40305694309148393

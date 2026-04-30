@@ -1,0 +1,80 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    36:
+HEADER 0  - Pocket Score                      : -0.1131
+HEADER 1  - Drug Score                        : 0.0044
+HEADER 2  - Number of V. Vertices             :    58
+HEADER 3  - Mean alpha-sphere radius          : 3.8648
+HEADER 4  - Mean alpha-sphere SA              : 0.4576
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : 15.5333
+HEADER 7  - Polarity Score                    :    10
+HEADER 8  - Volume Score                      : 5.1333
+HEADER 9  - Real volume (approximation)       : 464.3868
+HEADER 10 - Charge Score                      :     4
+HEADER 11 - Local hydrophobic density Score   : 13.2000
+HEADER 12 - Number of apolar alpha sphere     :    15
+HEADER 13 - Proportion of apolar alpha sphere : 0.2586
+ATOM      1    O STP    36     145.236 -47.111  56.466    0.00     4.08
+ATOM      2    C STP    36     144.210 -47.476  53.458    0.00     4.44
+ATOM      3    O STP    36     144.881 -47.245  56.050    0.00     4.18
+ATOM      4    O STP    36     143.309 -48.350  55.032    0.00     4.64
+ATOM      5    C STP    36     147.351 -43.003  62.017    0.00     3.48
+ATOM      6    C STP    36     147.093 -42.882  61.831    0.00     3.55
+ATOM      7    O STP    36     145.720 -45.088  58.946    0.00     3.96
+ATOM      8    O STP    36     145.732 -43.041  59.429    0.00     3.83
+ATOM      9    O STP    36     145.575 -43.112  59.643    0.00     3.97
+ATOM     10    O STP    36     145.530 -43.226  59.566    0.00     3.99
+ATOM     11    O STP    36     145.233 -46.598  56.798    0.00     3.90
+ATOM     12    O STP    36     145.049 -46.895  56.360    0.00     4.05
+ATOM     13    O STP    36     145.074 -46.728  56.506    0.00     3.98
+ATOM     14    O STP    36     145.074 -46.617  56.147    0.00     3.81
+ATOM     15    O STP    36     145.254 -47.082  56.496    0.00     4.07
+ATOM     16    O STP    36     145.331 -47.023  56.636    0.00     4.02
+ATOM     17    O STP    36     145.449 -47.027  56.446    0.00     3.88
+ATOM     18    O STP    36     145.885 -46.893  56.377    0.00     3.49
+ATOM     19    O STP    36     146.520 -46.977  58.906    0.00     4.07
+ATOM     20    O STP    36     147.691 -46.739  58.807    0.00     3.40
+ATOM     21    C STP    36     147.364 -44.178  62.176    0.00     3.50
+ATOM     22    O STP    36     146.493 -43.026  61.455    0.00     3.72
+ATOM     23    O STP    36     145.812 -43.108  60.279    0.00     3.84
+ATOM     24    O STP    36     145.606 -44.826  60.112    0.00     4.03
+ATOM     25    C STP    36     146.924 -42.612  61.895    0.00     3.46
+ATOM     26    O STP    36     146.148 -42.172  61.749    0.00     3.51
+ATOM     27    O STP    36     145.873 -41.741  61.738    0.00     3.48
+ATOM     28    O STP    36     144.278 -46.348  52.435    0.00     4.22
+ATOM     29    O STP    36     145.102 -45.524  51.791    0.00     3.72
+ATOM     30    O STP    36     145.185 -44.796  60.157    0.00     3.75
+ATOM     31    O STP    36     145.499 -44.615  59.902    0.00     4.06
+ATOM     32    C STP    36     145.499 -44.235  59.860    0.00     4.01
+ATOM     33    O STP    36     145.392 -44.411  59.404    0.00     4.10
+ATOM     34    C STP    36     145.433 -43.790  59.517    0.00     4.03
+ATOM     35    O STP    36     145.133 -43.335  59.339    0.00     3.86
+ATOM     36    O STP    36     145.935 -45.491  60.279    0.00     3.97
+ATOM     37    O STP    36     146.519 -46.704  59.127    0.00     4.08
+ATOM     38    O STP    36     146.531 -46.899  58.990    0.00     4.08
+ATOM     39    C STP    36     146.567 -46.764  59.129    0.00     4.09
+ATOM     40    O STP    36     146.005 -48.581  58.172    0.00     3.94
+ATOM     41    O STP    36     146.492 -47.107  58.873    0.00     4.04
+ATOM     42    C STP    36     146.290 -48.626  58.474    0.00     3.91
+ATOM     43    C STP    36     146.750 -46.232  61.040    0.00     3.94
+ATOM     44    C STP    36     146.716 -46.640  59.915    0.00     3.92
+ATOM     45    C STP    36     146.395 -48.748  59.133    0.00     3.56
+ATOM     46    O STP    36     145.130 -43.336  59.337    0.00     3.85
+ATOM     47    O STP    36     144.714 -45.507  57.546    0.00     3.46
+ATOM     48    O STP    36     144.989 -44.355  59.094    0.00     3.89
+ATOM     49    O STP    36     145.641 -42.135  60.974    0.00     3.49
+ATOM     50    O STP    36     145.773 -41.720  61.599    0.00     3.47
+ATOM     51    O STP    36     145.311 -42.233  59.979    0.00     3.62
+ATOM     52    C STP    36     146.986 -44.595  61.981    0.00     3.65
+ATOM     53    O STP    36     146.518 -44.595  61.673    0.00     3.79
+ATOM     54    O STP    36     146.324 -45.010  61.383    0.00     3.88
+ATOM     55    C STP    36     146.880 -45.571  61.530    0.00     3.75
+ATOM     56    O STP    36     146.695 -46.500  61.457    0.00     3.75
+ATOM     57    C STP    36     146.655 -46.048  61.196    0.00     3.97
+ATOM     58    O STP    36     146.555 -45.927  61.177    0.00     3.97
+TER
+END

@@ -1,0 +1,42 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    62:
+HEADER 0  - Pocket Score                      : -0.0231
+HEADER 1  - Drug Score                        : 0.0000
+HEADER 2  - Number of V. Vertices             :    20
+HEADER 3  - Mean alpha-sphere radius          : 3.9277
+HEADER 4  - Mean alpha-sphere SA              : 0.5482
+HEADER 5  - Mean B-factor                     : 0.7464
+HEADER 6  - Hydrophobicity Score              : -1.3333
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Volume Score                      : 4.5000
+HEADER 9  - Real volume (approximation)       : 315.2971
+HEADER 10 - Charge Score                      :     1
+HEADER 11 - Local hydrophobic density Score   : 0.0000
+HEADER 12 - Number of apolar alpha sphere     :     0
+HEADER 13 - Proportion of apolar alpha sphere : 0.0000
+ATOM      1    O STP    62      27.578  -8.763  37.704    0.00     3.43
+ATOM      2    O STP    62      28.153 -10.400  36.981    0.00     4.59
+ATOM      3    O STP    62      26.950 -10.347  37.744    0.00     4.01
+ATOM      4    O STP    62      26.853 -11.454  38.959    0.00     3.90
+ATOM      5    O STP    62      26.685 -10.871  38.469    0.00     3.83
+ATOM      6    O STP    62      22.354 -10.953  40.780    0.00     4.15
+ATOM      7    O STP    62      20.865 -11.302  40.258    0.00     4.11
+ATOM      8    O STP    62      21.135 -10.825  40.227    0.00     3.95
+ATOM      9    O STP    62      23.855 -12.604  40.628    0.00     4.44
+ATOM     10    O STP    62      25.853 -10.049  38.201    0.00     3.55
+ATOM     11    O STP    62      25.917 -10.088  38.180    0.00     3.58
+ATOM     12    O STP    62      26.288 -10.321  38.004    0.00     3.80
+ATOM     13    O STP    62      26.180 -10.430  38.177    0.00     3.75
+ATOM     14    O STP    62      22.337 -10.269  40.799    0.00     3.83
+ATOM     15    O STP    62      21.148 -10.078  40.262    0.00     3.61
+ATOM     16    O STP    62      26.152 -12.133  39.719    0.00     3.89
+ATOM     17    O STP    62      24.342 -12.658  40.574    0.00     4.32
+ATOM     18    O STP    62      23.068 -10.617  42.929    0.00     3.63
+ATOM     19    O STP    62      22.361 -10.230  40.874    0.00     3.78
+ATOM     20    O STP    62      23.828 -12.620  40.591    0.00     4.41
+TER
+END

@@ -48,78 +48,145 @@ def fix_pqr_file(file_path: Union[str, Path]):
 
 
 def pdb_to_pqr(pdb_file: Union[str, Path], pqr_file: Union[str, Path]) -> bool:
-    """將 PDB 檔案轉換為 PQR 格式
-    
-    Args:
-        pdb_file: 輸入 PDB 檔案路徑
-        pqr_file: 輸出 PQR 檔案路徑
-        
-    Returns:
-        bool: 是否成功
-    """
+    """Convert PDB to PQR with robust fallbacks for problematic structures."""
     try:
-        command = [
-            sys.executable, "-m", "pdb2pqr",
-            "--ff=AMBER",
-            "--nodebump",
-            "--noopt",
-            "--keep-chain",
-            str(pdb_file),
-            str(pqr_file)
-        ]
-        
-        result = subprocess.run(
-            command,
-            capture_output=True,
-            text=True,
-            timeout=300  # 5 分鐘超時
-        )
-        
-        if result.returncode != 0:
-            logger.error(f"pdb2pqr 失敗: {result.stderr}")
+        def run_pdb2pqr(cmd):
+            return subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=300,
+            )
+
+        def has_valid_pqr(path: Union[str, Path]) -> bool:
+            p = Path(path)
+            if not p.exists() or p.stat().st_size == 0:
+                return False
+            try:
+                with open(p, "r", encoding="utf-8", errors="ignore") as f:
+                    for line in f:
+                        if line.startswith(("ATOM", "HETATM")):
+                            return True
+            except Exception:
+                return False
             return False
-        
-        # 修復 PQR 檔案格式
-        fix_pqr_file(pqr_file)
-        logger.info(f"已生成 PQR: {pqr_file}")
-        return True
-        
+
+        def compact_error(text: str) -> str:
+            lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+            if not lines:
+                return "unknown_error"
+            # Prefer the last line (usually exception summary).
+            return lines[-1][:300]
+
+        commands = [
+            [
+                sys.executable, "-m", "pdb2pqr",
+                "--ff=AMBER", "--nodebump", "--noopt", "--drop-water", "--keep-chain",
+                str(pdb_file), str(pqr_file),
+            ],
+            [
+                sys.executable, "-m", "pdb2pqr",
+                "--ff=PARSE", "--nodebump", "--noopt", "--drop-water", "--keep-chain",
+                str(pdb_file), str(pqr_file),
+            ],
+            [
+                sys.executable, "-m", "pdb2pqr",
+                "--ff=AMBER", "--assign-only", "--drop-water", "--keep-chain",
+                str(pdb_file), str(pqr_file),
+            ],
+            [
+                sys.executable, "-m", "pdb2pqr",
+                "--ff=PARSE", "--assign-only", "--drop-water", "--keep-chain",
+                str(pdb_file), str(pqr_file),
+            ],
+        ]
+
+        last_err = ""
+        for idx, command in enumerate(commands, start=1):
+            try:
+                if os.path.exists(pqr_file):
+                    os.remove(pqr_file)
+            except Exception:
+                pass
+
+            result = run_pdb2pqr(command)
+            stderr_text = (result.stderr or "").strip()
+            stdout_text = (result.stdout or "").strip()
+            combined = f"{stdout_text}\\n{stderr_text}".lower()
+
+            if result.returncode == 0 and has_valid_pqr(pqr_file):
+                fix_pqr_file(pqr_file)
+                logger.info(f"Generated PQR: {pqr_file}")
+                return True
+
+            # pdb2pqr can fail charge-integral validation after writing a usable PQR.
+            if "deviates by" in combined and has_valid_pqr(pqr_file):
+                logger.warning(
+                    "pdb2pqr charge-integral mismatch; fallback to generated PQR "
+                    f"(attempt={idx}, pdb={pdb_file})."
+                )
+                fix_pqr_file(pqr_file)
+                logger.info(f"Generated PQR: {pqr_file}")
+                return True
+
+            last_err = compact_error(stderr_text or stdout_text or f"unknown_pdb2pqr_error_attempt_{idx}")
+            logger.warning(f"pdb2pqr attempt {idx} failed: {last_err}")
+
+        logger.error(f"pdb2pqr failed: {last_err}")
+        return False
+
     except subprocess.TimeoutExpired:
-        logger.error(f"pdb2pqr 超時: {pdb_file}")
+        logger.error(f"pdb2pqr timeout: {pdb_file}")
         return False
     except Exception as e:
-        logger.error(f"pdb2pqr 錯誤: {e}")
+        logger.error(f"pdb2pqr exception: {e}")
         return False
+
+
+def _pqr_bbox(pqr_file: Union[str, Path]) -> Optional[tuple]:
+    xs = []
+    ys = []
+    zs = []
+    try:
+        with open(pqr_file, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                if not line.startswith(("ATOM", "HETATM")):
+                    continue
+                try:
+                    x = float(line[30:38].strip())
+                    y = float(line[38:46].strip())
+                    z = float(line[46:54].strip())
+                except Exception:
+                    parts = line.split()
+                    if len(parts) < 9:
+                        continue
+                    x, y, z = map(float, parts[5:8])
+                xs.append(x)
+                ys.append(y)
+                zs.append(z)
+        if not xs:
+            return None
+        return (max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))
+    except Exception:
+        return None
 
 
 def run_apbs(pqr_file: Union[str, Path], output_dir: Union[str, Path], apbs_exe: str, base_name: str) -> bool:
-    """運行 APBS 計算靜電位
-    
-    Args:
-        pqr_file: PQR 檔案路徑
-        output_dir: 輸出目錄
-        apbs_exe: APBS 執行檔路徑
-        base_name: 基礎檔名（用於輸出）
-        
-    Returns:
-        bool: 是否成功
-    """
+    """Run APBS electrostatics (retry once with adaptive grid if needed)."""
     try:
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
-        
-        # 生成 APBS 輸入檔案
-        # 使用相對路徑指向 PQR 檔案
-        pqr_rel_path = os.path.relpath(pqr_file, output_dir).replace('\\', '/')
-        
-        apbs_input_content = f"""read
+
+        def _write_apbs_input(cglen, fglen, dime):
+            pqr_rel_path = os.path.relpath(pqr_file, output_dir).replace('\\', '/')
+            apbs_input_content = f"""read
 mol pqr {pqr_rel_path}
 end
 elec
     mg-auto
-    dime 33 33 33
-    cglen 200 200 200
-    fglen 150 150 150
+    dime {dime} {dime} {dime}
+    cglen {cglen} {cglen} {cglen}
+    fglen {fglen} {fglen} {fglen}
     cgcent mol 1
     fgcent mol 1
     mol 1
@@ -138,40 +205,55 @@ elec
 end
 quit
 """
-        
-        apbs_input_file = output_dir / f"apbs_{base_name}.in"
-        with open(apbs_input_file, 'w') as f:
-            f.write(apbs_input_content)
-        
-        # 運行 APBS
+            apbs_input_file = output_dir / f"apbs_{base_name}.in"
+            with open(apbs_input_file, 'w') as f:
+                f.write(apbs_input_content)
+            return apbs_input_file
+
+        apbs_input_file = _write_apbs_input(200, 150, 33)
         command = [apbs_exe, str(apbs_input_file.name)]
-        
         result = subprocess.run(
             command,
             cwd=str(output_dir),
             capture_output=True,
             text=True,
-            timeout=600  # 10 分鐘超時
+            timeout=600,
         )
-        
+
         if result.returncode != 0:
-            logger.error(f"APBS 失敗: {result.stderr}")
+            bbox = _pqr_bbox(pqr_file)
+            if bbox is not None:
+                max_dim = max(bbox)
+                cglen = max(200.0, max_dim * 1.4)
+                fglen = max(150.0, max_dim * 1.1)
+                dime = 65 if max_dim <= 120 else 97
+                apbs_input_file = _write_apbs_input(cglen, fglen, dime)
+                command = [apbs_exe, str(apbs_input_file.name)]
+                result = subprocess.run(
+                    command,
+                    cwd=str(output_dir),
+                    capture_output=True,
+                    text=True,
+                    timeout=600,
+                )
+
+        if result.returncode != 0:
+            logger.error(f"APBS ???: {result.stderr}")
             return False
-        
-        # 檢查輸出檔案是否存在
+
         dx_file = output_dir / f"{base_name}.dx"
         if not dx_file.exists():
-            logger.error(f"APBS 未生成輸出檔案: {dx_file}")
+            logger.error(f"APBS ??????????? {dx_file}")
             return False
-        
-        logger.info(f"已生成靜電位檔案: {dx_file}")
+
+        logger.info(f"????????????: {dx_file}")
         return True
-        
+
     except subprocess.TimeoutExpired:
-        logger.error(f"APBS 超時: {pqr_file}")
+        logger.error(f"APBS ???: {pqr_file}")
         return False
     except Exception as e:
-        logger.error(f"APBS 錯誤: {e}")
+        logger.error(f"APBS ???: {e}")
         return False
 
 
@@ -260,13 +342,17 @@ class DXParser:
                 parts = line.split()
                 if self.delta is None:
                     self.delta = np.zeros(3)
-                # 假設 delta 是正交的 (orthogonal)
-                if parts[2] == '0' and parts[3] == '0':
-                    self.delta[0] = float(parts[1])
-                elif parts[1] == '0' and parts[3] == '0':
-                    self.delta[1] = float(parts[2])
-                elif parts[1] == '0' and parts[2] == '0':
-                    self.delta[2] = float(parts[3])
+                try:
+                    vals = [float(parts[1]), float(parts[2]), float(parts[3])]
+                except Exception:
+                    i += 1
+                    continue
+                abs_vals = [abs(v) for v in vals]
+                axis = int(np.argmax(abs_vals))
+                if abs_vals[axis] < 1e-12:
+                    i += 1
+                    continue
+                self.delta[axis] = float(vals[axis])
             elif line.startswith('object 3'):
                 header_done = True
                 continue

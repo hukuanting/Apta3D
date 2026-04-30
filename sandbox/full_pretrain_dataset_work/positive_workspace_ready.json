@@ -1,0 +1,5 @@
+{
+  "positive_samples": "sandbox\\full_pretrain_dataset_work\\positive_samples.parquet",
+  "metadata": "sandbox\\full_pretrain_dataset_work\\metadata.parquet",
+  "contacts": "sandbox\\full_pretrain_dataset_work\\contacts.parquet"
+}

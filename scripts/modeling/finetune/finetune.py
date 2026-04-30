@@ -14,12 +14,13 @@ import gc
 import torch
 import torch.nn as nn
 import torch.optim as optim
-from torch.utils.data import DataLoader, random_split
+from torch.utils.data import DataLoader, Subset
 from torch.amp import GradScaler, autocast
 import argparse
 import logging
 import json
 import random
+from collections import defaultdict
 from pathlib import Path
 from tqdm import tqdm
 from copy import deepcopy
@@ -113,6 +114,61 @@ def compute_recovery_rate(logits, targets, ignore_idx=0):
     correct = ((preds == targets) & mask).sum()
     total = mask.sum()
     return (correct / total).item() if total > 0 else 0.0
+
+
+def group_aware_split_indices(dataset, csv_file, val_fraction=0.1, seed=42):
+    """
+    Split finetune samples by biological group instead of random rows.
+
+    This prevents leakage from duplicated/augmented samples such as reverse
+    complements and from multiple site samples derived from the same target.
+    If metadata has uniprot_id, that is the grouping key; otherwise the prefix
+    before the first underscore in sample_id is used as a conservative fallback.
+    """
+    df = pd.read_csv(csv_file)
+    sample_to_group = {}
+    if 'sample_id' in df.columns:
+        for _, row in df.iterrows():
+            sample_id = str(row['sample_id'])
+            if 'uniprot_id' in df.columns and pd.notna(row.get('uniprot_id')):
+                group = str(row['uniprot_id'])
+            else:
+                group = sample_id.split('_')[0]
+            sample_to_group[sample_id] = group
+
+    grouped_indices = defaultdict(list)
+    for idx, sample in enumerate(dataset.samples):
+        sample_id = str(sample.get('sample_id', idx))
+        group = sample_to_group.get(sample_id, sample_id.split('_')[0])
+        grouped_indices[group].append(idx)
+
+    groups = sorted(grouped_indices.keys())
+    rng = random.Random(seed)
+    rng.shuffle(groups)
+
+    if len(groups) <= 1:
+        indices = list(range(len(dataset)))
+        cut = max(1, int(len(indices) * (1.0 - val_fraction)))
+        return indices[:cut], indices[cut:]
+
+    n_val_groups = max(1, int(round(len(groups) * val_fraction)))
+    val_groups = set(groups[:n_val_groups])
+
+    train_indices = []
+    val_indices = []
+    for group, indices in grouped_indices.items():
+        if group in val_groups:
+            val_indices.extend(indices)
+        else:
+            train_indices.extend(indices)
+
+    if not train_indices or not val_indices:
+        indices = list(range(len(dataset)))
+        rng.shuffle(indices)
+        cut = max(1, int(len(indices) * (1.0 - val_fraction)))
+        return indices[:cut], indices[cut:]
+
+    return sorted(train_indices), sorted(val_indices)
 
 
 def train_epoch(model, dataloader, optimizer, criterion, scaler, device, 
@@ -289,9 +345,20 @@ def main(args):
         use_reverse_complement=True
     )
     
-    val_size = int(len(full_dataset) * 0.1)
-    train_size = len(full_dataset) - val_size
-    train_dataset, val_dataset = random_split(full_dataset, [train_size, val_size])
+    train_indices, val_indices = group_aware_split_indices(
+        full_dataset,
+        args.csv_file,
+        val_fraction=0.1,
+        seed=42,
+    )
+    train_dataset = Subset(full_dataset, train_indices)
+    val_dataset = Subset(full_dataset, val_indices)
+    logger.info(
+        "Group-aware split: train=%d val=%d total=%d",
+        len(train_dataset),
+        len(val_dataset),
+        len(full_dataset),
+    )
     
     train_loader = DataLoader(
         train_dataset, batch_size=config.batch_size, shuffle=True,

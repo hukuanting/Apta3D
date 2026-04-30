@@ -1,0 +1,2 @@
+aptamer_id,af3_confidence,docking_score,close_contacts,hbond_count,binding_burial_proxy,mmgbsa_kcal,interface_contact_stability,geometric_drift,conformational_penalty,structural_stability_md,non_specific_interaction_score
+cand_0001,0.82,-7.5,42,8,0.61,-24.0,0.78,0.22,0.10,0.84,0.18

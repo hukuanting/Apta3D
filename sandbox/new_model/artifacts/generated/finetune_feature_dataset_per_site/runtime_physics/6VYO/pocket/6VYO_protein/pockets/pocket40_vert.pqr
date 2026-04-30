@@ -1,0 +1,37 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    40:
+HEADER 0  - Pocket Score                      : -0.0925
+HEADER 1  - Drug Score                        : 0.0018
+HEADER 2  - Number of V. Vertices             :    15
+HEADER 3  - Mean alpha-sphere radius          : 3.8416
+HEADER 4  - Mean alpha-sphere SA              : 0.5245
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : -5.0000
+HEADER 7  - Polarity Score                    :     2
+HEADER 8  - Volume Score                      : 2.5000
+HEADER 9  - Real volume (approximation)       : 196.5928
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 9.0000
+HEADER 12 - Number of apolar alpha sphere     :    10
+HEADER 13 - Proportion of apolar alpha sphere : 0.6667
+ATOM      1    C STP    40      -1.923  34.158  -7.186    0.00     3.47
+ATOM      2    C STP    40      -1.646  34.054  -7.524    0.00     3.51
+ATOM      3    C STP    40       0.439  32.848  -9.037    0.00     4.17
+ATOM      4    C STP    40      -1.528  34.560  -7.450    0.00     3.66
+ATOM      5    C STP    40      -0.353  33.362  -8.599    0.00     3.83
+ATOM      6    C STP    40      -0.004  33.167  -8.868    0.00     4.03
+ATOM      7    C STP    40      -0.133  33.127  -8.846    0.00     3.96
+ATOM      8    C STP    40       0.640  31.116  -9.807    0.00     4.16
+ATOM      9    C STP    40      -0.161  33.102  -8.844    0.00     3.95
+ATOM     10    O STP    40      -0.997  31.819  -8.813    0.00     3.49
+ATOM     11    O STP    40      -0.591  31.880  -9.042    0.00     3.64
+ATOM     12    O STP    40      -0.434  32.244  -8.954    0.00     3.73
+ATOM     13    C STP    40      -1.600  35.246  -7.103    0.00     3.91
+ATOM     14    O STP    40      -1.599  35.247  -7.104    0.00     3.91
+ATOM     15    O STP    40      -1.429  35.967  -6.770    0.00     4.22
+TER
+END

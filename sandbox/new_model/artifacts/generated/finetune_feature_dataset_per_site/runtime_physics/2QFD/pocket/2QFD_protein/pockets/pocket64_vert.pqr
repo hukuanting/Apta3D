@@ -1,0 +1,43 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    64:
+HEADER 0  - Pocket Score                      : -0.1309
+HEADER 1  - Drug Score                        : 0.0011
+HEADER 2  - Number of V. Vertices             :    21
+HEADER 3  - Mean alpha-sphere radius          : 4.1779
+HEADER 4  - Mean alpha-sphere SA              : 0.6218
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : 1.3333
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 4.6667
+HEADER 9  - Real volume (approximation)       : 161.0588
+HEADER 10 - Charge Score                      :    -1
+HEADER 11 - Local hydrophobic density Score   : 14.0000
+HEADER 12 - Number of apolar alpha sphere     :    15
+HEADER 13 - Proportion of apolar alpha sphere : 0.7143
+ATOM      1    C STP    64      10.459  -3.636  59.535    0.00     4.48
+ATOM      2    C STP    64       9.419  -4.820  59.809    0.00     4.21
+ATOM      3    C STP    64       9.476  -4.553  60.135    0.00     4.01
+ATOM      4    C STP    64       9.727  -4.495  59.500    0.00     4.44
+ATOM      5    C STP    64      10.185  -4.107  59.608    0.00     4.36
+ATOM      6    O STP    64      10.458  -3.635  59.533    0.00     4.48
+ATOM      7    C STP    64      11.576  -3.082  60.504    0.00     3.76
+ATOM      8    C STP    64      10.502  -3.613  59.573    0.00     4.44
+ATOM      9    C STP    64      11.671  -3.049  60.664    0.00     3.67
+ATOM     10    O STP    64      11.978  -2.874  61.162    0.00     3.42
+ATOM     11    O STP    64       9.610  -4.286  58.942    0.00     4.56
+ATOM     12    O STP    64       9.849  -3.908  58.988    0.00     4.61
+ATOM     13    C STP    64       9.914  -3.700  60.555    0.00     3.62
+ATOM     14    O STP    64      10.368  -3.670  59.510    0.00     4.51
+ATOM     15    O STP    64      10.404  -3.502  59.350    0.00     4.57
+ATOM     16    C STP    64       9.269  -4.483  60.351    0.00     3.73
+ATOM     17    C STP    64       9.476  -4.553  60.135    0.00     4.01
+ATOM     18    C STP    64       9.464  -4.529  60.207    0.00     3.95
+ATOM     19    C STP    64       9.802  -4.370  59.507    0.00     4.45
+ATOM     20    C STP    64       9.477  -4.552  60.134    0.00     4.01
+ATOM     21    C STP    64      10.018  -4.135  59.549    0.00     4.44
+TER
+END

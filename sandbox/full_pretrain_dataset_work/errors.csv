@@ -1,0 +1,1842 @@
+pdb_id,stage,chain,error
+1BSU,dna_filter,C,non_ATCG_dna_chain tokens=N
+1BSU,dna_filter,D,non_ATCG_dna_chain tokens=N
+2DY4,physics_tools,,pocket_failed;attempts=1
+2W35,dna_filter,C,non_ATCG_dna_chain tokens=N
+2W35,dna_filter,F,non_ATCG_dna_chain tokens=N
+3AOI,physics_tools,,protein_too_large atoms=72811 residues=9230
+3DZU,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=157
+3DZU,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=114
+3G6Q,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=511
+3GTM,physics_tools,,pocket_failed;attempts=1
+4BXX,physics_tools,,pocket_failed;attempts=1
+4QQZ,physics_tools,,pocket_failed;attempts=1
+4Y52,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+5OIK,physics_tools,,pocket_failed;attempts=1
+5W51,physics_tools,,pocket_failed;attempts=1
+5X6M,strict_mode,C,strict_mode_missing_physics_residue chain=B resseq=134
+5YX2,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=782
+5YX2,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=834
+6J5B,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=224
+6J5B,strict_mode,G,strict_mode_missing_physics_residue chain=F resseq=225
+6JCY,physics_tools,,pocket_failed;attempts=1
+6KBZ,strict_mode,A,strict_mode_missing_physics_residue chain=B resseq=226
+6LA9,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=115
+6LA9,strict_mode,J,strict_mode_missing_physics_residue chain=R resseq=93
+6LER,strict_mode,S,strict_mode_missing_physics_residue chain=M resseq=115
+6LER,strict_mode,T,strict_mode_missing_physics_residue chain=M resseq=114
+6N61,physics_tools,,pocket_failed;attempts=1
+6OD3,strict_mode,X,strict_mode_missing_physics_residue chain=H resseq=572
+6OD3,strict_mode,W,strict_mode_missing_physics_residue chain=H resseq=575
+6OD3,strict_mode,Z,strict_mode_missing_physics_residue chain=E resseq=567
+6PB4,physics_tools,,pocket_failed;attempts=1
+6PWW,strict_mode,O,strict_mode_missing_physics_residue chain=K resseq=84
+6PWW,strict_mode,P,strict_mode_missing_physics_residue chain=K resseq=84
+6R25,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=40
+6R25,strict_mode,J,strict_mode_missing_physics_residue chain=B resseq=30
+6RIN,physics_tools,,pocket_failed;attempts=1
+6RUO,physics_tools,,protein_too_large atoms=48883 residues=6086
+6SJG,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=872
+6UU0,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6V7B,physics_tools,,pocket_failed;attempts=1
+6ZH8,physics_tools,,pocket_failed;attempts=1
+6ZTM,physics_tools,,protein_too_large atoms=68340 residues=8736
+7ADB,physics_tools,,protein_too_large atoms=49609 residues=6331
+7AOH,physics_tools,,pocket_failed;attempts=1
+7D20,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=120
+7D20,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=121
+7DU2,physics_tools,,pocket_failed;attempts=1
+7EGB,chain_detect,,protein_hard_skip atoms=109580 residues=13663
+7ELN,physics_tools,,protein_too_large atoms=45295 residues=6209
+7JK4,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=656
+7JK4,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=708
+7JQQ,physics_tools,,pocket_failed;attempts=1
+7KED,physics_tools,,pocket_failed;attempts=1
+7KIN,physics_tools,,pocket_failed;attempts=1
+7KZS,chain_detect,,protein_hard_skip atoms=175193 residues=11005
+7MEI,physics_tools,,protein_too_large atoms=65573 residues=8283
+7ML4,physics_tools,,protein_too_large atoms=60235 residues=7907
+7PFU,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=84
+7PFU,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=84
+7RL1,chain_detect,,protein_hard_skip atoms=247260 residues=31140
+7V9G,strict_mode,B,strict_mode_missing_physics_residue chain=D resseq=811
+7V9G,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=811
+7W5X,strict_mode,1,strict_mode_missing_physics_residue chain=C resseq=367
+7W5X,strict_mode,2,strict_mode_missing_physics_residue chain=F resseq=558
+7X9F,strict_mode,D,strict_mode_missing_physics_residue chain=A resseq=3
+7X9F,strict_mode,B,strict_mode_missing_physics_residue chain=A resseq=3
+7XFL,dna_filter,I,non_ATCG_dna_chain tokens=N
+7XSE,physics_tools,,protein_too_large atoms=69552 residues=8667
+7YZO,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=884
+7YZO,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=884
+7Z87,physics_tools,,pocket_failed;attempts=1
+7ZS9,physics_tools,,protein_too_large atoms=77768 residues=9719
+7ZX7,physics_tools,,pocket_failed;attempts=1
+8ATV,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=638
+8ATV,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=515
+8CEF,strict_mode,A,strict_mode_missing_physics_residue chain=C resseq=155
+8CEF,strict_mode,B,strict_mode_missing_physics_residue chain=C resseq=155
+8EDG,strict_mode,N,strict_mode_missing_physics_residue chain=C resseq=101
+8EDG,strict_mode,O,strict_mode_missing_physics_residue chain=C resseq=184
+8EDG,strict_mode,Q,strict_mode_missing_physics_residue chain=C resseq=91
+8EDG,strict_mode,R,strict_mode_missing_physics_residue chain=C resseq=102
+8EOT,strict_mode,T,strict_mode_missing_physics_residue chain=D resseq=104
+8EOT,strict_mode,N,strict_mode_missing_physics_residue chain=D resseq=388
+8FND,strict_mode,F,strict_mode_missing_physics_residue chain=G resseq=144
+8FND,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=112
+8FND,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=68
+8FOJ,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=360
+8GME,strict_mode,P,strict_mode_missing_physics_residue chain=C resseq=412
+8IFM,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=425
+8IQI,physics_tools,,pocket_failed;attempts=1
+8JCH,physics_tools,,pocket_failed;attempts=1
+8JNK,strict_mode,F,strict_mode_missing_physics_residue chain=E resseq=262
+8JNK,strict_mode,H,strict_mode_missing_physics_residue chain=G resseq=262
+8KD4,strict_mode,X,strict_mode_missing_physics_residue chain=B resseq=934
+8KD4,strict_mode,Y,strict_mode_missing_physics_residue chain=B resseq=939
+8KG8,physics_tools,,protein_too_large atoms=63165 residues=7950
+8OTS,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=159
+8OTS,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=200
+8OZG,strict_mode,L,strict_mode_missing_physics_residue chain=E resseq=444
+8OZG,strict_mode,P,strict_mode_missing_physics_residue chain=G resseq=491
+8PN4,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=290
+8PN4,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=290
+8PSN,chain_detect,,no_dna_chain
+8Q3X,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+8Q9P,strict_mode,K,strict_mode_missing_physics_residue chain=A resseq=31
+8Q9P,strict_mode,L,strict_mode_missing_physics_residue chain=A resseq=86
+8QKU,physics_tools,,pocket_failed;attempts=1
+8QU6,strict_mode,P,strict_mode_missing_physics_residue chain=F resseq=412
+8QU6,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=179
+8R6P,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=181
+8R6P,strict_mode,P,strict_mode_missing_physics_residue chain=F resseq=243
+8RD4,physics_tools,,pocket_failed;attempts=1
+8RIF,physics_tools,,protein_too_large atoms=61710 residues=7818
+8S7K,strict_mode,E,strict_mode_missing_physics_residue chain=B resseq=661
+8S7K,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=344
+8SP1,dna_filter,C,non_ATCG_dna_chain tokens=N
+8TVX,physics_tools,,pocket_failed;attempts=1
+8UIS,physics_tools,,protein_too_large atoms=77440 residues=4843
+8UMH,physics_tools,,protein_too_large atoms=67877 residues=8540
+8UR0,chain_detect,,protein_hard_skip atoms=127297 residues=10194
+8VAR,physics_tools,,pocket_failed;attempts=1
+8W7M,physics_tools,,protein_too_large atoms=50911 residues=6394
+8WH0,physics_tools,,pocket_failed;attempts=1
+8WUS,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=1106
+8WUS,strict_mode,D,strict_mode_missing_physics_residue chain=A resseq=1098
+8WUS,strict_mode,F,strict_mode_missing_physics_residue chain=A resseq=1066
+8X1C,physics_tools,,protein_too_large atoms=50213 residues=6347
+8X6D,strict_mode,C,strict_mode_missing_physics_residue chain=B resseq=404
+8X6D,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=405
+8Y82,physics_tools,,pocket_failed;attempts=1
+8YFQ,physics_tools,,pocket_failed;attempts=1
+8Z0L,physics_tools,,pocket_failed;attempts=1
+9D22,strict_mode,b,strict_mode_missing_physics_residue chain=B resseq=413
+9E2W,physics_tools,,protein_too_large atoms=94433 residues=5882
+9EGZ,physics_tools,,protein_too_large atoms=61971 residues=8648
+9EI3,physics_tools,,pocket_failed;attempts=1
+9EOZ,strict_mode,Y,strict_mode_missing_physics_residue chain=H resseq=118
+9EOZ,strict_mode,Z,strict_mode_missing_physics_residue chain=E resseq=110
+9FYX,physics_tools,,protein_too_large atoms=53456 residues=6688
+9GCG,physics_tools,,pocket_failed;attempts=1
+9GFB,strict_mode,K,strict_mode_missing_physics_residue chain=P resseq=81
+9GFB,strict_mode,L,strict_mode_missing_physics_residue chain=P resseq=89
+9HBY,chain_detect,,no_dna_chain
+9IM1,strict_mode,X,strict_mode_missing_physics_residue chain=E resseq=584
+9P8U,physics_tools,,pocket_failed;attempts=1
+173D,physics_tools,,pocket_failed;attempts=1
+1BUA,dna_filter,C,non_ATCG_dna_chain tokens=N
+1BUA,dna_filter,D,non_ATCG_dna_chain tokens=N
+1M06,chain_detect,,no_dna_chain
+1RZR,strict_mode,H,strict_mode_missing_physics_residue chain=G resseq=113
+2PPB,physics_tools,,pocket_failed;attempts=1
+2W36,dna_filter,C,non_ATCG_dna_chain tokens=N
+2W36,dna_filter,E,non_ATCG_dna_chain tokens=N
+316D,physics_tools,,pocket_failed;attempts=1
+3DZY,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=117
+3DZY,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=113
+3G6R,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=511
+3G6R,strict_mode,D,strict_mode_missing_physics_residue chain=A resseq=511
+3GTO,physics_tools,,pocket_failed;attempts=1
+3S16,physics_tools,,pocket_failed;attempts=1
+3T72,physics_tools,,pocket_failed;attempts=1
+4A3G,physics_tools,,pocket_failed;attempts=1
+4G7H,physics_tools,,protein_too_large atoms=55246 residues=6974
+4V8S,physics_tools,,protein_too_large atoms=109716 residues=6823
+5IUD,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=896
+5TW1,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=181
+5TW1,strict_mode,P,strict_mode_missing_physics_residue chain=F resseq=354
+5W5Y,physics_tools,,pocket_failed;attempts=1
+5Z3V,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=109
+6CCE,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=179
+6ERP,physics_tools,,pocket_failed;attempts=1
+6F40,physics_tools,,pocket_failed;attempts=1
+6IR9,physics_tools,,pocket_failed;attempts=1
+6LAB,strict_mode,S,strict_mode_missing_physics_residue chain=M resseq=115
+6LAB,strict_mode,T,strict_mode_missing_physics_residue chain=M resseq=114
+6N62,physics_tools,,pocket_failed;attempts=1
+6OUL,physics_tools,,pocket_failed;attempts=1
+6PB5,physics_tools,,pocket_failed;attempts=1
+6PWX,strict_mode,P,strict_mode_missing_physics_residue chain=G resseq=110
+6RAW,physics_tools,,pocket_failed;attempts=1
+6RIP,physics_tools,,pocket_failed;attempts=1
+6RWE,physics_tools,,protein_too_large atoms=51767 residues=6454
+6SKL,physics_tools,,protein_too_large atoms=116202 residues=7251
+6TED,physics_tools,,protein_too_large atoms=54901 residues=7354
+6TYE,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=1069
+6TYE,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=280
+6UU1,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6VYP,physics_tools,,pocket_failed;attempts=1
+6WMR,physics_tools,,pocket_failed;attempts=1
+6X4W,physics_tools,,pocket_failed;attempts=1
+6X9Q,chain_detect,,protein_hard_skip atoms=137047 residues=10294
+6XL5,physics_tools,,pocket_failed;attempts=1
+6XTX,physics_tools,,pocket_failed;attempts=1
+6ZHA,physics_tools,,pocket_failed;attempts=1
+6ZTN,physics_tools,,protein_too_large atoms=69595 residues=8892
+7ADC,physics_tools,,protein_too_large atoms=49600 residues=6330
+7AIB,physics_tools,,pocket_failed;attempts=1
+7AOZ,physics_tools,,pocket_failed;attempts=1
+7D2L,physics_tools,,pocket_failed;attempts=1
+7DBP,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=108
+7DBP,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=93
+7EA8,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=93
+7EA8,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=110
+7EGC,chain_detect,,protein_hard_skip atoms=110218 residues=13879
+7ENA,chain_detect,,protein_hard_skip atoms=171136 residues=21595
+7JK5,physics_tools,,pocket_failed;attempts=1
+7KEE,physics_tools,,pocket_failed;attempts=1
+7KZT,chain_detect,,protein_hard_skip atoms=174888 residues=10985
+7MK9,physics_tools,,pocket_failed;attempts=1
+7OPC,physics_tools,,protein_too_large atoms=61926 residues=9104
+7R2K,physics_tools,,pocket_failed;attempts=1
+7T3L,physics_tools,,protein_too_large atoms=48068 residues=6242
+7UFM,physics_tools,,pocket_failed;attempts=1
+7W5Y,physics_tools,,pocket_failed;attempts=1
+7XSX,physics_tools,,protein_too_large atoms=76515 residues=9520
+7XVL,strict_mode,I,strict_mode_missing_physics_residue chain=o resseq=41
+7XVL,strict_mode,J,strict_mode_missing_physics_residue chain=o resseq=48
+7XVL,strict_mode,S,strict_mode_missing_physics_residue chain=R resseq=90
+7XVL,strict_mode,T,strict_mode_missing_physics_residue chain=Q resseq=103
+7XVL,strict_mode,c,strict_mode_missing_physics_residue chain=o resseq=37
+7Z88,physics_tools,,pocket_failed;attempts=1
+7ZSA,physics_tools,,protein_too_large atoms=77796 residues=9723
+7ZX8,physics_tools,,pocket_failed;attempts=1
+8ATW,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=523
+8ATW,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=531
+8BVW,physics_tools,,protein_too_large atoms=76182 residues=9510
+8CEN,chain_detect,,protein_hard_skip atoms=98953 residues=12311
+8E5O,physics_tools,,pocket_failed;attempts=1
+8FFI,physics_tools,,pocket_failed;attempts=1
+8FNG,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=141
+8FNG,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=67
+8FOK,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=360
+8FVW,physics_tools,,pocket_failed;attempts=1
+8GXS,chain_detect,,protein_hard_skip atoms=176589 residues=22458
+8H7Q,strict_mode,L,strict_mode_missing_physics_residue chain=K resseq=115
+8H7Q,strict_mode,M,strict_mode_missing_physics_residue chain=J resseq=116
+8I87,physics_tools,,pocket_failed;attempts=1
+8JNR,strict_mode,F,strict_mode_missing_physics_residue chain=E resseq=257
+8KD5,strict_mode,X,strict_mode_missing_physics_residue chain=D resseq=80
+8KD5,strict_mode,Y,strict_mode_missing_physics_residue chain=B resseq=1194
+8KG9,physics_tools,,protein_too_large atoms=62914 residues=7910
+8P62,physics_tools,,protein_too_large atoms=52665 residues=6631
+8PSO,chain_detect,,no_dna_chain
+8Q9Q,strict_mode,K,strict_mode_missing_physics_residue chain=A resseq=35
+8Q9Q,strict_mode,L,strict_mode_missing_physics_residue chain=A resseq=20
+8QKV,physics_tools,,pocket_failed;attempts=1
+8QUE,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=532
+8QUE,strict_mode,G,strict_mode_missing_physics_residue chain=D resseq=643
+8R6R,physics_tools,,pocket_failed;attempts=1
+8RDJ,physics_tools,,protein_too_large atoms=68258 residues=8459
+8RIG,physics_tools,,pocket_failed;attempts=1
+8SKI,dna_filter,T,non_ATCG_dna_chain tokens=N
+8SY6,physics_tools,,pocket_failed;attempts=1
+8TVY,physics_tools,,protein_too_large atoms=74804 residues=4692
+8U72,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=444
+8U72,strict_mode,Y,strict_mode_missing_physics_residue chain=G resseq=423
+8UMI,physics_tools,,protein_too_large atoms=67877 residues=8540
+8VAS,physics_tools,,pocket_failed;attempts=1
+8W8E,physics_tools,,protein_too_large atoms=48886 residues=6184
+8WH2,physics_tools,,pocket_failed;attempts=1
+8X6F,physics_tools,,pocket_failed;attempts=1
+8XBU,physics_tools,,pocket_failed;attempts=1
+8XPM,chain_detect,,protein_hard_skip atoms=116094 residues=15252
+8Y5L,physics_tools,,protein_too_large atoms=73609 residues=9714
+8Z2N,physics_tools,,split_chain_C:pocket_failed;attempts=1
+9BCT,strict_mode,5,strict_mode_missing_physics_residue chain=J resseq=160
+9BVT,physics_tools,,pocket_failed;attempts=1
+9C9S,physics_tools,,pocket_failed;attempts=1
+9D2E,strict_mode,d,strict_mode_missing_physics_residue chain=E resseq=326
+9D3R,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=115
+9D3R,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=116
+9DCB,chain_detect,,protein_hard_skip atoms=246960 residues=31020
+9E2X,physics_tools,,protein_too_large atoms=95890 residues=5976
+9EH0,physics_tools,,protein_too_large atoms=65513 residues=8798
+9ER2,physics_tools,,protein_too_large atoms=96882 residues=6093
+9HVQ,physics_tools,,protein_too_large atoms=61637 residues=7652
+9J0N,physics_tools,,protein_too_large atoms=52783 residues=6623
+9JAO,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=115
+9JAO,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=604
+9K38,physics_tools,,pocket_failed;attempts=1
+9N6H,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=89
+9N6H,strict_mode,J,strict_mode_missing_physics_residue chain=H resseq=117
+9QXS,physics_tools,,protein_too_large atoms=76320 residues=4776
+9UKP,strict_mode,G,strict_mode_missing_physics_residue chain=F resseq=372
+9UKP,strict_mode,H,strict_mode_missing_physics_residue chain=F resseq=383
+1S9K,strict_mode,A,strict_mode_missing_physics_residue chain=C resseq=416
+1S9K,strict_mode,B,strict_mode_missing_physics_residue chain=C resseq=420
+2E2H,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=117
+2E2H,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=117
+2GXA,physics_tools,,pocket_failed;attempts=1
+2NVQ,physics_tools,,pocket_failed;attempts=1
+3E00,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=117
+3E00,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=114
+3GLG,physics_tools,,pocket_failed;attempts=1
+3GTP,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+3GTP,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+3J9X,physics_tools,,protein_too_large atoms=56434 residues=7424
+3Q0F,strict_mode,B,strict_mode_missing_physics_residue chain=A resseq=442
+3RMB,physics_tools,,pocket_failed;attempts=1
+3S17,physics_tools,,pocket_failed;attempts=1
+4A3I,physics_tools,,pocket_failed;attempts=1
+4G7O,physics_tools,,protein_too_large atoms=55220 residues=6973
+4R5P,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=443
+4R5P,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=445
+4Z2C,strict_mode,H,strict_mode_missing_physics_residue chain=B resseq=234
+4Z2C,strict_mode,G,strict_mode_missing_physics_residue chain=B resseq=265
+4ZUX,physics_tools,,pocket_failed;attempts=1
+5GSE,strict_mode,I,strict_mode_missing_physics_residue chain=N resseq=91
+5GSE,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=115
+5IWI,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=224
+5IWI,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=273
+5IWI,strict_mode,G,strict_mode_missing_physics_residue chain=A resseq=239
+5MCV,dna_filter,C,non_ATCG_dna_chain tokens=N
+5OT2,physics_tools,,pocket_failed;attempts=1
+5W0U,physics_tools,,apbs_failed;attempts=1
+5W64,physics_tools,,pocket_failed;attempts=1
+5XS0,physics_tools,,pocket_failed;attempts=1
+6ERQ,physics_tools,,pocket_failed;attempts=1
+6F41,physics_tools,,pocket_failed;attempts=1
+6FML,physics_tools,,pocket_failed;attempts=1
+6HLQ,physics_tools,,pocket_failed;attempts=1
+6IDG,chain_detect,,no_dna_chain
+6IRO,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=109
+6J0H,physics_tools,,pocket_failed;attempts=1
+6M3V,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=115
+6M3V,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=114
+6MII,physics_tools,,pocket_failed;attempts=1
+6PB6,physics_tools,,pocket_failed;attempts=1
+6PMJ,physics_tools,,pocket_failed;attempts=1
+6PSU,physics_tools,,pocket_failed;attempts=1
+6RAX,physics_tools,,pocket_failed;attempts=1
+6RO4,strict_mode,J,strict_mode_missing_physics_residue chain=B resseq=646
+6RO4,strict_mode,K,strict_mode_missing_physics_residue chain=B resseq=424
+6RWL,strict_mode,T,strict_mode_missing_physics_residue chain=F resseq=263
+6RWL,strict_mode,S,strict_mode_missing_physics_residue chain=F resseq=240
+6RWL,strict_mode,W,strict_mode_missing_physics_residue chain=F resseq=247
+6RWL,strict_mode,Q,strict_mode_missing_physics_residue chain=L resseq=226
+6UU2,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6VPC,strict_mode,C,strict_mode_missing_physics_residue chain=B resseq=1203
+6VPC,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=1194
+6VYQ,chain_detect,,protein_hard_skip atoms=147527 residues=9496
+6WMT,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=369
+6WMT,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=1318
+6WMT,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=542
+6X4Y,physics_tools,,pocket_failed;attempts=1
+6XAS,physics_tools,,pocket_failed;attempts=1
+6Z6P,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=665
+6Z6P,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=639
+6ZTO,physics_tools,,protein_too_large atoms=69504 residues=8883
+7ADD,physics_tools,,protein_too_large atoms=49600 residues=6330
+7B0Y,physics_tools,,pocket_failed;attempts=1
+7BWD,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=115
+7BWD,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+7CCR,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=347
+7CCR,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=345
+7CCR,strict_mode,T,strict_mode_missing_physics_residue chain=N resseq=103
+7CCR,strict_mode,U,strict_mode_missing_physics_residue chain=N resseq=114
+7ENC,chain_detect,,protein_hard_skip atoms=168348 residues=21321
+7JSE,physics_tools,,pocket_failed;attempts=1
+7K0Y,physics_tools,,pocket_failed;attempts=1
+7KEF,physics_tools,,pocket_failed;attempts=1
+7KZV,chain_detect,,protein_hard_skip atoms=175752 residues=11037
+7LMA,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=412
+7MKA,physics_tools,,pocket_failed;attempts=1
+7NVR,chain_detect,,protein_hard_skip atoms=92820 residues=11548
+7OM3,dna_filter,T,non_ATCG_dna_chain tokens=N
+7OPD,physics_tools,,protein_too_large atoms=61930 residues=9104
+7QV9,physics_tools,,pocket_failed;attempts=1
+7U0G,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=229
+7U0G,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=238
+7VVU,strict_mode,W,strict_mode_missing_physics_residue chain=A resseq=116
+7VVU,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=49
+7XCR,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=119
+7XCR,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=108
+7XFN,dna_filter,I,non_ATCG_dna_chain tokens=N
+7XSZ,physics_tools,,protein_too_large atoms=69537 residues=8665
+7XVM,strict_mode,S,strict_mode_missing_physics_residue chain=M resseq=115
+7XVM,strict_mode,T,strict_mode_missing_physics_residue chain=M resseq=114
+7Y8R,physics_tools,,pocket_failed;attempts=1
+7YE1,physics_tools,,pocket_failed;attempts=1
+7Z03,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=884
+7Z03,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=884
+8AV6,physics_tools,,pocket_failed;attempts=1
+8CEO,chain_detect,,protein_hard_skip atoms=105021 residues=13074
+8EHQ,physics_tools,,pocket_failed;attempts=1
+8FFZ,physics_tools,,pocket_failed;attempts=1
+8FNH,strict_mode,F,strict_mode_missing_physics_residue chain=G resseq=146
+8FNH,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=79
+8FNH,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=72
+8GAP,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=534
+8GZG,physics_tools,,pocket_failed;attempts=1
+8IGR,strict_mode,N,strict_mode_missing_physics_residue chain=I resseq=367
+8IGR,strict_mode,T,strict_mode_missing_physics_residue chain=I resseq=566
+8KD6,strict_mode,X,strict_mode_missing_physics_residue chain=D resseq=80
+8KD6,strict_mode,Y,strict_mode_missing_physics_residue chain=E resseq=319
+8OUW,physics_tools,,protein_too_large atoms=52252 residues=6564
+8P0J,physics_tools,,protein_too_large atoms=83532 residues=5140
+8P63,physics_tools,,protein_too_large atoms=52583 residues=6620
+8PT6,chain_detect,,no_dna_chain
+8Q9R,strict_mode,K,strict_mode_missing_physics_residue chain=A resseq=27
+8Q9R,strict_mode,L,strict_mode_missing_physics_residue chain=A resseq=18
+8Q9R,strict_mode,G,strict_mode_missing_physics_residue chain=A resseq=39
+8Q9R,strict_mode,H,strict_mode_missing_physics_residue chain=A resseq=39
+8QLP,physics_tools,,pocket_failed;attempts=1
+8QW9,physics_tools,,pocket_failed;attempts=1
+8RDU,physics_tools,,protein_too_large atoms=49159 residues=6103
+8SY7,physics_tools,,pocket_failed;attempts=1
+8URQ,strict_mode,D,strict_mode_missing_physics_residue chain=A resseq=93
+8VCJ,physics_tools,,pocket_failed;attempts=1
+8VNV,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=568
+8VNV,strict_mode,D,strict_mode_missing_physics_residue chain=C resseq=559
+8W8F,physics_tools,,pocket_failed;attempts=1
+8WH4,physics_tools,,pocket_failed;attempts=1
+8WPE,physics_tools,,pocket_failed;attempts=1
+8Y5M,chain_detect,,protein_hard_skip atoms=80804 residues=10642
+8YGJ,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=623
+8YGJ,strict_mode,D,strict_mode_missing_physics_residue chain=A resseq=1096
+8ZIT,physics_tools,,protein_too_large atoms=106834 residues=6843
+9B1D,physics_tools,,pocket_failed;attempts=1
+9BCU,physics_tools,,pocket_failed;attempts=1
+9BGK,physics_tools,,pocket_failed;attempts=1
+9BW0,physics_tools,,pocket_failed;attempts=1
+9C9T,physics_tools,,pocket_failed;attempts=1
+9DCC,chain_detect,,protein_hard_skip atoms=247200 residues=31080
+9E2Y,physics_tools,,protein_too_large atoms=81971 residues=5128
+9EH1,physics_tools,,protein_too_large atoms=64769 residues=8649
+9G2C,strict_mode,S,strict_mode_missing_physics_residue chain=E resseq=115
+9GD0,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=115
+9GD0,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=115
+9GE5,physics_tools,,pocket_failed;attempts=1
+9HWG,physics_tools,,protein_too_large atoms=49389 residues=6202
+9J0O,physics_tools,,protein_too_large atoms=51827 residues=6504
+9MLL,strict_mode,X,strict_mode_missing_physics_residue chain=P resseq=120
+9MLL,strict_mode,Y,strict_mode_missing_physics_residue chain=P resseq=109
+9N6I,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=89
+9N6I,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=89
+9QXT,physics_tools,,protein_too_large atoms=76362 residues=4776
+9RTT,physics_tools,,protein_too_large atoms=62883 residues=7814
+9YI6,chain_detect,,no_dna_chain
+1MEY,strict_mode,A,strict_mode_missing_physics_residue chain=C resseq=84
+1MEY,strict_mode,B,strict_mode_missing_physics_residue chain=C resseq=84
+209D,physics_tools,,pocket_failed;attempts=1
+2E2I,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+2E2I,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+2JA5,physics_tools,,pocket_failed;attempts=1
+2NVT,physics_tools,,pocket_failed;attempts=1
+2O5I,physics_tools,,pocket_failed;attempts=1
+3GLI,physics_tools,,pocket_failed;attempts=1
+3H3V,physics_tools,,pocket_failed;attempts=1
+3KLE,physics_tools,,pocket_failed;attempts=1
+3RMC,physics_tools,,pocket_failed;attempts=1
+3S1M,physics_tools,,pocket_failed;attempts=1
+3WTS,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=137
+3WTS,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=135
+4A3J,physics_tools,,pocket_failed;attempts=1
+4G7Z,physics_tools,,protein_too_large atoms=55220 residues=6973
+4IHW,dna_filter,C,non_ATCG_dna_chain tokens=N
+4IHW,dna_filter,D,non_ATCG_dna_chain tokens=N
+4WB2,chain_detect,,no_dna_chain
+4Y7N,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+4Y7N,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+4Z2D,strict_mode,H,strict_mode_missing_physics_residue chain=B resseq=234
+4Z2D,strict_mode,G,strict_mode_missing_physics_residue chain=B resseq=265
+5DQT,strict_mode,G,strict_mode_missing_physics_residue chain=K resseq=137
+5DQT,strict_mode,H,strict_mode_missing_physics_residue chain=K resseq=120
+5DQT,strict_mode,O,strict_mode_missing_physics_residue chain=L resseq=138
+5GSU,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=80
+5GSU,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=110
+5IWM,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=224
+5IWM,strict_mode,F,strict_mode_missing_physics_residue chain=A resseq=232
+5MCW,dna_filter,C,non_ATCG_dna_chain tokens=N
+5W1C,physics_tools,,apbs_failed;attempts=1
+5W65,physics_tools,,pocket_failed;attempts=1
+6CNB,physics_tools,,pocket_failed;attempts=1
+6DCF,physics_tools,,pocket_failed;attempts=1
+6F44,physics_tools,,pocket_failed;attempts=1
+6GYL,physics_tools,,pocket_failed;attempts=1
+6HLR,physics_tools,,pocket_failed;attempts=1
+6KDV,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=293
+6KDV,strict_mode,G,strict_mode_missing_physics_residue chain=B resseq=292
+6M44,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=115
+6M44,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=114
+6PPR,strict_mode,X,strict_mode_missing_physics_residue chain=A resseq=867
+6RAY,physics_tools,,pocket_failed;attempts=1
+6RWM,strict_mode,S,strict_mode_missing_physics_residue chain=F resseq=240
+6RWM,strict_mode,W,strict_mode_missing_physics_residue chain=F resseq=270
+6RWM,strict_mode,Q,strict_mode_missing_physics_residue chain=L resseq=262
+6TNF,chain_detect,,no_dna_chain
+6TYG,physics_tools,,pocket_failed;attempts=1
+6UPX,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+6UPX,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+6UU3,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6VYR,chain_detect,,protein_hard_skip atoms=147527 residues=9496
+6XL9,physics_tools,,pocket_failed;attempts=1
+6YCS,chain_detect,,no_dna_chain
+6ZTP,physics_tools,,protein_too_large atoms=69504 residues=8883
+7ADE,physics_tools,,protein_too_large atoms=49486 residues=6315
+7B1Y,physics_tools,,split_chain_aa:protein_pdb_write_failed:PDBIOException:Chain id ('aa') exceeds PDB format limit.;attempts=1
+7C97,physics_tools,,pocket_failed;attempts=1
+7EH0,physics_tools,,pocket_failed;attempts=1
+7ENN,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=108
+7ENN,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=119
+7F75,physics_tools,,pocket_failed;attempts=1
+7K19,physics_tools,,pocket_failed;attempts=1
+7LMB,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=546
+7LYA,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=84
+7LYA,strict_mode,J,strict_mode_missing_physics_residue chain=H resseq=121
+7NVS,physics_tools,,pocket_failed;attempts=1
+7O4I,physics_tools,,protein_too_large atoms=71147 residues=8892
+7TR9,strict_mode,S,strict_mode_missing_physics_residue chain=C resseq=123
+7TR9,strict_mode,T,strict_mode_missing_physics_residue chain=C resseq=177
+7V9X,strict_mode,G,strict_mode_missing_physics_residue chain=B resseq=167
+7XCT,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=90
+7XCT,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=85
+7XJG,strict_mode,G,strict_mode_missing_physics_residue chain=B resseq=195
+7XT7,physics_tools,,protein_too_large atoms=76722 residues=9557
+7YHS,strict_mode,N,strict_mode_missing_physics_residue chain=G resseq=358
+7YHS,strict_mode,O,strict_mode_missing_physics_residue chain=I resseq=304
+7ZUS,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+8A9J,chain_detect,,no_dna_chain
+8AD1,physics_tools,,pocket_failed;attempts=1
+8BWS,physics_tools,,pocket_failed;attempts=1
+8C5S,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=638
+8C5S,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=517
+8EAM,physics_tools,,pocket_failed;attempts=1
+8EJ3,physics_tools,,pocket_failed;attempts=1
+8FNJ,strict_mode,F,strict_mode_missing_physics_residue chain=G resseq=146
+8FNJ,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=80
+8FNJ,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=68
+8G1S,physics_tools,,pocket_failed;attempts=1
+8HWG,strict_mode,S,strict_mode_missing_physics_residue chain=E resseq=584
+8IT1,physics_tools,,pocket_failed;attempts=1
+8J54,strict_mode,A,strict_mode_missing_physics_residue chain=C resseq=214
+8J54,strict_mode,B,strict_mode_missing_physics_residue chain=C resseq=214
+8KD7,strict_mode,X,strict_mode_missing_physics_residue chain=E resseq=410
+8KD7,strict_mode,Y,strict_mode_missing_physics_residue chain=E resseq=407
+8OO7,physics_tools,,pocket_failed;attempts=1
+8OVW,strict_mode,D,strict_mode_missing_physics_residue chain=L resseq=209
+8OVW,strict_mode,E,strict_mode_missing_physics_residue chain=L resseq=206
+8P0K,physics_tools,,protein_too_large atoms=73716 residues=4537
+8THU,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=106
+8THU,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=107
+8TWA,physics_tools,,pocket_failed;attempts=1
+8VCT,physics_tools,,pocket_failed;attempts=1
+8X7I,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=84
+8X7I,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=84
+8Y08,physics_tools,,pocket_failed;attempts=1
+8Y5N,physics_tools,,protein_too_large atoms=77060 residues=9912
+8Z92,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=463
+8Z92,strict_mode,F,strict_mode_missing_physics_residue chain=B resseq=423
+9B1E,physics_tools,,pocket_failed;attempts=1
+9BW1,physics_tools,,pocket_failed;attempts=1
+9CAN,physics_tools,,pocket_failed;attempts=1
+9D2J,strict_mode,a,strict_mode_missing_physics_residue chain=D resseq=412
+9D2J,strict_mode,b,strict_mode_missing_physics_residue chain=D resseq=413
+9E2Z,physics_tools,,protein_too_large atoms=79403 residues=4972
+9EH2,chain_detect,,protein_hard_skip atoms=145337 residues=9264
+9FBW,physics_tools,,pocket_failed;attempts=1
+9G0A,physics_tools,,protein_too_large atoms=53514 residues=6697
+9GD1,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=115
+9GD1,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=115
+9IPU,strict_mode,J,strict_mode_missing_physics_residue chain=H resseq=121
+9IPU,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=114
+9J0P,physics_tools,,protein_too_large atoms=51805 residues=6502
+9JI2,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=219
+9JI2,strict_mode,P,strict_mode_missing_physics_residue chain=F resseq=420
+9K3B,physics_tools,,protein_too_large atoms=53332 residues=6676
+9K9T,strict_mode,P,strict_mode_missing_physics_residue chain=C resseq=282
+9LP9,physics_tools,,pocket_failed;attempts=1
+9N6K,strict_mode,I,strict_mode_missing_physics_residue chain=H resseq=117
+9N6K,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=115
+9Q9I,strict_mode,P,strict_mode_missing_physics_residue chain=A resseq=1176
+9Q9I,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=166
+9QXU,strict_mode,Q,strict_mode_missing_physics_residue chain=B resseq=905
+9UKT,physics_tools,,pocket_failed;attempts=1
+9YI7,chain_detect,,no_dna_chain
+1HBX,strict_mode,C,strict_mode_missing_physics_residue chain=E resseq=149
+1HBX,strict_mode,F,strict_mode_missing_physics_residue chain=E resseq=153
+1HBX,strict_mode,W,strict_mode_missing_physics_residue chain=E resseq=153
+1HBX,strict_mode,X,strict_mode_missing_physics_residue chain=E resseq=175
+1KDH,chain_detect,,no_dna_chain
+1MOW,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=574
+1MOW,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=566
+2E2J,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+2E2J,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=88
+2F55,chain_detect,,no_dna_chain
+2JA6,physics_tools,,pocket_failed;attempts=1
+2NVX,physics_tools,,pocket_failed;attempts=1
+2O5J,physics_tools,,pocket_failed;attempts=1
+2OYQ,physics_tools,,pocket_failed;attempts=1
+2XCR,physics_tools,,pocket_failed;attempts=1
+3KLF,physics_tools,,pocket_failed;attempts=1
+3RMD,physics_tools,,pocket_failed;attempts=1
+3S1N,physics_tools,,pocket_failed;attempts=1
+3TAE,physics_tools,,pocket_failed;attempts=1
+3VAF,chain_detect,,no_dna_chain
+3WTT,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=137
+3WTT,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=135
+4RKH,strict_mode,A,strict_mode_missing_physics_residue chain=D resseq=530
+4TU7,chain_detect,,no_dna_chain
+4XLN,physics_tools,,protein_too_large atoms=54236 residues=6869
+4YG7,strict_mode,T,strict_mode_missing_physics_residue chain=D resseq=378
+4Z2E,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=588
+4Z2E,strict_mode,H,strict_mode_missing_physics_residue chain=B resseq=328
+4Z2E,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=506
+5D4C,physics_tools,,protein_too_large atoms=55006 residues=6950
+5GT0,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=109
+5GT0,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=110
+5IYB,physics_tools,,pocket_failed;attempts=1
+5U0A,strict_mode,M,strict_mode_missing_physics_residue chain=I resseq=176
+5U0A,strict_mode,O,strict_mode_missing_physics_residue chain=C resseq=432
+5U8T,physics_tools,,pocket_failed;attempts=1
+5UH8,physics_tools,,pocket_failed;attempts=1
+5W66,physics_tools,,pocket_failed;attempts=1
+5X22,physics_tools,,protein_too_large atoms=54818 residues=6935
+6B0R,strict_mode,B,strict_mode_missing_physics_residue chain=A resseq=319
+6CNC,physics_tools,,pocket_failed;attempts=1
+6GEJ,physics_tools,,pocket_failed;attempts=1
+6GOV,physics_tools,,pocket_failed;attempts=1
+6GYS,physics_tools,,pocket_failed;attempts=1
+6JE4,physics_tools,,pocket_failed;attempts=1
+6KQN,physics_tools,,pocket_failed;attempts=1
+6L74,physics_tools,,pocket_failed;attempts=1
+6LBI,strict_mode,A,strict_mode_missing_physics_residue chain=D resseq=162
+6LBI,strict_mode,B,strict_mode_missing_physics_residue chain=D resseq=206
+6LNB,strict_mode,N,strict_mode_missing_physics_residue chain=H resseq=241
+6LNB,strict_mode,O,strict_mode_missing_physics_residue chain=H resseq=240
+6OLA,chain_detect,,protein_hard_skip atoms=193200 residues=11760
+6PPU,strict_mode,X,strict_mode_missing_physics_residue chain=B resseq=728
+6PY8,strict_mode,A,strict_mode_missing_physics_residue chain=E resseq=313
+6PY8,strict_mode,D,strict_mode_missing_physics_residue chain=E resseq=264
+6RAZ,physics_tools,,pocket_failed;attempts=1
+6RWN,strict_mode,Q,strict_mode_missing_physics_residue chain=J resseq=273
+6RWN,strict_mode,W,strict_mode_missing_physics_residue chain=I resseq=72
+6RWN,strict_mode,S,strict_mode_missing_physics_residue chain=B resseq=220
+6RWN,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=226
+6U0M,physics_tools,,pocket_failed;attempts=1
+6U8Q,strict_mode,E,strict_mode_missing_physics_residue chain=J resseq=230
+6U8Q,strict_mode,F,strict_mode_missing_physics_residue chain=J resseq=231
+6U8Q,strict_mode,G,strict_mode_missing_physics_residue chain=J resseq=226
+6UPY,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+6UPY,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+6UU4,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6VU3,chain_detect,,protein_hard_skip atoms=147526 residues=9496
+6VYS,chain_detect,,protein_hard_skip atoms=147527 residues=9496
+6W89,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=782
+6W89,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=712
+6ZU1,physics_tools,,protein_too_large atoms=69504 residues=8883
+7APD,strict_mode,P,strict_mode_missing_physics_residue chain=A resseq=459
+7B20,physics_tools,,split_chain_aa:protein_pdb_write_failed:PDBIOException:Chain id ('aa') exceeds PDB format limit.;attempts=1
+7COW,strict_mode,I,strict_mode_missing_physics_residue chain=R resseq=92
+7COW,strict_mode,J,strict_mode_missing_physics_residue chain=R resseq=93
+7D58,physics_tools,,pocket_failed;attempts=1
+7EH1,physics_tools,,pocket_failed;attempts=1
+7EOF,strict_mode,C,strict_mode_missing_physics_residue chain=B resseq=181
+7K1B,physics_tools,,pocket_failed;attempts=1
+7KHC,physics_tools,,pocket_failed;attempts=1
+7LAR,physics_tools,,pocket_failed;attempts=1
+7LT3,chain_detect,,protein_hard_skip atoms=90542 residues=11261
+7LYB,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=81
+7LYB,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=81
+7MKE,physics_tools,,pocket_failed;attempts=1
+7MR3,physics_tools,,pocket_failed;attempts=1
+7NVT,physics_tools,,pocket_failed;attempts=1
+7O4J,physics_tools,,protein_too_large atoms=71122 residues=8889
+7SZJ,physics_tools,,pocket_failed;attempts=1
+7TAW,physics_tools,,protein_too_large atoms=48068 residues=6242
+7TRA,physics_tools,,pocket_failed;attempts=1
+7U5C,physics_tools,,pocket_failed;attempts=1
+7UY5,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=412
+7XD0,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=90
+7XD0,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=115
+7XTD,physics_tools,,protein_too_large atoms=76441 residues=9512
+7XX5,strict_mode,S,strict_mode_missing_physics_residue chain=K resseq=110
+7XX5,strict_mode,T,strict_mode_missing_physics_residue chain=N resseq=81
+7YI1,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=114
+7YI1,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=90
+7Z2Z,physics_tools,,pocket_failed;attempts=1
+7ZVN,chain_detect,,no_dna_chain
+8A9K,chain_detect,,no_dna_chain
+8B0A,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=109
+8B0A,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=111
+8BD5,strict_mode,C,strict_mode_missing_physics_residue chain=J resseq=117
+8BD5,strict_mode,D,strict_mode_missing_physics_residue chain=J resseq=101
+8BX1,strict_mode,D,strict_mode_missing_physics_residue chain=A resseq=112
+8BX1,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=112
+8C5U,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=638
+8C5U,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=669
+8CLJ,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=677
+8CLJ,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=610
+8DQW,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=336
+8DQW,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=336
+8EMH,physics_tools,,protein_too_large atoms=63072 residues=8025
+8FNL,strict_mode,F,strict_mode_missing_physics_residue chain=G resseq=146
+8FNL,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=79
+8FNL,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=68
+8GBJ,strict_mode,G,strict_mode_missing_physics_residue chain=D resseq=251
+8ITY,physics_tools,,protein_too_large atoms=53751 residues=6721
+8JH3,physics_tools,,pocket_failed;attempts=1
+8OW0,physics_tools,,pocket_failed;attempts=1
+8P0N,physics_tools,,protein_too_large atoms=83530 residues=5140
+8PHK,physics_tools,,pocket_failed;attempts=1
+8QBK,strict_mode,B,strict_mode_missing_physics_residue chain=A resseq=134
+8S51,physics_tools,,pocket_failed;attempts=1
+8SPS,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=111
+8SPS,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=120
+8U13,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=84
+8U13,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=84
+8VKV,chain_detect,,protein_hard_skip atoms=127297 residues=10194
+8W0E,physics_tools,,pocket_failed;attempts=1
+8W8O,physics_tools,,pocket_failed;attempts=1
+8WH6,physics_tools,,pocket_failed;attempts=1
+8WVZ,physics_tools,,pocket_failed;attempts=1
+8X7J,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=121
+8XVS,physics_tools,,pocket_failed;attempts=1
+8Y5O,chain_detect,,protein_hard_skip atoms=80635 residues=10620
+8YO4,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=443
+8YO4,strict_mode,F,strict_mode_missing_physics_residue chain=B resseq=289
+9C9X,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=116
+9C9X,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+9CAQ,physics_tools,,protein_too_large atoms=116988 residues=7368
+9D2L,physics_tools,,pocket_failed;attempts=1
+9FD2,physics_tools,,protein_too_large atoms=49796 residues=6232
+9FNE,physics_tools,,pocket_failed;attempts=1
+9GD2,strict_mode,I,strict_mode_missing_physics_residue chain=Q resseq=89
+9GD2,strict_mode,J,strict_mode_missing_physics_residue chain=Q resseq=78
+9K3N,chain_detect,,protein_hard_skip atoms=296040 residues=37860
+9LPA,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=483
+9N5B,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+9N5B,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+9Q9J,strict_mode,P,strict_mode_missing_physics_residue chain=A resseq=57
+9Q9J,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=1176
+9QXV,strict_mode,P,strict_mode_missing_physics_residue chain=B resseq=898
+9QXV,strict_mode,Q,strict_mode_missing_physics_residue chain=B resseq=908
+9SI3,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=108
+9SI3,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=38
+9UKU,strict_mode,G,strict_mode_missing_physics_residue chain=D resseq=528
+9UKU,strict_mode,H,strict_mode_missing_physics_residue chain=D resseq=350
+9YI8,chain_detect,,no_dna_chain
+1U1O,dna_filter,B,non_ATCG_dna_chain tokens=N
+1W36,physics_tools,,pocket_failed;attempts=1
+2D55,physics_tools,,pocket_failed;attempts=1
+2JA7,physics_tools,,protein_too_large atoms=62440 residues=7856
+2NVZ,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=118
+2NVZ,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=117
+2VUM,physics_tools,,pocket_failed;attempts=1
+3HOU,physics_tools,,protein_too_large atoms=62218 residues=7828
+3LEL,strict_mode,S,strict_mode_missing_physics_residue chain=M resseq=115
+3LEL,strict_mode,T,strict_mode_missing_physics_residue chain=M resseq=114
+3TAF,physics_tools,,pocket_failed;attempts=1
+3V79,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=150
+3V79,strict_mode,Y,strict_mode_missing_physics_residue chain=C resseq=177
+3WTU,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=137
+3WTU,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=135
+4A3L,physics_tools,,pocket_failed;attempts=1
+4IHY,dna_filter,C,non_ATCG_dna_chain tokens=N
+4IHY,dna_filter,D,non_ATCG_dna_chain tokens=N
+4XLP,physics_tools,,protein_too_large atoms=54208 residues=6865
+5C3E,physics_tools,,pocket_failed;attempts=1
+5D4D,physics_tools,,protein_too_large atoms=54790 residues=6918
+5DQZ,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=285
+5IYC,physics_tools,,pocket_failed;attempts=1
+5UH9,physics_tools,,pocket_failed;attempts=1
+5XOG,physics_tools,,pocket_failed;attempts=1
+5ZKO,strict_mode,B,strict_mode_missing_physics_residue chain=C resseq=300
+5ZKO,strict_mode,D,strict_mode_missing_physics_residue chain=C resseq=304
+6BRR,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=833
+6BRR,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=712
+6CND,physics_tools,,pocket_failed;attempts=1
+6GEN,physics_tools,,pocket_failed;attempts=1
+6KF9,physics_tools,,pocket_failed;attempts=1
+6KON,physics_tools,,pocket_failed;attempts=1
+6M4G,strict_mode,I,strict_mode_missing_physics_residue chain=H resseq=93
+6M4G,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=121
+6OM3,strict_mode,U,strict_mode_missing_physics_residue chain=O resseq=114
+6OM3,strict_mode,V,strict_mode_missing_physics_residue chain=O resseq=115
+6OW3,physics_tools,,pocket_failed;attempts=1
+6P71,physics_tools,,pocket_failed;attempts=1
+6QX1,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=232
+6QX1,strict_mode,F,strict_mode_missing_physics_residue chain=A resseq=232
+6RWO,strict_mode,Q,strict_mode_missing_physics_residue chain=I resseq=188
+6RWO,strict_mode,W,strict_mode_missing_physics_residue chain=I resseq=72
+6RWO,strict_mode,S,strict_mode_missing_physics_residue chain=B resseq=220
+6RWO,strict_mode,T,strict_mode_missing_physics_residue chain=I resseq=144
+6T8H,strict_mode,P,strict_mode_missing_physics_residue chain=B resseq=1119
+6T8H,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=1121
+6UPZ,physics_tools,,pocket_failed;attempts=1
+6UU6,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6VZ4,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=576
+6VZ4,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=550
+6XDQ,chain_detect,,protein_hard_skip atoms=137047 residues=10294
+6XLJ,physics_tools,,pocket_failed;attempts=1
+7AT8,strict_mode,T,strict_mode_missing_physics_residue chain=H resseq=81
+7AT8,strict_mode,U,strict_mode_missing_physics_residue chain=H resseq=81
+7B23,physics_tools,,split_chain_aa:protein_pdb_write_failed:PDBIOException:Chain id ('aa') exceeds PDB format limit.;attempts=1
+7CE1,physics_tools,,pocket_failed;attempts=1
+7D69,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=119
+7D69,strict_mode,J,strict_mode_missing_physics_residue chain=H resseq=119
+7DXP,chain_detect,,no_dna_chain
+7EDX,physics_tools,,protein_too_large atoms=78623 residues=9837
+7EH2,physics_tools,,protein_too_large atoms=54984 residues=6978
+7EQG,physics_tools,,pocket_failed;attempts=1
+7K1J,physics_tools,,pocket_failed;attempts=1
+7LYC,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=115
+7LYC,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=121
+7MKI,physics_tools,,pocket_failed;attempts=1
+7MR4,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=874
+7MR4,strict_mode,A,strict_mode_missing_physics_residue chain=C resseq=1073
+7NFC,chain_detect,,protein_hard_skip atoms=86804 residues=10887
+7NVU,physics_tools,,pocket_failed;attempts=1
+7O4K,physics_tools,,pocket_failed;attempts=1
+7OMY,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+7PKS,chain_detect,,protein_hard_skip atoms=99505 residues=13139
+7QQV,physics_tools,,pocket_failed;attempts=1
+7R5S,physics_tools,,pocket_failed;attempts=1
+7SZK,physics_tools,,pocket_failed;attempts=1
+7U5D,physics_tools,,pocket_failed;attempts=1
+7UIO,chain_detect,,protein_hard_skip atoms=162577 residues=20198
+7UY6,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=550
+7VP4,strict_mode,G,strict_mode_missing_physics_residue chain=A resseq=85
+7XD1,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=81
+7XD1,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+7XTI,physics_tools,,protein_too_large atoms=74990 residues=9332
+7XX6,strict_mode,I,strict_mode_missing_physics_residue chain=o resseq=69
+7XX6,strict_mode,J,strict_mode_missing_physics_residue chain=o resseq=54
+7XX6,strict_mode,S,strict_mode_missing_physics_residue chain=M resseq=115
+7XX6,strict_mode,T,strict_mode_missing_physics_residue chain=R resseq=81
+7XX6,strict_mode,c,strict_mode_missing_physics_residue chain=p resseq=69
+7XX6,strict_mode,d,strict_mode_missing_physics_residue chain=p resseq=54
+7Z13,chain_detect,,protein_hard_skip atoms=105208 residues=13128
+8AA5,physics_tools,,split_chain_AP1:protein_pdb_write_failed:PDBIOException:Chain id ('AP1') exceeds PDB format limit.;attempts=1
+8B1T,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=872
+8EA3,physics_tools,,pocket_failed;attempts=1
+8FNM,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=79
+8FNM,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=67
+8H0V,physics_tools,,pocket_failed;attempts=1
+8HXY,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=934
+8HXY,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=1214
+8IHT,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=388
+8IHT,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=382
+8IUE,physics_tools,,protein_too_large atoms=54945 residues=6871
+8JR8,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=283
+8KCB,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=104
+8KCB,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=81
+8OW1,physics_tools,,protein_too_large atoms=72398 residues=8932
+8PBL,physics_tools,,pocket_failed;attempts=1
+8QN2,chain_detect,,no_protein_chain
+8QYV,physics_tools,,pocket_failed;attempts=1
+8REB,physics_tools,,pocket_failed;attempts=1
+8S09,physics_tools,,protein_too_large atoms=61966 residues=7802
+8S52,physics_tools,,pocket_failed;attempts=1
+8SPU,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=113
+8SPU,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=109
+8SV3,chain_detect,,no_dna_chain
+8T9F,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=117
+8T9F,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=117
+8TLQ,strict_mode,P,strict_mode_missing_physics_residue chain=B resseq=200
+8TLQ,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=200
+8U14,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=84
+8U14,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=118
+8URY,chain_detect,,protein_hard_skip atoms=127297 residues=10194
+8VOO,chain_detect,,protein_hard_skip atoms=127297 residues=10194
+8W0F,chain_detect,,protein_hard_skip atoms=123031 residues=7721
+8WW6,physics_tools,,pocket_failed;attempts=1
+8X2X,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=75
+8X2X,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=80
+8XRJ,physics_tools,,pocket_failed;attempts=1
+8Y0A,physics_tools,,pocket_failed;attempts=1
+8Y5Q,chain_detect,,protein_hard_skip atoms=80579 residues=10618
+8YDE,physics_tools,,protein_too_large atoms=73609 residues=9714
+8YJQ,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=311
+8YJQ,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=316
+8YJQ,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=263
+9BYQ,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=669
+9BYQ,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=728
+9HGI,physics_tools,,pocket_failed;attempts=1
+9K3U,physics_tools,,protein_too_large atoms=53486 residues=6694
+9LXN,physics_tools,,protein_too_large atoms=53486 residues=6694
+9N5C,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+9N5C,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=88
+9N81,physics_tools,,pocket_failed;attempts=1
+9Q9K,strict_mode,P,strict_mode_missing_physics_residue chain=A resseq=57
+9Q9K,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=55
+9QXX,physics_tools,,protein_too_large atoms=75370 residues=4702
+9SI9,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=84
+9SI9,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+1K78,strict_mode,G,strict_mode_missing_physics_residue chain=E resseq=80
+1K78,strict_mode,H,strict_mode_missing_physics_residue chain=E resseq=59
+1XVK,physics_tools,,pocket_failed;attempts=1
+2JA8,physics_tools,,pocket_failed;attempts=1
+3HOV,physics_tools,,pocket_failed;attempts=1
+3I4M,physics_tools,,pocket_failed;attempts=1
+3TAG,physics_tools,,pocket_failed;attempts=1
+3WTV,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=137
+3WTV,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=144
+4A3M,physics_tools,,pocket_failed;attempts=1
+4NQA,strict_mode,L,strict_mode_missing_physics_residue chain=H resseq=172
+4NQA,strict_mode,M,strict_mode_missing_physics_residue chain=H resseq=157
+4XLQ,physics_tools,,protein_too_large atoms=54208 residues=6865
+5C44,physics_tools,,pocket_failed;attempts=1
+5D4E,physics_tools,,protein_too_large atoms=55288 residues=6984
+5IYD,physics_tools,,pocket_failed;attempts=1
+5K98,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=283
+5N61,physics_tools,,pocket_failed;attempts=1
+5NSR,physics_tools,,pocket_failed;attempts=1
+5OA1,physics_tools,,pocket_failed;attempts=1
+5XON,physics_tools,,pocket_failed;attempts=1
+5Y3K,physics_tools,,pocket_failed;attempts=1
+6CNF,physics_tools,,pocket_failed;attempts=1
+6EU0,physics_tools,,pocket_failed;attempts=1
+6HTS,physics_tools,,pocket_failed;attempts=1
+6NOG,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=115
+6NOG,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=79
+6OEM,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=422
+6OEM,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=400
+6OEM,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=461
+6OEM,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=713
+6QX2,physics_tools,,protein_too_large atoms=61755 residues=8013
+6RQC,physics_tools,,protein_too_large atoms=99412 residues=6174
+6TPS,physics_tools,,protein_too_large atoms=48464 residues=6031
+6UGM,strict_mode,I,strict_mode_missing_physics_residue chain=L resseq=11
+6UQ0,physics_tools,,pocket_failed;attempts=1
+6UU7,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6V10,chain_detect,,protein_hard_skip atoms=248700 residues=31260
+6VBW,physics_tools,,pocket_failed;attempts=1
+6VZJ,chain_detect,,protein_hard_skip atoms=145954 residues=9398
+6W8D,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=833
+6W8D,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=834
+6XDR,chain_detect,,protein_hard_skip atoms=123335 residues=9656
+6Z9P,physics_tools,,protein_too_large atoms=50515 residues=6443
+7AE1,physics_tools,,pocket_failed;attempts=1
+7AUD,physics_tools,,pocket_failed;attempts=1
+7B24,physics_tools,,split_chain_aa:protein_pdb_write_failed:PDBIOException:Chain id ('aa') exceeds PDB format limit.;attempts=1
+7CHW,physics_tools,,pocket_failed;attempts=1
+7D7C,physics_tools,,pocket_failed;attempts=1
+7DY6,physics_tools,,pocket_failed;attempts=1
+7K1K,physics_tools,,pocket_failed;attempts=1
+7KHI,physics_tools,,pocket_failed;attempts=1
+7LBM,chain_detect,,protein_hard_skip atoms=126656 residues=15887
+7NFE,physics_tools,,pocket_failed;attempts=1
+7O4L,physics_tools,,pocket_failed;attempts=1
+7OH9,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=109
+7OH9,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=114
+7OMZ,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+7P30,chain_detect,,protein_hard_skip atoms=121646 residues=7644
+7PY6,physics_tools,,pocket_failed;attempts=1
+7QHS,physics_tools,,protein_too_large atoms=52416 residues=6564
+7QWP,physics_tools,,pocket_failed;attempts=1
+7RIM,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+7RIM,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+7SU3,physics_tools,,pocket_failed;attempts=1
+7U5E,physics_tools,,pocket_failed;attempts=1
+7VBC,physics_tools,,pocket_failed;attempts=1
+7XDJ,strict_mode,E,strict_mode_missing_physics_residue chain=G resseq=3
+7XDJ,strict_mode,F,strict_mode_missing_physics_residue chain=G resseq=3
+7XN7,physics_tools,,protein_too_large atoms=63717 residues=7929
+7XYA,physics_tools,,pocket_failed;attempts=1
+7Y3M,strict_mode,H,strict_mode_missing_physics_residue chain=A resseq=380
+7Y3M,strict_mode,D,strict_mode_missing_physics_residue chain=F resseq=436
+7Y3M,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=435
+7YI4,strict_mode,O,strict_mode_missing_physics_residue chain=G resseq=110
+7YI4,strict_mode,P,strict_mode_missing_physics_residue chain=M resseq=115
+7Z1L,physics_tools,,pocket_failed;attempts=1
+7Z5Y,chain_detect,,no_dna_chain
+7ZVX,chain_detect,,no_dna_chain
+8B1U,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=835
+8BH3,chain_detect,,protein_hard_skip atoms=87083 residues=11012
+8BYQ,physics_tools,,protein_too_large atoms=77834 residues=9841
+8EA4,physics_tools,,pocket_failed;attempts=1
+8FNN,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=79
+8FNN,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=68
+8FYC,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=107
+8FYC,strict_mode,G,strict_mode_missing_physics_residue chain=B resseq=296
+8FYC,strict_mode,H,strict_mode_missing_physics_residue chain=B resseq=122
+8H0W,physics_tools,,pocket_failed;attempts=1
+8IUH,physics_tools,,protein_too_large atoms=54884 residues=6863
+8JHF,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=119
+8JHF,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=118
+8K58,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=260
+8K58,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=136
+8OEU,physics_tools,,pocket_failed;attempts=1
+8OOP,physics_tools,,pocket_failed;attempts=1
+8P4B,physics_tools,,pocket_failed;attempts=1
+8PM5,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=232
+8PM5,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=232
+8Q4D,physics_tools,,protein_too_large atoms=106224 residues=6390
+8QQ2,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=111
+8QQ2,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=79
+8QZ0,physics_tools,,pocket_failed;attempts=1
+8RB2,physics_tools,,pocket_failed;attempts=1
+8REC,physics_tools,,pocket_failed;attempts=1
+8S0A,physics_tools,,pocket_failed;attempts=1
+8S54,physics_tools,,pocket_failed;attempts=1
+8SV4,chain_detect,,no_dna_chain
+8UKQ,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+8UNF,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=5129
+8UNF,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=7066
+8VOR,chain_detect,,protein_hard_skip atoms=138056 residues=10214
+8W9D,strict_mode,i,strict_mode_missing_physics_residue chain=E resseq=410
+8WW7,chain_detect,,protein_hard_skip atoms=87626 residues=10651
+8XGC,chain_detect,,protein_hard_skip atoms=80928 residues=10319
+8XRM,physics_tools,,pocket_failed;attempts=1
+8Y5R,chain_detect,,protein_hard_skip atoms=78873 residues=10385
+8YDF,physics_tools,,protein_too_large atoms=73609 residues=9714
+8YJR,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=311
+8YJR,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=268
+8YJR,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=263
+9BI4,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=1135
+9BI4,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=1135
+9BZ0,physics_tools,,protein_too_large atoms=52737 residues=6636
+9CQ3,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=237
+9CQ3,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=344
+9CQ3,strict_mode,K,strict_mode_missing_physics_residue chain=M resseq=273
+9CQ3,strict_mode,L,strict_mode_missing_physics_residue chain=M resseq=439
+9E6L,strict_mode,X,strict_mode_missing_physics_residue chain=A resseq=184
+9E88,physics_tools,,pocket_failed;attempts=1
+9FSO,physics_tools,,protein_too_large atoms=54009 residues=6762
+9G1V,physics_tools,,pocket_failed;attempts=1
+9G9L,physics_tools,,pocket_failed;attempts=1
+9GD7,physics_tools,,pocket_failed;attempts=1
+9GUJ,strict_mode,G,strict_mode_missing_physics_residue chain=D resseq=141
+9GUJ,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=139
+9JI5,strict_mode,H,strict_mode_missing_physics_residue chain=I resseq=256
+9JI5,strict_mode,G,strict_mode_missing_physics_residue chain=M resseq=216
+9K3V,physics_tools,,protein_too_large atoms=53479 residues=6693
+9MVY,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=518
+9MVY,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=516
+9N5D,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+9Q9M,strict_mode,P,strict_mode_missing_physics_residue chain=A resseq=1176
+9Q9M,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=166
+9SJ5,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=109
+9SJ5,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=108
+1MJE,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=2747
+1PH7,dna_filter,D,non_ATCG_dna_chain tokens=N
+1U1Q,dna_filter,B,non_ATCG_dna_chain tokens=N
+1XVN,physics_tools,,pocket_failed;attempts=1
+2R7Z,physics_tools,,pocket_failed;attempts=1
+3HOW,physics_tools,,pocket_failed;attempts=1
+3I4N,physics_tools,,pocket_failed;attempts=1
+3PO2,physics_tools,,pocket_failed;attempts=1
+3S2D,physics_tools,,pocket_failed;attempts=1
+3WTW,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=137
+3WTW,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=135
+4IQJ,physics_tools,,pocket_failed;attempts=1
+4OPX,strict_mode,M,strict_mode_missing_physics_residue chain=C resseq=557
+4OPX,strict_mode,N,strict_mode_missing_physics_residue chain=C resseq=589
+4XLR,physics_tools,,protein_too_large atoms=56732 residues=7191
+5BK4,physics_tools,,protein_too_large atoms=59806 residues=7636
+5K58,strict_mode,R,strict_mode_missing_physics_residue chain=E resseq=11
+5K58,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=19
+5M3F,physics_tools,,pocket_failed;attempts=1
+5V8F,physics_tools,,protein_too_large atoms=57739 residues=7219
+5W7G,physics_tools,,pocket_failed;attempts=1
+5X5L,strict_mode,G,strict_mode_missing_physics_residue chain=E resseq=200
+6BM4,physics_tools,,pocket_failed;attempts=1
+6CG0,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=604
+6CG0,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=598
+6CG0,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=598
+6CG0,strict_mode,L,strict_mode_missing_physics_residue chain=C resseq=467
+6CG0,strict_mode,M,strict_mode_missing_physics_residue chain=C resseq=797
+6D5F,physics_tools,,protein_too_large atoms=66170 residues=8450
+6EU1,physics_tools,,pocket_failed;attempts=1
+6FQM,strict_mode,E,strict_mode_missing_physics_residue chain=A resseq=173
+6FQM,strict_mode,F,strict_mode_missing_physics_residue chain=A resseq=170
+6GH5,physics_tools,,pocket_failed;attempts=1
+6HV9,physics_tools,,protein_too_large atoms=46555 residues=6040
+6J4X,physics_tools,,pocket_failed;attempts=1
+6K4Y,physics_tools,,pocket_failed;attempts=1
+6L97,chain_detect,,no_dna_chain
+6LC1,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=351
+6LC1,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=265
+6M6A,physics_tools,,pocket_failed;attempts=1
+6NQA,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=89
+6NQA,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=119
+6OEN,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=600
+6OEN,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=475
+6OEN,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=461
+6OEN,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=798
+6R92,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=110
+6R92,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=111
+6RQH,physics_tools,,protein_too_large atoms=49255 residues=6151
+6T2U,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=872
+6TQN,physics_tools,,pocket_failed;attempts=1
+6UH5,strict_mode,I,strict_mode_missing_physics_residue chain=L resseq=251
+6UH5,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=948
+6UQ1,physics_tools,,pocket_failed;attempts=1
+6UTV,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6UU8,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6V1G,chain_detect,,protein_hard_skip atoms=247680 residues=31200
+6VVT,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=240
+6VVT,strict_mode,P,strict_mode_missing_physics_residue chain=F resseq=427
+6WKR,strict_mode,H,strict_mode_missing_physics_residue chain=I resseq=111
+6Z9R,physics_tools,,protein_too_large atoms=50506 residues=6442
+7AE3,physics_tools,,pocket_failed;attempts=1
+7B25,physics_tools,,split_chain_aa:protein_pdb_write_failed:PDBIOException:Chain id ('aa') exceeds PDB format limit.;attempts=1
+7BEF,physics_tools,,pocket_failed;attempts=1
+7CKQ,physics_tools,,pocket_failed;attempts=1
+7CR6,physics_tools,,pocket_failed;attempts=1
+7CVQ,strict_mode,D,strict_mode_missing_physics_residue chain=F resseq=326
+7CVQ,strict_mode,E,strict_mode_missing_physics_residue chain=F resseq=321
+7CVQ,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=98
+7CVQ,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=98
+7D7D,physics_tools,,pocket_failed;attempts=1
+7DKG,chain_detect,,no_dna_chain
+7JGR,physics_tools,,pocket_failed;attempts=1
+7K1N,physics_tools,,pocket_failed;attempts=1
+7KIF,physics_tools,,pocket_failed;attempts=1
+7LV8,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=123
+7LV8,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=142
+7NKX,physics_tools,,pocket_failed;attempts=1
+7OHA,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=109
+7OHA,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=113
+7ON0,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+7PY7,physics_tools,,pocket_failed;attempts=1
+7Q3O,strict_mode,B,strict_mode_missing_physics_residue chain=C resseq=183
+7Q3O,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=245
+7Q3O,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=245
+7RIP,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+7RIP,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+7SGL,physics_tools,,pocket_failed;attempts=1
+7TRF,strict_mode,D,strict_mode_missing_physics_residue chain=A resseq=679
+7X6R,physics_tools,,pocket_failed;attempts=1
+7YCX,chain_detect,,protein_hard_skip atoms=110802 residues=14682
+7YI5,strict_mode,O,strict_mode_missing_physics_residue chain=N resseq=115
+7YI5,strict_mode,P,strict_mode_missing_physics_residue chain=M resseq=115
+7Z1N,physics_tools,,pocket_failed;attempts=1
+8B3D,physics_tools,,protein_too_large atoms=93432 residues=5876
+8BHV,chain_detect,,protein_hard_skip atoms=89240 residues=11172
+8BYX,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=216
+8BYX,strict_mode,E,strict_mode_missing_physics_residue chain=B resseq=217
+8CRO,physics_tools,,pocket_failed;attempts=1
+8E70,physics_tools,,pocket_failed;attempts=1
+8EBT,physics_tools,,pocket_failed;attempts=1
+8EG7,physics_tools,,pocket_failed;attempts=1
+8EXY,physics_tools,,pocket_failed;attempts=1
+8FCU,physics_tools,,pocket_failed;attempts=1
+8FNO,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=141
+8FNO,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=153
+8HIH,physics_tools,,pocket_failed;attempts=1
+8HSG,physics_tools,,pocket_failed;attempts=1
+8HY0,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=934
+8HY0,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=1241
+8JHG,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=119
+8JHG,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=114
+8K59,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=394
+8K59,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=124
+8OEV,physics_tools,,pocket_failed;attempts=1
+8OOS,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=1086
+8OOS,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=1256
+8P4C,physics_tools,,pocket_failed;attempts=1
+8PM7,strict_mode,D,strict_mode_missing_physics_residue chain=C resseq=231
+8PP7,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=111
+8PP7,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=117
+8RBX,chain_detect,,protein_hard_skip atoms=122378 residues=16906
+8S0B,physics_tools,,pocket_failed;attempts=1
+8S55,physics_tools,,pocket_failed;attempts=1
+8T02,physics_tools,,pocket_failed;attempts=1
+8T9U,dna_filter,C,non_ATCG_dna_chain tokens=N
+8TO1,physics_tools,,pocket_failed;attempts=1
+8TXV,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=25
+8TXV,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+8U3K,physics_tools,,pocket_failed;attempts=1
+8U9X,physics_tools,,pocket_failed;attempts=1
+8UHA,physics_tools,,protein_too_large atoms=92103 residues=5749
+8UKR,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+8UKR,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=116
+8UOQ,physics_tools,,protein_too_large atoms=67877 residues=8540
+8VOS,chain_detect,,protein_hard_skip atoms=138056 residues=10214
+8W9E,physics_tools,,pocket_failed;attempts=1
+8WR4,physics_tools,,pocket_failed;attempts=1
+8WW9,chain_detect,,protein_hard_skip atoms=87459 residues=10643
+8X2Z,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=440
+8XMB,physics_tools,,pocket_failed;attempts=1
+8Y5S,chain_detect,,protein_hard_skip atoms=78840 residues=10385
+8YDH,physics_tools,,protein_too_large atoms=72867 residues=9564
+8YJS,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=311
+8YJS,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=268
+8YJS,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=263
+9CQ6,physics_tools,,pocket_failed;attempts=1
+9E8Z,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=345
+9FSP,physics_tools,,protein_too_large atoms=54003 residues=6762
+9GUK,strict_mode,G,strict_mode_missing_physics_residue chain=D resseq=141
+9GUK,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=139
+9HBR,chain_detect,,no_dna_chain
+9KEV,physics_tools,,pocket_failed;attempts=1
+9MMM,strict_mode,X,strict_mode_missing_physics_residue chain=N resseq=110
+9MMM,strict_mode,Y,strict_mode_missing_physics_residue chain=L resseq=120
+9MWY,strict_mode,H,strict_mode_missing_physics_residue chain=D resseq=271
+9N5E,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+9N83,physics_tools,,pocket_failed;attempts=1
+9SLJ,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=75
+9SLJ,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=70
+TEMP_7YI5,physics_tools,,pocket_failed;attempts=1
+1GD2,strict_mode,A,strict_mode_missing_physics_residue chain=E resseq=88
+1GD2,strict_mode,B,strict_mode_missing_physics_residue chain=E resseq=92
+1XVR,physics_tools,,pocket_failed;attempts=1
+2DTU,physics_tools,,pocket_failed;attempts=1
+3GTG,physics_tools,,pocket_failed;attempts=1
+3HOX,physics_tools,,pocket_failed;attempts=1
+3IRQ,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=136
+3M3Y,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+3M3Y,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+3N97,strict_mode,M,strict_mode_missing_physics_residue chain=B resseq=264
+3N97,strict_mode,N,strict_mode_missing_physics_residue chain=B resseq=264
+3PO3,physics_tools,,pocket_failed;attempts=1
+3RZL,dna_filter,C,non_ATCG_dna_chain tokens=N
+3RZL,dna_filter,F,non_ATCG_dna_chain tokens=N
+3S2H,physics_tools,,pocket_failed;attempts=1
+3WTX,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=137
+3WTX,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=144
+4A3B,physics_tools,,pocket_failed;attempts=1
+4BBS,physics_tools,,pocket_failed;attempts=1
+4IQR,strict_mode,G,strict_mode_missing_physics_residue chain=E resseq=86
+4IQR,strict_mode,H,strict_mode_missing_physics_residue chain=F resseq=58
+4OQA,strict_mode,M,strict_mode_missing_physics_residue chain=C resseq=557
+4OQA,strict_mode,N,strict_mode_missing_physics_residue chain=C resseq=589
+4WQS,physics_tools,,pocket_failed;attempts=1
+4XLS,physics_tools,,protein_too_large atoms=56756 residues=7189
+5C4J,strict_mode,S,strict_mode_missing_physics_residue chain=E resseq=88
+5C4J,strict_mode,U,strict_mode_missing_physics_residue chain=E resseq=116
+5M5W,physics_tools,,pocket_failed;attempts=1
+5VI5,physics_tools,,pocket_failed;attempts=1
+5XVN,strict_mode,O,strict_mode_missing_physics_residue chain=K resseq=185
+5ZMC,strict_mode,C,strict_mode_missing_physics_residue chain=B resseq=372
+5ZMC,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=333
+6C66,physics_tools,,pocket_failed;attempts=1
+6D6V,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=588
+6EDT,physics_tools,,pocket_failed;attempts=1
+6J4Y,physics_tools,,pocket_failed;attempts=1
+6J9F,physics_tools,,pocket_failed;attempts=1
+6PIJ,physics_tools,,pocket_failed;attempts=1
+6RI7,strict_mode,N,strict_mode_missing_physics_residue chain=C resseq=844
+6RI7,strict_mode,T,strict_mode_missing_physics_residue chain=C resseq=503
+6RQL,physics_tools,,protein_too_large atoms=49907 residues=6246
+6T2V,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=835
+6TQO,physics_tools,,pocket_failed;attempts=1
+6UQ2,physics_tools,,pocket_failed;attempts=1
+6UTW,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6UUA,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6V1Z,chain_detect,,protein_hard_skip atoms=248280 residues=31260
+6VVV,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=179
+6VVV,strict_mode,P,strict_mode_missing_physics_residue chain=F resseq=412
+6X7F,chain_detect,,protein_hard_skip atoms=138582 residues=10308
+6XGF,chain_detect,,protein_hard_skip atoms=123336 residues=9656
+6YMV,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=638
+6YMV,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=522
+6Z9S,physics_tools,,protein_too_large atoms=49598 residues=6330
+7AEA,physics_tools,,pocket_failed;attempts=1
+7BEG,physics_tools,,pocket_failed;attempts=1
+7CR8,chain_detect,,protein_hard_skip atoms=138788 residues=8875
+7DN3,physics_tools,,pocket_failed;attempts=1
+7EU0,physics_tools,,pocket_failed;attempts=1
+7FJI,physics_tools,,pocket_failed;attempts=1
+7JGS,physics_tools,,pocket_failed;attempts=1
+7LV9,strict_mode,G,strict_mode_missing_physics_residue chain=E resseq=123
+7LV9,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=116
+7MBM,strict_mode,O,strict_mode_missing_physics_residue chain=I resseq=115
+7MBM,strict_mode,P,strict_mode_missing_physics_residue chain=I resseq=115
+7MI4,physics_tools,,pocket_failed;attempts=1
+7MKO,physics_tools,,pocket_failed;attempts=1
+7NKY,physics_tools,,pocket_failed;attempts=1
+7O72,physics_tools,,protein_too_large atoms=70941 residues=8867
+7OTQ,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=79
+7OTQ,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=79
+7P5X,physics_tools,,split_chain_AA:protein_pdb_write_failed:PDBIOException:Chain id ('AA') exceeds PDB format limit.;attempts=1
+7PLO,chain_detect,,protein_hard_skip atoms=156401 residues=9800
+7PY8,physics_tools,,pocket_failed;attempts=1
+7RCU,strict_mode,C,strict_mode_missing_physics_residue chain=B resseq=27
+7RCU,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=27
+7RCU,strict_mode,G,strict_mode_missing_physics_residue chain=F resseq=27
+7RCU,strict_mode,H,strict_mode_missing_physics_residue chain=F resseq=27
+7RCU,strict_mode,K,strict_mode_missing_physics_residue chain=J resseq=27
+7RCU,strict_mode,L,strict_mode_missing_physics_residue chain=J resseq=27
+7RCU,strict_mode,O,strict_mode_missing_physics_residue chain=N resseq=27
+7RCU,strict_mode,P,strict_mode_missing_physics_residue chain=N resseq=27
+7RIQ,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+7RIQ,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+7S68,strict_mode,M,strict_mode_missing_physics_residue chain=B resseq=557
+7S68,strict_mode,N,strict_mode_missing_physics_residue chain=B resseq=590
+7TVE,strict_mode,A,strict_mode_missing_physics_residue chain=E resseq=984
+7V96,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=115
+7V96,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=117
+7W1Y,physics_tools,,protein_too_large atoms=64243 residues=8134
+7XFC,dna_filter,I,non_ATCG_dna_chain tokens=N
+7XHN,strict_mode,G,strict_mode_missing_physics_residue chain=L resseq=253
+7XHN,strict_mode,J,strict_mode_missing_physics_residue chain=L resseq=158
+7XUI,physics_tools,,pocket_failed;attempts=1
+7XYF,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+7XYF,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=122
+7Z1O,physics_tools,,pocket_failed;attempts=1
+7Z6A,chain_detect,,no_dna_chain
+8A3Y,physics_tools,,protein_too_large atoms=115852 residues=7907
+8AP1,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=523
+8AP1,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=696
+8B3F,physics_tools,,protein_too_large atoms=89705 residues=5626
+8B9A,chain_detect,,protein_hard_skip atoms=137583 residues=8514
+8BP2,physics_tools,,split_chain_BBB:protein_pdb_write_failed:PDBIOException:Chain id ('BBB') exceeds PDB format limit.;attempts=1
+8BZ1,physics_tools,,protein_too_large atoms=91055 residues=5667
+8E74,strict_mode,O,strict_mode_missing_physics_residue chain=C resseq=394
+8E74,strict_mode,P,strict_mode_missing_physics_residue chain=C resseq=840
+8EAF,physics_tools,,pocket_failed;attempts=1
+8EUE,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=116
+8EUE,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+8EZA,chain_detect,,protein_hard_skip atoms=90886 residues=11307
+8FNP,strict_mode,K,strict_mode_missing_physics_residue chain=H resseq=223
+8FNP,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=188
+8H1T,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=83
+8H1T,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=100
+8HIM,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=446
+8HIM,strict_mode,N,strict_mode_missing_physics_residue chain=B resseq=335
+8HSR,physics_tools,,pocket_failed;attempts=1
+8IEJ,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=103
+8IEJ,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+8IN8,strict_mode,J,strict_mode_missing_physics_residue chain=B resseq=521
+8JAY,physics_tools,,pocket_failed;attempts=1
+8JKE,physics_tools,,pocket_failed;attempts=1
+8K5A,physics_tools,,pocket_failed;attempts=1
+8OEW,physics_tools,,pocket_failed;attempts=1
+8P4D,physics_tools,,pocket_failed;attempts=1
+8PMC,strict_mode,D,strict_mode_missing_physics_residue chain=C resseq=231
+8PPT,strict_mode,P,strict_mode_missing_physics_residue chain=B resseq=1118
+8PPT,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=336
+8Q36,physics_tools,,split_chain_MMM:protein_pdb_write_failed:PDBIOException:Chain id ('MMM') exceeds PDB format limit.;attempts=1
+8Q63,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=1025
+8Q63,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=515
+8QEK,physics_tools,,pocket_failed;attempts=1
+8RAM,physics_tools,,pocket_failed;attempts=1
+8RO0,chain_detect,,no_dna_chain
+8TVQ,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=83
+8TVQ,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+8TXW,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=90
+8TXW,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+8UHD,physics_tools,,protein_too_large atoms=92084 residues=5749
+8UKS,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+8UOT,physics_tools,,protein_too_large atoms=67877 residues=8540
+8W9F,strict_mode,i,strict_mode_missing_physics_residue chain=E resseq=394
+8W9F,strict_mode,j,strict_mode_missing_physics_residue chain=E resseq=408
+8WWA,physics_tools,,pocket_failed;attempts=1
+8X30,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=77
+8X30,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=38
+8XMC,physics_tools,,pocket_failed;attempts=1
+8Y5T,chain_detect,,protein_hard_skip atoms=76764 residues=10081
+8YDI,physics_tools,,protein_too_large atoms=73609 residues=9714
+8YS7,strict_mode,K,strict_mode_missing_physics_residue chain=D resseq=3
+8YS7,strict_mode,L,strict_mode_missing_physics_residue chain=D resseq=3
+8ZP5,strict_mode,G,strict_mode_missing_physics_residue chain=A resseq=370
+8ZP5,strict_mode,H,strict_mode_missing_physics_residue chain=A resseq=883
+9CA7,physics_tools,,pocket_failed;attempts=1
+9CQC,physics_tools,,pocket_failed;attempts=1
+9EA2,physics_tools,,pocket_failed;attempts=1
+9FSQ,physics_tools,,protein_too_large atoms=54003 residues=6762
+9GJP,physics_tools,,protein_too_large atoms=48395 residues=6036
+9HBS,chain_detect,,no_dna_chain
+9I3I,physics_tools,,protein_too_large atoms=99750 residues=6216
+9JL7,physics_tools,,pocket_failed;attempts=1
+9MMN,strict_mode,X,strict_mode_missing_physics_residue chain=O resseq=122
+9MMN,strict_mode,Y,strict_mode_missing_physics_residue chain=L resseq=120
+9N5F,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+9P1D,strict_mode,G,strict_mode_missing_physics_residue chain=F resseq=235
+9SVY,strict_mode,M,strict_mode_missing_physics_residue chain=D resseq=263
+9SVY,strict_mode,N,strict_mode_missing_physics_residue chain=D resseq=263
+9UJL,strict_mode,H,strict_mode_missing_physics_residue chain=C resseq=239
+9UJL,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=1033
+1NKP,strict_mode,H,strict_mode_missing_physics_residue chain=D resseq=499
+1NKP,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=499
+2YU9,physics_tools,,pocket_failed;attempts=1
+3GTJ,physics_tools,,pocket_failed;attempts=1
+3U5Z,physics_tools,,pocket_failed;attempts=1
+3VAK,chain_detect,,no_dna_chain
+3WTY,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=137
+3WTY,strict_mode,J,strict_mode_missing_physics_residue chain=F resseq=144
+4A3C,physics_tools,,pocket_failed;attempts=1
+4FLX,dna_filter,T,non_ATCG_dna_chain tokens=N
+4OIR,physics_tools,,pocket_failed;attempts=1
+4OQB,strict_mode,M,strict_mode_missing_physics_residue chain=C resseq=557
+4OQB,strict_mode,N,strict_mode_missing_physics_residue chain=C resseq=589
+4S20,physics_tools,,protein_too_large atoms=60144 residues=7641
+4X6A,physics_tools,,pocket_failed;attempts=1
+5C4X,physics_tools,,pocket_failed;attempts=1
+5CDM,strict_mode,E,strict_mode_missing_physics_residue chain=A resseq=219
+5CDM,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=230
+5CDM,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=264
+5CDM,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=232
+5I2D,physics_tools,,protein_too_large atoms=61280 residues=7736
+5M5X,physics_tools,,pocket_failed;attempts=1
+5OQJ,physics_tools,,protein_too_large atoms=57238 residues=7649
+5VI8,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=291
+5VI8,strict_mode,P,strict_mode_missing_physics_residue chain=F resseq=248
+5XVO,strict_mode,O,strict_mode_missing_physics_residue chain=K resseq=185
+5XVO,strict_mode,Q,strict_mode_missing_physics_residue chain=L resseq=253
+5XVO,strict_mode,R,strict_mode_missing_physics_residue chain=L resseq=249
+6B44,physics_tools,,pocket_failed;attempts=1
+6FQQ,strict_mode,G,strict_mode_missing_physics_residue chain=D resseq=167
+6FQQ,strict_mode,H,strict_mode_missing_physics_residue chain=D resseq=167
+6H68,physics_tools,,pocket_failed;attempts=1
+6J4Z,physics_tools,,pocket_failed;attempts=1
+6JBQ,physics_tools,,pocket_failed;attempts=1
+6KDI,chain_detect,,no_dna_chain
+6KQD,physics_tools,,protein_too_large atoms=55228 residues=6974
+6L9Z,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=114
+6L9Z,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=115
+6LDI,physics_tools,,pocket_failed;attempts=1
+6LTS,physics_tools,,pocket_failed;attempts=1
+6QLD,strict_mode,G,strict_mode_missing_physics_residue chain=N resseq=216
+6QLD,strict_mode,J,strict_mode_missing_physics_residue chain=N resseq=104
+6RQT,physics_tools,,pocket_failed;attempts=1
+6SJB,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=690
+6T9L,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=368
+6UQ3,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+6UQ3,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+6UTX,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6UUB,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6X26,physics_tools,,pocket_failed;attempts=1
+6X7K,chain_detect,,protein_hard_skip atoms=137047 residues=10294
+6YMW,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=638
+6YMW,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=480
+6Z9T,physics_tools,,protein_too_large atoms=49486 residues=6315
+7AY1,chain_detect,,no_dna_chain
+7C0M,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=344
+7C0M,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=346
+7C0M,strict_mode,i,strict_mode_missing_physics_residue chain=K resseq=424
+7C0M,strict_mode,j,strict_mode_missing_physics_residue chain=K resseq=298
+7EG6,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=37
+7EG6,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=54
+7FJJ,physics_tools,,pocket_failed;attempts=1
+7K31,dna_filter,C,non_ATCG_dna_chain tokens=N
+7MBN,strict_mode,P,strict_mode_missing_physics_residue chain=I resseq=115
+7ML0,physics_tools,,protein_too_large atoms=60882 residues=7986
+7O73,physics_tools,,protein_too_large atoms=71048 residues=8880
+7OO3,physics_tools,,protein_too_large atoms=93659 residues=6020
+7OXQ,physics_tools,,pocket_failed;attempts=1
+7P5Z,chain_detect,,protein_hard_skip atoms=130924 residues=8215
+7PBS,physics_tools,,pocket_failed;attempts=1
+7PMK,physics_tools,,protein_too_large atoms=73183 residues=9129
+7PYJ,physics_tools,,pocket_failed;attempts=1
+7QXI,physics_tools,,pocket_failed;attempts=1
+7RIW,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+7RIW,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+7S6H,strict_mode,M,strict_mode_missing_physics_residue chain=B resseq=557
+7S6H,strict_mode,N,strict_mode_missing_physics_residue chain=B resseq=589
+7SBA,physics_tools,,pocket_failed;attempts=1
+7U22,physics_tools,,pocket_failed;attempts=1
+7UBN,physics_tools,,pocket_failed;attempts=1
+7UNC,physics_tools,,protein_too_large atoms=95818 residues=7921
+7VDV,physics_tools,,pocket_failed;attempts=1
+7WBV,physics_tools,,protein_too_large atoms=81903 residues=5125
+7X75,strict_mode,O,strict_mode_missing_physics_residue chain=M resseq=68
+7X75,strict_mode,P,strict_mode_missing_physics_residue chain=M resseq=70
+7XYG,strict_mode,J,strict_mode_missing_physics_residue chain=H resseq=88
+7XYG,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=122
+7Z1Z,physics_tools,,pocket_failed;attempts=1
+7ZWD,physics_tools,,pocket_failed;attempts=1
+8ASC,physics_tools,,pocket_failed;attempts=1
+8B9B,chain_detect,,protein_hard_skip atoms=137583 residues=8514
+8BZM,strict_mode,G,strict_mode_missing_physics_residue chain=E resseq=326
+8BZM,strict_mode,F,strict_mode_missing_physics_residue chain=E resseq=346
+8BZM,strict_mode,C,strict_mode_missing_physics_residue chain=B resseq=240
+8BZM,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=206
+8CBN,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=84
+8CBN,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=114
+8DH5,physics_tools,,pocket_failed;attempts=1
+8EUJ,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=116
+8EUJ,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=116
+8FNQ,strict_mode,F,strict_mode_missing_physics_residue chain=G resseq=146
+8FNQ,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=149
+8FNQ,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=67
+8G00,physics_tools,,pocket_failed;attempts=1
+8G57,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=115
+8G57,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=124
+8H3V,physics_tools,,pocket_failed;attempts=1
+8HKC,physics_tools,,pocket_failed;attempts=1
+8K22,strict_mode,Q,strict_mode_missing_physics_residue chain=M resseq=298
+8K22,strict_mode,R,strict_mode_missing_physics_residue chain=A resseq=781
+8K5P,physics_tools,,pocket_failed;attempts=1
+8OF0,physics_tools,,pocket_failed;attempts=1
+8OKI,strict_mode,X,strict_mode_missing_physics_residue chain=G resseq=63
+8OKI,strict_mode,Y,strict_mode_missing_physics_residue chain=G resseq=65
+8OSB,strict_mode,X,strict_mode_missing_physics_residue chain=A resseq=568
+8OSB,strict_mode,W,strict_mode_missing_physics_residue chain=A resseq=566
+8P4E,physics_tools,,pocket_failed;attempts=1
+8PPU,strict_mode,P,strict_mode_missing_physics_residue chain=B resseq=1119
+8PPU,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=1121
+8Q3E,physics_tools,,split_chain_MMM:protein_pdb_write_failed:PDBIOException:Chain id ('MMM') exceeds PDB format limit.;attempts=1
+8Q72,physics_tools,,protein_too_large atoms=79110 residues=4946
+8QEM,physics_tools,,protein_too_large atoms=68471 residues=8511
+8R2M,strict_mode,O,strict_mode_missing_physics_residue chain=F resseq=179
+8R2M,strict_mode,P,strict_mode_missing_physics_residue chain=F resseq=425
+8RAP,physics_tools,,pocket_failed;attempts=1
+8S0D,physics_tools,,pocket_failed;attempts=1
+8S5N,physics_tools,,pocket_failed;attempts=1
+8SIY,strict_mode,K,strict_mode_missing_physics_residue chain=F resseq=120
+8SIY,strict_mode,L,strict_mode_missing_physics_residue chain=E resseq=114
+8TO8,physics_tools,,pocket_failed;attempts=1
+8TVS,physics_tools,,pocket_failed;attempts=1
+8TXX,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=90
+8TXX,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=38
+8U5H,strict_mode,C,strict_mode_missing_physics_residue chain=I resseq=84
+8U5H,strict_mode,H,strict_mode_missing_physics_residue chain=K resseq=115
+8UHG,physics_tools,,protein_too_large atoms=86761 residues=5416
+8UKT,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+8UPF,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=90
+8UPF,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=84
+8WA0,physics_tools,,protein_too_large atoms=60727 residues=8354
+8WG5,strict_mode,I,strict_mode_missing_physics_residue chain=D resseq=124
+8WG5,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=109
+8X32,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=54
+8X32,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=111
+8XAW,physics_tools,,pocket_failed;attempts=1
+8XMD,physics_tools,,pocket_failed;attempts=1
+8Y1K,physics_tools,,pocket_failed;attempts=1
+8Y6U,physics_tools,,pocket_failed;attempts=1
+8YJV,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=311
+8YJV,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=267
+8YJV,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=264
+8YTI,strict_mode,S,strict_mode_missing_physics_residue chain=M resseq=115
+8YTI,strict_mode,T,strict_mode_missing_physics_residue chain=M resseq=114
+8ZP7,strict_mode,M,strict_mode_missing_physics_residue chain=C resseq=396
+9CA8,physics_tools,,pocket_failed;attempts=1
+9FGQ,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=108
+9FGQ,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=39
+9FSR,physics_tools,,protein_too_large atoms=53623 residues=6717
+9GER,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=122
+9GER,strict_mode,J,strict_mode_missing_physics_residue chain=L resseq=485
+9GJW,physics_tools,,protein_too_large atoms=50399 residues=6291
+9GUW,physics_tools,,pocket_failed;attempts=1
+9HBT,chain_detect,,no_dna_chain
+9II7,physics_tools,,pocket_failed;attempts=1
+9J8O,strict_mode,I,strict_mode_missing_physics_residue chain=N resseq=79
+9J8O,strict_mode,J,strict_mode_missing_physics_residue chain=L resseq=79
+9JM0,strict_mode,G,strict_mode_missing_physics_residue chain=B resseq=147
+9JOR,strict_mode,E,strict_mode_missing_physics_residue chain=A resseq=443
+9JOR,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=289
+9JXS,strict_mode,M,strict_mode_missing_physics_residue chain=B resseq=285
+9MMO,strict_mode,X,strict_mode_missing_physics_residue chain=P resseq=120
+9MMO,strict_mode,Y,strict_mode_missing_physics_residue chain=L resseq=120
+9OB0,dna_filter,C,non_ATCG_dna_chain tokens=N
+9P4J,physics_tools,,pocket_failed;attempts=1
+9SW0,strict_mode,M,strict_mode_missing_physics_residue chain=E resseq=243
+9SW0,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=243
+9SW0,strict_mode,O,strict_mode_missing_physics_residue chain=E resseq=307
+9UJN,physics_tools,,pocket_failed;attempts=1
+TEMP_8XAX,chain_detect,,no_dna_chain
+1FYK,chain_detect,,no_dna_chain
+1NLW,strict_mode,H,strict_mode_missing_physics_residue chain=D resseq=502
+1NLW,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=502
+1PFE,physics_tools,,pocket_failed;attempts=1
+1VS2,physics_tools,,pocket_failed;attempts=1
+1Y1W,physics_tools,,pocket_failed;attempts=1
+2F8N,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=638
+2F8N,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=638
+2P5G,physics_tools,,pocket_failed;attempts=1
+2XHB,dna_filter,D,non_ATCG_dna_chain tokens=N
+3G97,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=510
+3GTK,physics_tools,,pocket_failed;attempts=1
+3M4O,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+3M4O,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+3U60,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=300
+3U60,strict_mode,J,strict_mode_missing_physics_residue chain=E resseq=296
+4A3D,physics_tools,,pocket_failed;attempts=1
+4ESV,physics_tools,,pocket_failed;attempts=1
+4QQX,physics_tools,,pocket_failed;attempts=1
+4UUV,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=340
+5FJ8,physics_tools,,pocket_failed;attempts=1
+5FYW,physics_tools,,pocket_failed;attempts=1
+5M5Y,physics_tools,,pocket_failed;attempts=1
+5UHE,physics_tools,,pocket_failed;attempts=1
+5YWU,dna_filter,C,non_ATCG_dna_chain tokens=N
+5YWU,dna_filter,D,non_ATCG_dna_chain tokens=N
+6B6H,physics_tools,,pocket_failed;attempts=1
+6C04,physics_tools,,pocket_failed;attempts=1
+6C6T,physics_tools,,pocket_failed;attempts=1
+6CIJ,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=394
+6CIJ,strict_mode,J,strict_mode_missing_physics_residue chain=C resseq=598
+6CIJ,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=842
+6CIJ,strict_mode,L,strict_mode_missing_physics_residue chain=C resseq=476
+6CIJ,strict_mode,M,strict_mode_missing_physics_residue chain=C resseq=627
+6EEC,physics_tools,,pocket_failed;attempts=1
+6ERF,physics_tools,,pocket_failed;attempts=1
+6F0L,physics_tools,,protein_too_large atoms=59168 residues=7554
+6FQS,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=336
+6FQS,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=273
+6GMH,physics_tools,,protein_too_large atoms=45942 residues=6395
+6J50,physics_tools,,pocket_failed;attempts=1
+6KQE,physics_tools,,pocket_failed;attempts=1
+6LA2,physics_tools,,pocket_failed;attempts=1
+6MP3,dna_filter,T,non_ATCG_dna_chain tokens=N
+6QTK,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=224
+6QTK,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=273
+6RRD,physics_tools,,protein_too_large atoms=49601 residues=6179
+6SJE,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=871
+6U6X,chain_detect,,no_dna_chain
+6UTY,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6UUC,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6VEN,strict_mode,I,strict_mode_missing_physics_residue chain=O resseq=56
+6VLZ,chain_detect,,no_dna_chain
+6WGC,strict_mode,G,strict_mode_missing_physics_residue chain=A resseq=522
+6WGC,strict_mode,H,strict_mode_missing_physics_residue chain=A resseq=883
+6WQ0,physics_tools,,protein_too_large atoms=45126 residues=6026
+6X6T,chain_detect,,protein_hard_skip atoms=138471 residues=10297
+6ZTJ,physics_tools,,protein_too_large atoms=73365 residues=9391
+7AMV,physics_tools,,pocket_failed;attempts=1
+7C17,physics_tools,,pocket_failed;attempts=1
+7DQ0,physics_tools,,pocket_failed;attempts=1
+7EG9,chain_detect,,protein_hard_skip atoms=81407 residues=10176
+7JK2,strict_mode,H,strict_mode_missing_physics_residue chain=A resseq=638
+7JK2,strict_mode,I,strict_mode_missing_physics_residue chain=A resseq=640
+7JY7,physics_tools,,pocket_failed;attempts=1
+7ML1,physics_tools,,protein_too_large atoms=61568 residues=8076
+7NPF,physics_tools,,pocket_failed;attempts=1
+7NYW,physics_tools,,pocket_failed;attempts=1
+7O75,physics_tools,,protein_too_large atoms=71230 residues=8901
+7OKX,physics_tools,,pocket_failed;attempts=1
+7OOB,physics_tools,,protein_too_large atoms=88701 residues=5550
+7PMN,physics_tools,,protein_too_large atoms=73198 residues=9131
+7RIX,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+7RIX,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+7S6M,strict_mode,O,strict_mode_missing_physics_residue chain=D resseq=557
+7S6M,strict_mode,P,strict_mode_missing_physics_residue chain=D resseq=590
+7SJR,strict_mode,C,strict_mode_missing_physics_residue chain=A resseq=803
+7SVU,strict_mode,1,strict_mode_missing_physics_residue chain=H resseq=100
+7SVU,strict_mode,2,strict_mode_missing_physics_residue chain=H resseq=152
+7U32,physics_tools,,pocket_failed;attempts=1
+7UND,chain_detect,,protein_hard_skip atoms=120945 residues=8266
+7UWE,physics_tools,,pocket_failed;attempts=1
+7V9C,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=114
+7V9C,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=117
+7VRU,strict_mode,H,strict_mode_missing_physics_residue chain=B resseq=453
+7VRU,strict_mode,I,strict_mode_missing_physics_residue chain=B resseq=374
+7WBX,physics_tools,,protein_too_large atoms=81903 residues=5125
+7XFI,dna_filter,I,non_ATCG_dna_chain tokens=N
+7Z6K,chain_detect,,no_dna_chain
+7ZPP,physics_tools,,pocket_failed;attempts=1
+7ZX0,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+8ATF,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=1088
+8ATF,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=1028
+8B9C,physics_tools,,protein_too_large atoms=116069 residues=7179
+8CBQ,strict_mode,I,strict_mode_missing_physics_residue chain=C resseq=115
+8CBQ,strict_mode,J,strict_mode_missing_physics_residue chain=H resseq=117
+8DK2,physics_tools,,pocket_failed;attempts=1
+8G0H,strict_mode,O,strict_mode_missing_physics_residue chain=D resseq=570
+8G0H,strict_mode,P,strict_mode_missing_physics_residue chain=D resseq=589
+8G7E,physics_tools,,pocket_failed;attempts=1
+8G9U,physics_tools,,pocket_failed;attempts=1
+8H40,physics_tools,,pocket_failed;attempts=1
+8I24,physics_tools,,pocket_failed;attempts=1
+8IP0,physics_tools,,pocket_failed;attempts=1
+8JND,physics_tools,,pocket_failed;attempts=1
+8K23,physics_tools,,protein_too_large atoms=60730 residues=7840
+8K60,strict_mode,G,strict_mode_missing_physics_residue chain=I resseq=70
+8K60,strict_mode,H,strict_mode_missing_physics_residue chain=I resseq=64
+8KD2,strict_mode,Y,strict_mode_missing_physics_residue chain=E resseq=33
+8OL1,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=346
+8OL1,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=398
+8P4F,physics_tools,,pocket_failed;attempts=1
+8Q3M,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+8QSZ,physics_tools,,pocket_failed;attempts=1
+8RAS,physics_tools,,protein_too_large atoms=55365 residues=6829
+8RUP,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=117
+8S0E,physics_tools,,pocket_failed;attempts=1
+8TAS,strict_mode,H,strict_mode_missing_physics_residue chain=E resseq=502
+8TAS,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=501
+8TOE,physics_tools,,pocket_failed;attempts=1
+8UKU,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+8UKU,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+8UQL,chain_detect,,protein_hard_skip atoms=123044 residues=9618
+8WA1,physics_tools,,protein_too_large atoms=62136 residues=8351
+8WGY,physics_tools,,pocket_failed;attempts=1
+8X15,physics_tools,,protein_too_large atoms=49650 residues=6279
+8XAX,physics_tools,,pocket_failed;attempts=1
+8XME,physics_tools,,pocket_failed;attempts=1
+8Y7Z,strict_mode,D,strict_mode_missing_physics_residue chain=A resseq=520
+8YJW,strict_mode,J,strict_mode_missing_physics_residue chain=D resseq=311
+8YJW,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=268
+8YJW,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=263
+9C9G,physics_tools,,pocket_failed;attempts=1
+9CAA,physics_tools,,pocket_failed;attempts=1
+9D3O,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=84
+9D3O,strict_mode,J,strict_mode_missing_physics_residue chain=H resseq=119
+9EGX,physics_tools,,protein_too_large atoms=58236 residues=8180
+9EHZ,physics_tools,,pocket_failed;attempts=1
+9FH9,strict_mode,I,strict_mode_missing_physics_residue chain=H resseq=88
+9FH9,strict_mode,J,strict_mode_missing_physics_residue chain=A resseq=40
+9FSS,physics_tools,,protein_too_large atoms=53623 residues=6717
+9GBV,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=805
+9GBV,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=816
+9GDD,physics_tools,,pocket_failed;attempts=1
+9GEV,strict_mode,K,strict_mode_missing_physics_residue chain=H resseq=212
+9GEV,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=655
+9GM5,physics_tools,,protein_too_large atoms=50744 residues=6331
+9GUX,physics_tools,,protein_too_large atoms=47017 residues=6025
+9HBU,chain_detect,,no_dna_chain
+9JNK,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=401
+9JNK,strict_mode,F,strict_mode_missing_physics_residue chain=B resseq=597
+9LKT,physics_tools,,pocket_failed;attempts=1
+9NNB,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=215
+1A1V,chain_detect,,no_dna_chain
+1R9T,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+1R9T,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=88
+1VTG,physics_tools,,pocket_failed;attempts=1
+1Y1Y,physics_tools,,pocket_failed;attempts=1
+2ADW,physics_tools,,pocket_failed;attempts=1
+2F8X,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=112
+2F8X,strict_mode,Y,strict_mode_missing_physics_residue chain=C resseq=116
+3AOH,physics_tools,,protein_too_large atoms=73972 residues=9373
+3GTL,physics_tools,,pocket_failed;attempts=1
+3K70,physics_tools,,pocket_failed;attempts=1
+4FLZ,dna_filter,T,non_ATCG_dna_chain tokens=N
+4QQY,physics_tools,,pocket_failed;attempts=1
+5FLM,physics_tools,,pocket_failed;attempts=1
+5LD2,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=872
+5M64,physics_tools,,pocket_failed;attempts=1
+5MHK,strict_mode,G,strict_mode_missing_physics_residue chain=D resseq=417
+5MHK,strict_mode,H,strict_mode_missing_physics_residue chain=D resseq=417
+5W4U,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+5W4U,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=87
+5X07,strict_mode,D,strict_mode_missing_physics_residue chain=C resseq=155
+5X07,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=155
+5YWV,dna_filter,C,non_ATCG_dna_chain tokens=N
+5YWV,dna_filter,D,non_ATCG_dna_chain tokens=N
+6GML,physics_tools,,pocket_failed;attempts=1
+6HB4,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=236
+6I84,physics_tools,,pocket_failed;attempts=1
+6J51,physics_tools,,pocket_failed;attempts=1
+6JCX,physics_tools,,pocket_failed;attempts=1
+6KIV,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=3917
+6KIV,strict_mode,J,strict_mode_missing_physics_residue chain=K resseq=3915
+6LA8,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=115
+6LA8,strict_mode,J,strict_mode_missing_physics_residue chain=Q resseq=76
+6M2V,strict_mode,D,strict_mode_missing_physics_residue chain=B resseq=487
+6M7J,physics_tools,,pocket_failed;attempts=1
+6MQ8,dna_filter,T,non_ATCG_dna_chain tokens=N
+6QTP,strict_mode,E,strict_mode_missing_physics_residue chain=C resseq=232
+6QTP,strict_mode,F,strict_mode_missing_physics_residue chain=A resseq=232
+6R1U,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=475
+6RUI,physics_tools,,protein_too_large atoms=49601 residues=6179
+6S85,strict_mode,E,strict_mode_missing_physics_residue chain=D resseq=884
+6S85,strict_mode,F,strict_mode_missing_physics_residue chain=C resseq=884
+6SJF,strict_mode,X,strict_mode_missing_physics_residue chain=C resseq=872
+6UTZ,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+6VMI,chain_detect,,no_dna_chain
+6VVZ,physics_tools,,pocket_failed;attempts=1
+6W5M,strict_mode,O,strict_mode_missing_physics_residue chain=I resseq=115
+6W5M,strict_mode,P,strict_mode_missing_physics_residue chain=I resseq=115
+6WQ2,physics_tools,,protein_too_large atoms=47056 residues=6052
+6X2N,physics_tools,,pocket_failed;attempts=1
+6XH7,physics_tools,,pocket_failed;attempts=1
+6Y5D,strict_mode,I,strict_mode_missing_physics_residue chain=K resseq=345
+6Y5D,strict_mode,J,strict_mode_missing_physics_residue chain=L resseq=281
+6Y5D,strict_mode,U,strict_mode_missing_physics_residue chain=O resseq=110
+6Y5D,strict_mode,V,strict_mode_missing_physics_residue chain=O resseq=115
+6YUF,strict_mode,X,strict_mode_missing_physics_residue chain=D resseq=635
+6YUF,strict_mode,Y,strict_mode_missing_physics_residue chain=D resseq=797
+6ZTL,physics_tools,,protein_too_large atoms=69589 residues=8892
+7AD8,strict_mode,J,strict_mode_missing_physics_residue chain=B resseq=494
+7AD8,strict_mode,K,strict_mode_missing_physics_residue chain=B resseq=107
+7D1Z,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=115
+7D1Z,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=115
+7DQ8,physics_tools,,pocket_failed;attempts=1
+7EGA,chain_detect,,protein_hard_skip atoms=82212 residues=10273
+7EZJ,physics_tools,,pocket_failed;attempts=1
+7JK3,strict_mode,H,strict_mode_missing_physics_residue chain=A resseq=644
+7JK3,strict_mode,I,strict_mode_missing_physics_residue chain=E resseq=418
+7KC0,strict_mode,P,strict_mode_missing_physics_residue chain=A resseq=448
+7KC0,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=582
+7KZL,chain_detect,,no_protein_chain
+7MCS,physics_tools,,pocket_failed;attempts=1
+7ML2,physics_tools,,protein_too_large atoms=61623 residues=8082
+7NYX,physics_tools,,pocket_failed;attempts=1
+7OKY,physics_tools,,pocket_failed;attempts=1
+7OOP,physics_tools,,protein_too_large atoms=60144 residues=8386
+7OYK,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+7PBU,strict_mode,I,strict_mode_missing_physics_residue chain=F resseq=133
+7PFO,chain_detect,,protein_hard_skip atoms=134942 residues=8415
+7RIY,physics_tools,,pocket_failed;attempts=1
+7S01,physics_tools,,pocket_failed;attempts=1
+7S81,strict_mode,M,strict_mode_missing_physics_residue chain=K resseq=586
+7S81,strict_mode,L,strict_mode_missing_physics_residue chain=K resseq=589
+7S81,strict_mode,E,strict_mode_missing_physics_residue chain=B resseq=280
+7S81,strict_mode,D,strict_mode_missing_physics_residue chain=C resseq=586
+7SVV,strict_mode,1,strict_mode_missing_physics_residue chain=F resseq=100
+7UD5,strict_mode,I,strict_mode_missing_physics_residue chain=O resseq=75
+7UD5,strict_mode,J,strict_mode_missing_physics_residue chain=N resseq=193
+7W5W,physics_tools,,pocket_failed;attempts=1
+7WE6,physics_tools,,protein_too_large atoms=45295 residues=6209
+7X97,physics_tools,,pocket_failed;attempts=1
+7ZI4,physics_tools,,pocket_failed;attempts=1
+7ZX1,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+8ATT,strict_mode,N,strict_mode_missing_physics_residue chain=A resseq=638
+8ATT,strict_mode,T,strict_mode_missing_physics_residue chain=A resseq=523
+8B9D,chain_detect,,protein_hard_skip atoms=130273 residues=8108
+8D0K,physics_tools,,pocket_failed;attempts=1
+8FF4,physics_tools,,pocket_failed;attempts=1
+8FN7,strict_mode,F,strict_mode_missing_physics_residue chain=G resseq=146
+8FN7,strict_mode,K,strict_mode_missing_physics_residue chain=G resseq=161
+8FN7,strict_mode,L,strict_mode_missing_physics_residue chain=G resseq=67
+8FOH,strict_mode,T,strict_mode_missing_physics_residue chain=B resseq=395
+8GLX,physics_tools,,pocket_failed;attempts=1
+8H67,physics_tools,,pocket_failed;attempts=1
+8HVR,physics_tools,,pocket_failed;attempts=1
+8IFL,strict_mode,I,strict_mode_missing_physics_residue chain=G resseq=425
+8K24,physics_tools,,protein_too_large atoms=60773 residues=7840
+8KD3,strict_mode,X,strict_mode_missing_physics_residue chain=E resseq=388
+8KD3,strict_mode,Y,strict_mode_missing_physics_residue chain=E resseq=380
+8KG6,physics_tools,,protein_too_large atoms=69294 residues=8703
+8OFF,physics_tools,,split_chain_Ca:protein_pdb_write_failed:PDBIOException:Chain id ('Ca') exceeds PDB format limit.;attempts=1
+8OZF,strict_mode,L,strict_mode_missing_physics_residue chain=E resseq=419
+8OZF,strict_mode,P,strict_mode_missing_physics_residue chain=G resseq=424
+8P5E,physics_tools,,protein_too_large atoms=52687 residues=6633
+8PMV,strict_mode,C,strict_mode_missing_physics_residue chain=D resseq=291
+8PMV,strict_mode,F,strict_mode_missing_physics_residue chain=D resseq=291
+8QKT,physics_tools,,split_chain_AAA:protein_pdb_write_failed:PDBIOException:Chain id ('AAA') exceeds PDB format limit.;attempts=1
+8QTI,strict_mode,O,strict_mode_missing_physics_residue chain=D resseq=857
+8QTI,strict_mode,P,strict_mode_missing_physics_residue chain=D resseq=408
+8S0F,physics_tools,,pocket_failed;attempts=1
+8TB9,strict_mode,H,strict_mode_missing_physics_residue chain=I resseq=110
+8TB9,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=499
+8TOF,strict_mode,N,strict_mode_missing_physics_residue chain=G resseq=312
+8TOF,strict_mode,T,strict_mode_missing_physics_residue chain=G resseq=382
+8UI0,physics_tools,,protein_too_large atoms=86752 residues=5416
+8UQP,chain_detect,,protein_hard_skip atoms=123044 residues=9618
+8VFZ,strict_mode,I,strict_mode_missing_physics_residue chain=H resseq=120
+8VFZ,strict_mode,J,strict_mode_missing_physics_residue chain=G resseq=121
+8WGZ,physics_tools,,protein_too_large atoms=51301 residues=6600
+8X19,physics_tools,,protein_too_large atoms=50427 residues=6372
+8XAY,physics_tools,,pocket_failed;attempts=1
+8XJV,chain_detect,,protein_hard_skip atoms=95043 residues=12130
+8Y3F,strict_mode,I,strict_mode_missing_physics_residue chain=M resseq=114
+8Y3F,strict_mode,J,strict_mode_missing_physics_residue chain=M resseq=115
+8ZPK,strict_mode,G,strict_mode_missing_physics_residue chain=C resseq=534
+8ZPK,strict_mode,H,strict_mode_missing_physics_residue chain=A resseq=372
+9CAB,physics_tools,,pocket_failed;attempts=1
+9DZM,strict_mode,A,strict_mode_missing_physics_residue chain=D resseq=256
+9DZM,strict_mode,B,strict_mode_missing_physics_residue chain=D resseq=209
+9EGY,physics_tools,,protein_too_large atoms=59841 residues=8386
+9HBX,chain_detect,,no_dna_chain
+9JA1,strict_mode,T,strict_mode_missing_physics_residue chain=E resseq=116
+9NNH,strict_mode,N,strict_mode_missing_physics_residue chain=E resseq=212
+9QEQ,physics_tools,,protein_too_large atoms=50594 residues=6297
+9UKN,strict_mode,G,strict_mode_missing_physics_residue chain=F resseq=266
+9UKN,strict_mode,H,strict_mode_missing_physics_residue chain=F resseq=252
+9VD9,chain_detect,,protein_hard_skip atoms=110906 residues=14709

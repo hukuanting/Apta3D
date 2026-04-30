@@ -1,0 +1,48 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    77:
+HEADER 0  - Pocket Score                      : -0.0370
+HEADER 1  - Drug Score                        : 0.0003
+HEADER 2  - Number of V. Vertices             :    26
+HEADER 3  - Mean alpha-sphere radius          : 3.7836
+HEADER 4  - Mean alpha-sphere SA              : 0.4699
+HEADER 5  - Mean B-factor                     : 0.5554
+HEADER 6  - Hydrophobicity Score              : 12.8182
+HEADER 7  - Polarity Score                    :     6
+HEADER 8  - Volume Score                      : 4.0000
+HEADER 9  - Real volume (approximation)       : 224.3306
+HEADER 10 - Charge Score                      :    -2
+HEADER 11 - Local hydrophobic density Score   : 2.0000
+HEADER 12 - Number of apolar alpha sphere     :     3
+HEADER 13 - Proportion of apolar alpha sphere : 0.1154
+ATOM      1    O STP    77      -3.121  38.886 -30.553    0.00     3.56
+ATOM      2    C STP    77      -2.540  38.895 -30.264    0.00     3.78
+ATOM      3    O STP    77      -2.420  38.895 -30.296    0.00     3.78
+ATOM      4    C STP    77      -2.546  38.909 -30.290    0.00     3.78
+ATOM      5    C STP    77      -0.745  39.476 -30.159    0.00     3.50
+ATOM      6    O STP    77      -0.772  39.209 -30.419    0.00     3.78
+ATOM      7    O STP    77      -0.843  39.316 -30.714    0.00     3.74
+ATOM      8    O STP    77      -0.300  38.265 -31.781    0.00     3.65
+ATOM      9    O STP    77      -0.473  38.503 -31.018    0.00     3.94
+ATOM     10    O STP    77       0.913  32.537 -30.117    0.00     3.53
+ATOM     11    O STP    77       1.734  34.151 -29.615    0.00     3.53
+ATOM     12    O STP    77      -0.470  38.431 -30.788    0.00     4.00
+ATOM     13    O STP    77      -1.150  38.711 -30.520    0.00     3.94
+ATOM     14    O STP    77      -0.639  38.594 -30.759    0.00     4.01
+ATOM     15    O STP    77      -0.139  37.505 -30.600    0.00     3.88
+ATOM     16    O STP    77      -0.717  39.243 -30.360    0.00     3.73
+ATOM     17    O STP    77      -0.885  39.046 -30.552    0.00     3.92
+ATOM     18    O STP    77      -0.825  39.118 -30.496    0.00     3.86
+ATOM     19    O STP    77      -0.864  39.054 -30.558    0.00     3.92
+ATOM     20    O STP    77      -0.147  36.521 -30.198    0.00     3.87
+ATOM     21    O STP    77       0.835  36.695 -30.274    0.00     3.54
+ATOM     22    O STP    77       0.566  36.819 -30.184    0.00     3.72
+ATOM     23    O STP    77       1.422  34.368 -29.393    0.00     3.71
+ATOM     24    O STP    77       0.265  34.571 -28.870    0.00     4.35
+ATOM     25    O STP    77       0.804  36.349 -30.169    0.00     3.56
+ATOM     26    O STP    77       0.482  36.456 -30.051    0.00     3.77
+TER
+END

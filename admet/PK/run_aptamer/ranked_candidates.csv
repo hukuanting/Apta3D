@@ -1,0 +1,2 @@
+rank,seq_id,modifications,target_organ,target_auc_suv_h,kidney_auc_suv_h,liver_auc_suv_h,tumor_auc_suv_h,bladder_amount_auc_h,composite_score
+1,APT001,unmodified,tumor,0.36954349625851857,0.8116312284867516,0.47554725671840153,0.36954349625851857,0.0032295258930474763,0.2461722093724482

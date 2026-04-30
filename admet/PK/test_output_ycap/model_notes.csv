@@ -1,0 +1,31 @@
+seq_id,note
+SGC8,fu and CLrenal loaded from paper Table S6.
+SGC8,PS and PC values for paper-supported organs are held fixed at the published estimates.
+SGC8,CLbiliary set to 0.0 because the paper states hepatic excretion was ignored.
+SGC8,Pancreas is reported as a surrogate alias of the paper's 'other' compartment.
+SGC8,Tumor PS/PC are inferred extensions because no tumor PBPK table was reported for the human model.
+AS1411,fu and CLrenal loaded from paper Table S6.
+AS1411,PS and PC values for paper-supported organs are held fixed at the published estimates.
+AS1411,CLbiliary set to 0.0 because the paper states hepatic excretion was ignored.
+AS1411,Pancreas is reported as a surrogate alias of the paper's 'other' compartment.
+AS1411,Tumor PS/PC are inferred extensions because no tumor PBPK table was reported for the human model.
+Thrombin_G4,fu and CLrenal loaded from paper Table S6.
+Thrombin_G4,PS and PC values for paper-supported organs are held fixed at the published estimates.
+Thrombin_G4,CLbiliary set to 0.0 because the paper states hepatic excretion was ignored.
+Thrombin_G4,Pancreas is reported as a surrogate alias of the paper's 'other' compartment.
+Thrombin_G4,Tumor PS/PC are inferred extensions because no tumor PBPK table was reported for the human model.
+VEGF165,fu and CLrenal loaded from paper Table S6.
+VEGF165,PS and PC values for paper-supported organs are held fixed at the published estimates.
+VEGF165,CLbiliary set to 0.0 because the paper states hepatic excretion was ignored.
+VEGF165,Pancreas is reported as a surrogate alias of the paper's 'other' compartment.
+VEGF165,Tumor PS/PC are inferred extensions because no tumor PBPK table was reported for the human model.
+SYN_0001,fu and CLrenal loaded from paper Table S6.
+SYN_0001,PS and PC values for paper-supported organs are held fixed at the published estimates.
+SYN_0001,CLbiliary set to 0.0 because the paper states hepatic excretion was ignored.
+SYN_0001,Pancreas is reported as a surrogate alias of the paper's 'other' compartment.
+SYN_0001,Tumor PS/PC are inferred extensions because no tumor PBPK table was reported for the human model.
+SYN_0002,fu and CLrenal loaded from paper Table S6.
+SYN_0002,PS and PC values for paper-supported organs are held fixed at the published estimates.
+SYN_0002,CLbiliary set to 0.0 because the paper states hepatic excretion was ignored.
+SYN_0002,Pancreas is reported as a surrogate alias of the paper's 'other' compartment.
+SYN_0002,Tumor PS/PC are inferred extensions because no tumor PBPK table was reported for the human model.

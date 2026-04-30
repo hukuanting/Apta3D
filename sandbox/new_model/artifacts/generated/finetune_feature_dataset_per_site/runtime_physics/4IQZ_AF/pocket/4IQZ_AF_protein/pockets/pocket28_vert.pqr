@@ -1,0 +1,60 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    28:
+HEADER 0  - Pocket Score                      : 0.0133
+HEADER 1  - Drug Score                        : 0.0020
+HEADER 2  - Number of V. Vertices             :    38
+HEADER 3  - Mean alpha-sphere radius          : 3.7830
+HEADER 4  - Mean alpha-sphere SA              : 0.4982
+HEADER 5  - Mean B-factor                     : 0.6707
+HEADER 6  - Hydrophobicity Score              : 5.7778
+HEADER 7  - Polarity Score                    :     6
+HEADER 8  - Volume Score                      : 4.1111
+HEADER 9  - Real volume (approximation)       : 259.7834
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 12.5714
+HEADER 12 - Number of apolar alpha sphere     :    14
+HEADER 13 - Proportion of apolar alpha sphere : 0.3684
+ATOM      1    O STP    28      -8.506  14.975 -50.458    0.00     4.41
+ATOM      2    C STP    28      -9.962  15.424 -50.539    0.00     3.41
+ATOM      3    O STP    28      -9.304  14.683 -49.557    0.00     3.82
+ATOM      4    C STP    28      -9.656  15.319 -50.215    0.00     3.64
+ATOM      5    C STP    28      -9.542  14.812 -49.592    0.00     3.66
+ATOM      6    O STP    28     -10.092  21.743 -52.057    0.00     3.75
+ATOM      7    C STP    28      -8.900  15.176 -50.478    0.00     4.14
+ATOM      8    C STP    28      -8.887  15.172 -50.471    0.00     4.15
+ATOM      9    O STP    28      -8.002  16.716 -50.279    0.00     3.76
+ATOM     10    O STP    28      -7.588  15.719 -50.417    0.00     4.37
+ATOM     11    O STP    28      -7.734  15.827 -50.314    0.00     4.29
+ATOM     12    C STP    28      -8.938  15.107 -50.685    0.00     4.05
+ATOM     13    C STP    28      -8.548  14.999 -50.470    0.00     4.38
+ATOM     14    C STP    28      -8.522  14.996 -50.448    0.00     4.40
+ATOM     15    C STP    28      -8.523  14.996 -50.448    0.00     4.40
+ATOM     16    O STP    28     -10.153  21.822 -52.019    0.00     3.78
+ATOM     17    O STP    28      -9.836  21.700 -51.927    0.00     3.75
+ATOM     18    O STP    28     -10.009  21.804 -51.940    0.00     3.78
+ATOM     19    O STP    28      -6.452  18.133 -51.614    0.00     3.42
+ATOM     20    O STP    28      -7.001  19.464 -51.754    0.00     3.53
+ATOM     21    O STP    28      -7.188  16.666 -50.972    0.00     3.83
+ATOM     22    O STP    28     -10.434  21.813 -51.845    0.00     3.63
+ATOM     23    O STP    28      -9.825  22.312 -51.991    0.00     3.50
+ATOM     24    O STP    28      -6.124  16.646 -51.354    0.00     3.90
+ATOM     25    O STP    28     -10.071  21.769 -51.651    0.00     3.62
+ATOM     26    O STP    28     -10.388  21.801 -51.769    0.00     3.60
+ATOM     27    O STP    28      -9.298  21.309 -51.607    0.00     3.57
+ATOM     28    O STP    28      -9.073  21.442 -51.890    0.00     3.63
+ATOM     29    O STP    28      -9.000  21.493 -51.894    0.00     3.58
+ATOM     30    C STP    28      -7.015  19.515 -51.753    0.00     3.53
+ATOM     31    C STP    28      -7.019  19.605 -51.828    0.00     3.54
+ATOM     32    O STP    28      -7.253  20.570 -52.489    0.00     3.69
+ATOM     33    C STP    28      -7.001  20.345 -52.378    0.00     3.65
+ATOM     34    O STP    28      -7.093  20.570 -52.524    0.00     3.71
+ATOM     35    C STP    28      -6.761  21.039 -52.490    0.00     3.55
+ATOM     36    C STP    28      -6.530  21.253 -52.423    0.00     3.47
+ATOM     37    O STP    28     -10.107  21.783 -51.412    0.00     3.47
+ATOM     38    O STP    28      -9.704  21.475 -51.322    0.00     3.41
+TER
+END

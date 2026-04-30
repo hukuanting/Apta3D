@@ -1,0 +1,72 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    42:
+HEADER 0  - Pocket Score                      : -0.1273
+HEADER 1  - Drug Score                        : 0.0002
+HEADER 2  - Number of V. Vertices             :    50
+HEADER 3  - Mean alpha-sphere radius          : 3.8373
+HEADER 4  - Mean alpha-sphere SA              : 0.3704
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : 11.3000
+HEADER 7  - Polarity Score                    :     8
+HEADER 8  - Volume Score                      : 4.9000
+HEADER 9  - Real volume (approximation)       : 508.5621
+HEADER 10 - Charge Score                      :     2
+HEADER 11 - Local hydrophobic density Score   : 0.0000
+HEADER 12 - Number of apolar alpha sphere     :     1
+HEADER 13 - Proportion of apolar alpha sphere : 0.0200
+ATOM      1    O STP    42      -2.723  -5.063  14.562    0.00     3.56
+ATOM      2    O STP    42      -5.004  -3.458  13.246    0.00     3.87
+ATOM      3    O STP    42      -4.334  -2.927  13.102    0.00     4.16
+ATOM      4    O STP    42      -4.813  -2.866  12.673    0.00     4.18
+ATOM      5    O STP    42      -4.900  -2.752  11.509    0.00     4.20
+ATOM      6    O STP    42      -6.966  -0.972  12.018    0.00     4.02
+ATOM      7    O STP    42      -5.820  -1.984  11.455    0.00     3.96
+ATOM      8    O STP    42      -6.045  -0.839  10.946    0.00     3.50
+ATOM      9    O STP    42      -2.545  -4.923  14.613    0.00     3.60
+ATOM     10    O STP    42      -2.661  -4.753  14.411    0.00     3.62
+ATOM     11    O STP    42      -3.223  -2.997  13.367    0.00     4.22
+ATOM     12    O STP    42      -2.692  -2.872  11.839    0.00     4.13
+ATOM     13    O STP    42      -0.651  -1.148  12.075    0.00     3.71
+ATOM     14    O STP    42      -2.038  -2.410  11.465    0.00     3.97
+ATOM     15    O STP    42       0.543  -1.832  11.033    0.00     3.47
+ATOM     16    O STP    42       0.213  -2.216  10.813    0.00     3.44
+ATOM     17    O STP    42       1.534  -2.525  10.623    0.00     3.45
+ATOM     18    O STP    42      -5.352  -4.362  13.652    0.00     3.47
+ATOM     19    O STP    42      -6.971  -0.968  12.018    0.00     4.02
+ATOM     20    O STP    42      -6.827  -1.166  12.003    0.00     4.01
+ATOM     21    O STP    42      -6.953  -0.990  12.016    0.00     4.01
+ATOM     22    O STP    42      -6.811  -1.179  11.987    0.00     4.00
+ATOM     23    O STP    42      -3.428  -0.952  15.555    0.00     3.73
+ATOM     24    O STP    42      -2.659  -2.635  11.105    0.00     4.09
+ATOM     25    O STP    42      -2.847  -2.824  11.403    0.00     4.14
+ATOM     26    O STP    42      -3.206  -2.340  10.663    0.00     3.91
+ATOM     27    O STP    42      -4.435  -2.754  11.336    0.00     4.12
+ATOM     28    O STP    42      -5.075  -3.061  11.169    0.00     3.98
+ATOM     29    O STP    42      -8.966   1.661  13.550    0.00     4.52
+ATOM     30    O STP    42      -8.025   0.590  12.776    0.00     4.02
+ATOM     31    O STP    42      -7.075  -0.873  12.039    0.00     4.01
+ATOM     32    O STP    42      -7.127  -1.171  12.122    0.00     3.88
+ATOM     33    O STP    42      -7.329  -0.493  11.879    0.00     3.91
+ATOM     34    O STP    42      -7.765  -0.623  11.534    0.00     3.48
+ATOM     35    O STP    42      -7.101  -0.834  12.009    0.00     4.00
+ATOM     36    O STP    42      -0.425  -0.745  15.916    0.00     3.70
+ATOM     37    O STP    42      -1.151  -0.609  15.190    0.00     4.03
+ATOM     38    O STP    42      -0.527  -0.782  15.841    0.00     3.72
+ATOM     39    O STP    42      -1.126  -1.209  13.691    0.00     3.59
+ATOM     40    O STP    42      -2.186  -1.815  14.987    0.00     4.11
+ATOM     41    O STP    42      -2.115  -1.657  15.183    0.00     4.15
+ATOM     42    O STP    42      -1.992  -2.483  15.351    0.00     3.77
+ATOM     43    O STP    42      -1.964  -1.920  15.508    0.00     3.98
+ATOM     44    O STP    42      -1.652  -2.829  16.924    0.00     3.53
+ATOM     45    O STP    42      -1.448  -2.832  17.162    0.00     3.44
+ATOM     46    O STP    42      -1.926  -4.452  15.595    0.00     3.43
+ATOM     47    O STP    42      -1.895  -4.466  15.609    0.00     3.42
+ATOM     48    O STP    42      -1.917  -4.424  15.609    0.00     3.43
+ATOM     49    O STP    42      -5.908  -2.781  10.821    0.00     3.57
+ATOM     50    C STP    42      -5.538  -3.352  10.653    0.00     3.65
+TER
+END

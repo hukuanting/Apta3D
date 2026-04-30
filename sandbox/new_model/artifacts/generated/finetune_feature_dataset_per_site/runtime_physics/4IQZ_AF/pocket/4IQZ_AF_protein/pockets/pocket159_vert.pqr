@@ -1,0 +1,62 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket   159:
+HEADER 0  - Pocket Score                      : -0.1152
+HEADER 1  - Drug Score                        : 0.0018
+HEADER 2  - Number of V. Vertices             :    40
+HEADER 3  - Mean alpha-sphere radius          : 4.0106
+HEADER 4  - Mean alpha-sphere SA              : 0.5240
+HEADER 5  - Mean B-factor                     : 0.7087
+HEADER 6  - Hydrophobicity Score              : 20.5000
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 4.2000
+HEADER 9  - Real volume (approximation)       : 473.2767
+HEADER 10 - Charge Score                      :     1
+HEADER 11 - Local hydrophobic density Score   : 13.6000
+HEADER 12 - Number of apolar alpha sphere     :    15
+HEADER 13 - Proportion of apolar alpha sphere : 0.3750
+ATOM      1    O STP   159      48.065 -27.043  29.845    0.00     3.40
+ATOM      2    O STP   159      47.916 -27.456  30.324    0.00     3.54
+ATOM      3    O STP   159      48.818 -28.070  28.942    0.00     3.46
+ATOM      4    O STP   159      51.730 -28.401  25.976    0.00     4.67
+ATOM      5    O STP   159      50.156 -25.453  25.159    0.00     4.68
+ATOM      6    O STP   159      49.824 -23.600  25.754    0.00     4.68
+ATOM      7    O STP   159      49.712 -27.812  26.192    0.00     4.38
+ATOM      8    O STP   159      50.129 -25.939  25.238    0.00     4.61
+ATOM      9    O STP   159      50.806 -27.757  25.837    0.00     4.43
+ATOM     10    O STP   159      49.800 -27.545  25.996    0.00     4.39
+ATOM     11    O STP   159      50.063 -26.342  25.394    0.00     4.52
+ATOM     12    C STP   159      49.183 -26.603  25.013    0.00     3.98
+ATOM     13    O STP   159      49.930 -26.184  25.210    0.00     4.46
+ATOM     14    O STP   159      48.871 -27.807  25.616    0.00     3.88
+ATOM     15    O STP   159      48.912 -27.706  25.547    0.00     3.89
+ATOM     16    C STP   159      48.963 -26.932  25.086    0.00     3.85
+ATOM     17    C STP   159      48.901 -26.592  24.907    0.00     3.82
+ATOM     18    O STP   159      48.478 -25.893  24.623    0.00     3.61
+ATOM     19    O STP   159      49.755 -23.567  25.751    0.00     4.64
+ATOM     20    O STP   159      48.899 -23.429  26.117    0.00     3.93
+ATOM     21    O STP   159      51.854 -30.672  26.203    0.00     4.58
+ATOM     22    C STP   159      48.263 -28.121  30.002    0.00     3.53
+ATOM     23    O STP   159      48.696 -28.176  29.222    0.00     3.46
+ATOM     24    O STP   159      49.888 -28.674  26.688    0.00     4.46
+ATOM     25    O STP   159      49.967 -28.690  26.676    0.00     4.46
+ATOM     26    O STP   159      49.648 -28.558  27.215    0.00     4.12
+ATOM     27    C STP   159      47.940 -27.351  30.581    0.00     3.47
+ATOM     28    C STP   159      52.470 -30.934  27.150    0.00     4.02
+ATOM     29    O STP   159      51.927 -31.282  27.260    0.00     3.65
+ATOM     30    C STP   159      53.622 -30.414  28.835    0.00     3.79
+ATOM     31    C STP   159      53.442 -30.393  28.548    0.00     3.83
+ATOM     32    C STP   159      53.456 -30.428  29.385    0.00     3.50
+ATOM     33    C STP   159      53.610 -30.435  29.372    0.00     3.59
+ATOM     34    C STP   159      53.641 -30.434  29.292    0.00     3.63
+ATOM     35    C STP   159      51.131 -31.268  26.908    0.00     3.68
+ATOM     36    C STP   159      51.751 -30.821  26.359    0.00     4.39
+ATOM     37    O STP   159      51.861 -31.257  27.162    0.00     3.70
+ATOM     38    O STP   159      49.452 -29.332  26.679    0.00     4.21
+ATOM     39    C STP   159      49.357 -30.347  26.584    0.00     4.02
+ATOM     40    C STP   159      48.983 -30.904  27.163    0.00     3.51
+TER
+END

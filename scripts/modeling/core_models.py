@@ -349,9 +349,8 @@ class SequenceDecoder(nn.Module):
         self.gradient_checkpointing = config.gradient_checkpointing
 
     def generate_causal_mask(self, seq_len: int, device):
-        mask = torch.triu(torch.ones(seq_len, seq_len, device=device), diagonal=1)
-        mask = mask.masked_fill(mask == 1, float('-inf'))
-        return mask
+        # bool mask for MHA compatibility with key_padding_mask (also bool)
+        return torch.triu(torch.ones(seq_len, seq_len, device=device, dtype=torch.bool), diagonal=1)
 
     def forward(self, tgt_seq, protein_encoding, tgt_padding_mask=None, protein_padding_mask=None, return_embedding=False):
         batch_size, seq_len = tgt_seq.shape
@@ -411,9 +410,11 @@ class SequenceDecoder(nn.Module):
             logits, _ = self.forward(generated, protein_encoding, protein_padding_mask=protein_mask)
             next_logits = logits[:, -1, :] / temperature
             
-            # If forcing full length, mask out EOS token
+            # If forcing full length, mask out all special tokens: pad, eos, unk
             if force_full_length:
-                next_logits[:, eos_id] = float('-inf')
+                for special_token in ['<pad>', '<eos>', '<unk>']:
+                    special_id = NUCLEIC_ACID_VOCAB[special_token]
+                    next_logits[:, special_id] = float('-inf')
             
             # Top-k filtering
             if top_k is not None:
@@ -532,9 +533,12 @@ def count_parameters(model: nn.Module) -> int:
 
 class AffinityHead(nn.Module):
     """
-    MLP head for predicting log10(Kd) from protein representation.
+    MLP head for predicting log10(Kd) from a protein-conditioned aptamer representation.
     
-    Used as auxiliary task during finetuning to learn affinity-aware features.
+    Used as an auxiliary task during finetuning to learn affinity-aware features.
+    The input must depend on both the target protein/site and the aptamer sequence;
+    using protein-only pooled features would let the model learn target priors instead
+    of aptamer-target binding compatibility.
     """
     def __init__(self, hidden_dim: int, dropout: float = 0.3):
         super().__init__()
@@ -548,14 +552,14 @@ class AffinityHead(nn.Module):
             nn.Linear(hidden_dim // 4, 1)
         )
     
-    def forward(self, protein_repr):
+    def forward(self, pair_repr):
         """
         Args:
-            protein_repr: [B, hidden_dim] - Pooled protein representation
+            pair_repr: [B, hidden_dim] - Pooled protein-conditioned aptamer representation
         Returns:
             [B] - Predicted log10(Kd)
         """
-        return self.mlp(protein_repr).squeeze(-1)
+        return self.mlp(pair_repr).squeeze(-1)
 
 
 class AptaGen3DFinetune(nn.Module):
@@ -635,6 +639,21 @@ class AptaGen3DFinetune(nn.Module):
                 p.requires_grad = True
         else:
             raise ValueError(f"Unknown mode: {mode}")
+
+    @staticmethod
+    def pool_pair_embedding(sequence_embedding, tgt_seq, pad_token_id=0):
+        """
+        Pool decoder states into a pair-level representation.
+
+        Decoder states are already conditioned on the protein through cross-attention,
+        so this representation changes with both the protein/site and the aptamer.
+        Special/padding tokens are excluded where possible to avoid length and padding
+        shortcuts in Kd regression.
+        """
+        valid = (tgt_seq != pad_token_id) & (tgt_seq > NUCLEIC_ACID_VOCAB['<unk>'])
+        valid = valid.unsqueeze(-1).float()
+        denom = valid.sum(dim=1).clamp(min=1.0)
+        return (sequence_embedding * valid).sum(dim=1) / denom
     
     def forward(self, atom_x, edge_index, batch, tgt_seq, 
                 edge_attr=None, tgt_padding_mask=None, return_kd=True, return_embedding=False):
@@ -653,24 +672,23 @@ class AptaGen3DFinetune(nn.Module):
             atom_x, edge_index, batch, edge_attr, batch_size
         )
         
-        # Decode DNA
         if return_embedding:
             logits, pred_pos, embedding = self.decoder(tgt_seq, protein_encoding, tgt_padding_mask, protein_mask, return_embedding=True)
             return logits, pred_pos, embedding
-            
-        logits, pred_pos = self.decoder(tgt_seq, protein_encoding, tgt_padding_mask, protein_mask)
-        
+
         if return_kd:
-            # Pool protein encoding for affinity prediction
-            # protein_encoding: [B, max_nodes, hidden_dim]
-            # Mask padding before pooling
-            masked_encoding = protein_encoding * protein_mask.unsqueeze(-1).float()
-            # Mean pool over valid nodes
-            node_counts = protein_mask.sum(dim=1, keepdim=True).clamp(min=1)
-            pooled = masked_encoding.sum(dim=1) / node_counts  # [B, hidden_dim]
-            
-            pred_kd = self.affinity_head(pooled)
+            logits, pred_pos, embedding = self.decoder(
+                tgt_seq,
+                protein_encoding,
+                tgt_padding_mask,
+                protein_mask,
+                return_embedding=True,
+            )
+            pair_repr = self.pool_pair_embedding(embedding, tgt_seq)
+            pred_kd = self.affinity_head(pair_repr)
             return logits, pred_pos, pred_kd
+
+        logits, pred_pos = self.decoder(tgt_seq, protein_encoding, tgt_padding_mask, protein_mask)
         
         return logits, pred_pos
     

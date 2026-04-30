@@ -1,0 +1,57 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    74:
+HEADER 0  - Pocket Score                      : -0.1517
+HEADER 1  - Drug Score                        : 0.0027
+HEADER 2  - Number of V. Vertices             :    35
+HEADER 3  - Mean alpha-sphere radius          : 3.9699
+HEADER 4  - Mean alpha-sphere SA              : 0.5070
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : 19.8182
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 3.7273
+HEADER 9  - Real volume (approximation)       : 612.0394
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 14.0000
+HEADER 12 - Number of apolar alpha sphere     :    15
+HEADER 13 - Proportion of apolar alpha sphere : 0.4286
+ATOM      1    O STP    74      16.133  60.685  -7.123    0.00     4.49
+ATOM      2    O STP    74      16.915  60.313  -6.579    0.00     3.79
+ATOM      3    O STP    74      21.323  59.495  -3.500    0.00     3.56
+ATOM      4    O STP    74      16.839  60.216  -4.221    0.00     4.12
+ATOM      5    O STP    74      22.390  59.081  -3.291    0.00     3.83
+ATOM      6    C STP    74      22.835  58.883  -3.047    0.00     4.10
+ATOM      7    O STP    74      22.820  59.027  -3.277    0.00     3.89
+ATOM      8    O STP    74      21.321  59.498  -3.469    0.00     3.58
+ATOM      9    C STP    74      18.562  58.587   0.266    0.00     3.77
+ATOM     10    C STP    74      17.382  59.059  -3.286    0.00     3.69
+ATOM     11    O STP    74      17.789  56.920  -0.327    0.00     4.00
+ATOM     12    C STP    74      18.939  58.243  -0.173    0.00     4.18
+ATOM     13    C STP    74      18.983  58.585  -0.492    0.00     4.09
+ATOM     14    O STP    74      18.194  59.875  -3.045    0.00     4.01
+ATOM     15    C STP    74      21.230  59.513  -3.335    0.00     3.63
+ATOM     16    C STP    74      22.866  58.852  -2.899    0.00     4.18
+ATOM     17    O STP    74      18.682  60.018  -2.515    0.00     4.11
+ATOM     18    C STP    74      18.999  60.052  -2.342    0.00     4.13
+ATOM     19    C STP    74      18.763  60.010  -2.391    0.00     4.12
+ATOM     20    C STP    74      18.542  58.613   0.313    0.00     3.73
+ATOM     21    O STP    74      18.519  58.610   0.306    0.00     3.73
+ATOM     22    C STP    74      20.224  60.054  -2.037    0.00     4.22
+ATOM     23    C STP    74      19.514  60.075  -2.151    0.00     4.16
+ATOM     24    O STP    74      20.162  60.304  -2.070    0.00     4.08
+ATOM     25    C STP    74      20.865  59.813  -1.643    0.00     4.31
+ATOM     26    C STP    74      19.620  59.410  -1.264    0.00     4.04
+ATOM     27    O STP    74      19.727  60.501  -2.157    0.00     3.95
+ATOM     28    C STP    74      19.462  60.250  -2.175    0.00     4.07
+ATOM     29    O STP    74      21.385  54.847  -0.228    0.00     4.15
+ATOM     30    O STP    74      19.539  55.738   0.348    0.00     4.15
+ATOM     31    O STP    74      18.024  55.575  -0.073    0.00     4.12
+ATOM     32    O STP    74      15.060  52.921  -1.394    0.00     4.64
+ATOM     33    O STP    74      17.326  54.605   1.505    0.00     3.43
+ATOM     34    O STP    74      16.070  53.512   0.773    0.00     3.42
+ATOM     35    O STP    74      15.630  52.137  -0.094    0.00     3.47
+TER
+END

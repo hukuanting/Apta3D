@@ -1,0 +1,37 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    70:
+HEADER 0  - Pocket Score                      : -0.2254
+HEADER 1  - Drug Score                        : 0.0000
+HEADER 2  - Number of V. Vertices             :    15
+HEADER 3  - Mean alpha-sphere radius          : 4.3656
+HEADER 4  - Mean alpha-sphere SA              : 0.4867
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : -30.7500
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Volume Score                      : 5.0000
+HEADER 9  - Real volume (approximation)       : 265.3847
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 0.0000
+HEADER 12 - Number of apolar alpha sphere     :     1
+HEADER 13 - Proportion of apolar alpha sphere : 0.0667
+ATOM      1    O STP    70      21.783  22.438 -35.741    0.00     4.58
+ATOM      2    O STP    70      21.689  22.406 -35.670    0.00     4.57
+ATOM      3    O STP    70      21.737  22.418 -35.656    0.00     4.56
+ATOM      4    O STP    70      22.187  22.482 -36.243    0.00     4.60
+ATOM      5    O STP    70      22.333  23.231 -34.467    0.00     3.68
+ATOM      6    O STP    70      23.183  23.852 -35.015    0.00     3.59
+ATOM      7    O STP    70      22.133  22.671 -36.058    0.00     4.54
+ATOM      8    O STP    70      22.129  22.690 -36.064    0.00     4.52
+ATOM      9    O STP    70      22.150  22.633 -36.103    0.00     4.55
+ATOM     10    O STP    70      22.227  22.482 -36.285    0.00     4.60
+ATOM     11    O STP    70      24.738  21.789 -37.615    0.00     4.61
+ATOM     12    O STP    70      22.679  22.065 -37.610    0.00     4.69
+ATOM     13    O STP    70      22.020  21.645 -37.808    0.00     4.63
+ATOM     14    C STP    70      22.070  23.293 -36.198    0.00     4.05
+ATOM     15    O STP    70      21.555  23.514 -36.090    0.00     3.72
+TER
+END

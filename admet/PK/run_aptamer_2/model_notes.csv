@@ -1,0 +1,6 @@
+seq_id,note
+APT001,fu and CLrenal loaded from paper Table S6.
+APT001,PS and PC values for paper-supported organs are held fixed at the published estimates.
+APT001,CLbiliary set to 0.0 because the paper states hepatic excretion was ignored.
+APT001,Pancreas is reported as a surrogate alias of the paper's 'other' compartment.
+APT001,Tumor PS/PC are inferred extensions because no tumor PBPK table was reported for the human model.

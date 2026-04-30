@@ -124,10 +124,9 @@ def main():
                 input_tokens, return_embedding=True
             )
             
-            # Pool embedding for Kd prediction (matching training logic)
-            node_counts = (input_tokens != 0).sum(dim=1, keepdim=True).clamp(min=1)
-            pooled = embedding.sum(dim=1) / node_counts
-            pred_kd = model.affinity_head(pooled).item()
+            # Kd prediction from the same pair-conditioned representation used in finetuning.
+            pair_repr = model.pool_pair_embedding(embedding, input_tokens)
+            pred_kd = model.affinity_head(pair_repr).item()
             
             # Specificity Check: Distance between Aptamer and Target Protein
             vec_anchor = F.normalize(embedding.mean(dim=1), p=2, dim=1)

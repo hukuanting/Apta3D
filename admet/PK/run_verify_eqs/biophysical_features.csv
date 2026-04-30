@@ -1,0 +1,7 @@
+seq_id,sequence_length,molecular_weight_Da,gc_content,net_charge_pH74,delta_G_kcal_mol,hydrodynamic_radius_nm,nuclease_stability_score,is_peg,is_fluoro_2,is_lna,is_ps,is_ome,is_galnac,is_cholesterol,purine_fraction,pyrimidine_fraction,au_content
+APT000,52,19283.4,0.5,-51,-16.6,1.427,0.3,False,False,False,False,False,False,False,0.5962,0.4038,0.5
+APT001,15,5642.0,0.6,-14,0.4,0.948,0.32,False,False,False,False,False,False,False,0.6,0.4,0.4
+APT002,52,19283.4,0.5,-51,-16.6,1.427,0.3,False,False,False,False,False,False,False,0.5962,0.4038,0.5
+APT003,53,19574.6,0.4717,-52,-16.6,1.434,0.2943,False,False,False,False,False,False,False,0.5283,0.4717,0.5283
+APT004,97,35785.4,0.433,-96,-27.6,1.754,0.2866,False,False,False,False,False,False,False,0.4948,0.5052,0.567
+APT005,26,9859.2,0.6538,-25,-7.6,1.142,0.3308,False,False,False,False,False,False,False,0.6538,0.3462,0.3462

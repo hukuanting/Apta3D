@@ -1,0 +1,50 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    58:
+HEADER 0  - Pocket Score                      : -0.1654
+HEADER 1  - Drug Score                        : 0.0011
+HEADER 2  - Number of V. Vertices             :    28
+HEADER 3  - Mean alpha-sphere radius          : 3.7785
+HEADER 4  - Mean alpha-sphere SA              : 0.4580
+HEADER 5  - Mean B-factor                     : 0.0000
+HEADER 6  - Hydrophobicity Score              : 25.1111
+HEADER 7  - Polarity Score                    :     5
+HEADER 8  - Volume Score                      : 4.6667
+HEADER 9  - Real volume (approximation)       : 257.1296
+HEADER 10 - Charge Score                      :     0
+HEADER 11 - Local hydrophobic density Score   : 6.5000
+HEADER 12 - Number of apolar alpha sphere     :     8
+HEADER 13 - Proportion of apolar alpha sphere : 0.2857
+ATOM      1    C STP    58     146.508 -17.279  68.142    0.00     3.53
+ATOM      2    O STP    58     146.508 -17.279  68.142    0.00     3.53
+ATOM      3    O STP    58     146.176 -18.030  68.556    0.00     3.59
+ATOM      4    C STP    58     146.499 -17.290  68.124    0.00     3.54
+ATOM      5    O STP    58     146.222 -17.627  67.545    0.00     3.76
+ATOM      6    O STP    58     146.218 -17.632  67.567    0.00     3.76
+ATOM      7    O STP    58     143.368 -20.207  68.454    0.00     3.45
+ATOM      8    O STP    58     143.021 -19.492  68.580    0.00     4.08
+ATOM      9    C STP    58     143.602 -18.721  67.264    0.00     3.85
+ATOM     10    O STP    58     143.910 -18.512  67.087    0.00     3.79
+ATOM     11    O STP    58     145.759 -17.893  64.893    0.00     3.42
+ATOM     12    O STP    58     140.213 -19.518  66.605    0.00     4.39
+ATOM     13    O STP    58     141.903 -19.012  67.617    0.00     4.31
+ATOM     14    C STP    58     142.774 -18.843  67.400    0.00     3.99
+ATOM     15    O STP    58     141.806 -19.114  67.426    0.00     4.21
+ATOM     16    C STP    58     139.948 -20.962  65.576    0.00     3.73
+ATOM     17    C STP    58     140.273 -20.321  65.880    0.00     3.86
+ATOM     18    C STP    58     145.350 -17.765  66.868    0.00     3.78
+ATOM     19    O STP    58     144.753 -18.007  66.782    0.00     3.78
+ATOM     20    O STP    58     145.202 -17.829  66.510    0.00     3.81
+ATOM     21    C STP    58     145.805 -17.584  66.638    0.00     3.89
+ATOM     22    O STP    58     145.799 -17.586  66.590    0.00     3.89
+ATOM     23    O STP    58     145.769 -17.895  64.897    0.00     3.42
+ATOM     24    O STP    58     145.804 -17.588  66.582    0.00     3.89
+ATOM     25    O STP    58     146.451 -17.730  67.133    0.00     3.65
+ATOM     26    O STP    58     145.742 -17.903  65.000    0.00     3.44
+ATOM     27    O STP    58     145.512 -17.949  66.023    0.00     3.75
+ATOM     28    O STP    58     145.497 -18.017  65.958    0.00     3.71
+TER
+END

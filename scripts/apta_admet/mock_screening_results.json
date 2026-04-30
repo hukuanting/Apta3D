@@ -1,0 +1,1478 @@
+[
+    {
+        "aptamer_id": "mock_054",
+        "length": 44,
+        "scores": {
+            "absorption": 0.966,
+            "distribution": 1.0,
+            "metabolism": 0.432,
+            "excretion": 0.7,
+            "toxicity": 1.0
+        },
+        "total_score": 0.806,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_051",
+        "length": 41,
+        "scores": {
+            "absorption": 0.982,
+            "distribution": 1.0,
+            "metabolism": 0.537,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.776,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_043",
+        "length": 38,
+        "scores": {
+            "absorption": 0.987,
+            "distribution": 1.0,
+            "metabolism": 0.526,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.774,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_025",
+        "length": 33,
+        "scores": {
+            "absorption": 0.992,
+            "distribution": 1.0,
+            "metabolism": 0.515,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.772,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_074",
+        "length": 44,
+        "scores": {
+            "absorption": 0.989,
+            "distribution": 1.0,
+            "metabolism": 0.477,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.762,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_092",
+        "length": 53,
+        "scores": {
+            "absorption": 0.976,
+            "distribution": 1.0,
+            "metabolism": 0.453,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.753,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_094",
+        "length": 49,
+        "scores": {
+            "absorption": 0.974,
+            "distribution": 1.0,
+            "metabolism": 0.449,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.752,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_095",
+        "length": 58,
+        "scores": {
+            "absorption": 0.957,
+            "distribution": 1.0,
+            "metabolism": 0.414,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.74,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_071",
+        "length": 51,
+        "scores": {
+            "absorption": 0.956,
+            "distribution": 1.0,
+            "metabolism": 0.412,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.739,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_080",
+        "length": 39,
+        "scores": {
+            "absorption": 0.955,
+            "distribution": 1.0,
+            "metabolism": 0.41,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.739,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_072",
+        "length": 57,
+        "scores": {
+            "absorption": 0.952,
+            "distribution": 1.0,
+            "metabolism": 0.404,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.736,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_096",
+        "length": 41,
+        "scores": {
+            "absorption": 0.945,
+            "distribution": 1.0,
+            "metabolism": 0.39,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.732,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_073",
+        "length": 86,
+        "scores": {
+            "absorption": 0.744,
+            "distribution": 1.0,
+            "metabolism": 0.512,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.722,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_016",
+        "length": 39,
+        "scores": {
+            "absorption": 0.917,
+            "distribution": 1.0,
+            "metabolism": 0.667,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.715,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_042",
+        "length": 49,
+        "scores": {
+            "absorption": 0.934,
+            "distribution": 1.0,
+            "metabolism": 0.633,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.71,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_089",
+        "length": 60,
+        "scores": {
+            "absorption": 0.958,
+            "distribution": 1.0,
+            "metabolism": 0.583,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.702,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_076",
+        "length": 49,
+        "scores": {
+            "absorption": 0.974,
+            "distribution": 1.0,
+            "metabolism": 0.551,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.698,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_038",
+        "length": 51,
+        "scores": {
+            "absorption": 0.975,
+            "distribution": 1.0,
+            "metabolism": 0.549,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.697,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_100",
+        "length": 57,
+        "scores": {
+            "absorption": 0.978,
+            "distribution": 1.0,
+            "metabolism": 0.544,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.697,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_066",
+        "length": 47,
+        "scores": {
+            "absorption": 0.984,
+            "distribution": 1.0,
+            "metabolism": 0.532,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.695,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_017",
+        "length": 58,
+        "scores": {
+            "absorption": 0.991,
+            "distribution": 1.0,
+            "metabolism": 0.517,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.692,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_024",
+        "length": 76,
+        "scores": {
+            "absorption": 0.711,
+            "distribution": 1.0,
+            "metabolism": 0.421,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.692,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_005",
+        "length": 46,
+        "scores": {
+            "absorption": 1.0,
+            "distribution": 1.0,
+            "metabolism": 0.5,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.69,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_030",
+        "length": 58,
+        "scores": {
+            "absorption": 1.0,
+            "distribution": 1.0,
+            "metabolism": 0.5,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.69,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_009",
+        "length": 67,
+        "scores": {
+            "absorption": 0.701,
+            "distribution": 1.0,
+            "metabolism": 0.403,
+            "excretion": 0.7,
+            "toxicity": 0.7
+        },
+        "total_score": 0.686,
+        "flags": []
+    },
+    {
+        "aptamer_id": "mock_027",
+        "length": 39,
+        "scores": {
+            "absorption": 0.994,
+            "distribution": 1.0,
+            "metabolism": 0.487,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.686,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_001",
+        "length": 54,
+        "scores": {
+            "absorption": 0.991,
+            "distribution": 1.0,
+            "metabolism": 0.481,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.683,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_052",
+        "length": 54,
+        "scores": {
+            "absorption": 0.991,
+            "distribution": 1.0,
+            "metabolism": 0.481,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.683,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_019",
+        "length": 49,
+        "scores": {
+            "absorption": 0.985,
+            "distribution": 1.0,
+            "metabolism": 0.469,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.679,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_036",
+        "length": 39,
+        "scores": {
+            "absorption": 0.981,
+            "distribution": 1.0,
+            "metabolism": 0.462,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.677,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_091",
+        "length": 46,
+        "scores": {
+            "absorption": 0.978,
+            "distribution": 1.0,
+            "metabolism": 0.457,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.675,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_098",
+        "length": 47,
+        "scores": {
+            "absorption": 0.963,
+            "distribution": 1.0,
+            "metabolism": 0.426,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.664,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_014",
+        "length": 43,
+        "scores": {
+            "absorption": 0.959,
+            "distribution": 1.0,
+            "metabolism": 0.419,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.662,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_020",
+        "length": 62,
+        "scores": {
+            "absorption": 0.685,
+            "distribution": 1.0,
+            "metabolism": 0.629,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.659,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_068",
+        "length": 89,
+        "scores": {
+            "absorption": 0.713,
+            "distribution": 1.0,
+            "metabolism": 0.573,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.651,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_075",
+        "length": 68,
+        "scores": {
+            "absorption": 0.721,
+            "distribution": 1.0,
+            "metabolism": 0.559,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.649,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_078",
+        "length": 74,
+        "scores": {
+            "absorption": 0.723,
+            "distribution": 1.0,
+            "metabolism": 0.554,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.648,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_070",
+        "length": 78,
+        "scores": {
+            "absorption": 0.731,
+            "distribution": 1.0,
+            "metabolism": 0.538,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.646,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_008",
+        "length": 62,
+        "scores": {
+            "absorption": 0.734,
+            "distribution": 1.0,
+            "metabolism": 0.532,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.645,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_029",
+        "length": 63,
+        "scores": {
+            "absorption": 0.738,
+            "distribution": 1.0,
+            "metabolism": 0.524,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.644,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_031",
+        "length": 74,
+        "scores": {
+            "absorption": 0.736,
+            "distribution": 1.0,
+            "metabolism": 0.527,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.644,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_079",
+        "length": 82,
+        "scores": {
+            "absorption": 0.738,
+            "distribution": 1.0,
+            "metabolism": 0.524,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.644,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_048",
+        "length": 81,
+        "scores": {
+            "absorption": 0.741,
+            "distribution": 1.0,
+            "metabolism": 0.519,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.643,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_084",
+        "length": 85,
+        "scores": {
+            "absorption": 0.741,
+            "distribution": 1.0,
+            "metabolism": 0.518,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.643,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_086",
+        "length": 73,
+        "scores": {
+            "absorption": 0.74,
+            "distribution": 1.0,
+            "metabolism": 0.521,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.643,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_046",
+        "length": 66,
+        "scores": {
+            "absorption": 0.75,
+            "distribution": 1.0,
+            "metabolism": 0.5,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.64,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_088",
+        "length": 80,
+        "scores": {
+            "absorption": 0.744,
+            "distribution": 1.0,
+            "metabolism": 0.488,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.636,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_045",
+        "length": 81,
+        "scores": {
+            "absorption": 0.735,
+            "distribution": 1.0,
+            "metabolism": 0.469,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.629,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_034",
+        "length": 67,
+        "scores": {
+            "absorption": 0.731,
+            "distribution": 1.0,
+            "metabolism": 0.463,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.627,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_049",
+        "length": 77,
+        "scores": {
+            "absorption": 0.727,
+            "distribution": 1.0,
+            "metabolism": 0.455,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.624,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_013",
+        "length": 87,
+        "scores": {
+            "absorption": 0.724,
+            "distribution": 1.0,
+            "metabolism": 0.448,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.622,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_057",
+        "length": 69,
+        "scores": {
+            "absorption": 0.717,
+            "distribution": 1.0,
+            "metabolism": 0.435,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.617,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_077",
+        "length": 28,
+        "scores": {
+            "absorption": 1.0,
+            "distribution": 0.3,
+            "metabolism": 0.5,
+            "excretion": 0.2,
+            "toxicity": 1.0
+        },
+        "total_score": 0.615,
+        "flags": [
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_012",
+        "length": 74,
+        "scores": {
+            "absorption": 0.709,
+            "distribution": 1.0,
+            "metabolism": 0.419,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.612,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_037",
+        "length": 62,
+        "scores": {
+            "absorption": 0.71,
+            "distribution": 1.0,
+            "metabolism": 0.419,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.612,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_050",
+        "length": 114,
+        "scores": {
+            "absorption": 0.711,
+            "distribution": 0.6,
+            "metabolism": 0.579,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.602,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_055",
+        "length": 93,
+        "scores": {
+            "absorption": 0.71,
+            "distribution": 0.6,
+            "metabolism": 0.581,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.602,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_097",
+        "length": 122,
+        "scores": {
+            "absorption": 0.713,
+            "distribution": 0.6,
+            "metabolism": 0.574,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.601,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_002",
+        "length": 65,
+        "scores": {
+            "absorption": 0.692,
+            "distribution": 1.0,
+            "metabolism": 0.385,
+            "excretion": 0.7,
+            "toxicity": 0.3
+        },
+        "total_score": 0.6,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_090",
+        "length": 115,
+        "scores": {
+            "absorption": 0.722,
+            "distribution": 0.6,
+            "metabolism": 0.557,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.599,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_047",
+        "length": 121,
+        "scores": {
+            "absorption": 0.723,
+            "distribution": 0.6,
+            "metabolism": 0.554,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.598,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_056",
+        "length": 94,
+        "scores": {
+            "absorption": 0.723,
+            "distribution": 0.6,
+            "metabolism": 0.553,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.598,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_082",
+        "length": 109,
+        "scores": {
+            "absorption": 0.725,
+            "distribution": 0.6,
+            "metabolism": 0.55,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.598,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_033",
+        "length": 112,
+        "scores": {
+            "absorption": 0.728,
+            "distribution": 0.6,
+            "metabolism": 0.545,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.597,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_011",
+        "length": 91,
+        "scores": {
+            "absorption": 0.731,
+            "distribution": 0.6,
+            "metabolism": 0.538,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.596,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_004",
+        "length": 98,
+        "scores": {
+            "absorption": 0.735,
+            "distribution": 0.6,
+            "metabolism": 0.531,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.595,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_067",
+        "length": 98,
+        "scores": {
+            "absorption": 0.745,
+            "distribution": 0.6,
+            "metabolism": 0.51,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.592,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_083",
+        "length": 94,
+        "scores": {
+            "absorption": 0.745,
+            "distribution": 0.6,
+            "metabolism": 0.511,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.592,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_039",
+        "length": 103,
+        "scores": {
+            "absorption": 0.748,
+            "distribution": 0.6,
+            "metabolism": 0.505,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.591,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_099",
+        "length": 99,
+        "scores": {
+            "absorption": 0.747,
+            "distribution": 0.6,
+            "metabolism": 0.505,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.591,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_010",
+        "length": 112,
+        "scores": {
+            "absorption": 0.75,
+            "distribution": 0.6,
+            "metabolism": 0.5,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.59,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_026",
+        "length": 108,
+        "scores": {
+            "absorption": 0.75,
+            "distribution": 0.6,
+            "metabolism": 0.5,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.59,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_069",
+        "length": 124,
+        "scores": {
+            "absorption": 0.75,
+            "distribution": 0.6,
+            "metabolism": 0.5,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.59,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_087",
+        "length": 106,
+        "scores": {
+            "absorption": 0.75,
+            "distribution": 0.6,
+            "metabolism": 0.5,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.59,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_085",
+        "length": 113,
+        "scores": {
+            "absorption": 0.748,
+            "distribution": 0.6,
+            "metabolism": 0.496,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.589,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_015",
+        "length": 97,
+        "scores": {
+            "absorption": 0.747,
+            "distribution": 0.6,
+            "metabolism": 0.495,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.588,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_018",
+        "length": 105,
+        "scores": {
+            "absorption": 0.748,
+            "distribution": 0.6,
+            "metabolism": 0.495,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.588,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_064",
+        "length": 91,
+        "scores": {
+            "absorption": 0.747,
+            "distribution": 0.6,
+            "metabolism": 0.495,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.588,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_023",
+        "length": 95,
+        "scores": {
+            "absorption": 0.737,
+            "distribution": 0.6,
+            "metabolism": 0.474,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.581,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_062",
+        "length": 122,
+        "scores": {
+            "absorption": 0.734,
+            "distribution": 0.6,
+            "metabolism": 0.467,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.579,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_060",
+        "length": 97,
+        "scores": {
+            "absorption": 0.732,
+            "distribution": 0.6,
+            "metabolism": 0.464,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.577,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_041",
+        "length": 98,
+        "scores": {
+            "absorption": 0.73,
+            "distribution": 0.6,
+            "metabolism": 0.459,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.576,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_058",
+        "length": 112,
+        "scores": {
+            "absorption": 0.728,
+            "distribution": 0.6,
+            "metabolism": 0.455,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.574,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_053",
+        "length": 29,
+        "scores": {
+            "absorption": 0.94,
+            "distribution": 0.3,
+            "metabolism": 0.379,
+            "excretion": 0.2,
+            "toxicity": 1.0
+        },
+        "total_score": 0.573,
+        "flags": [
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_059",
+        "length": 27,
+        "scores": {
+            "absorption": 0.935,
+            "distribution": 0.3,
+            "metabolism": 0.37,
+            "excretion": 0.2,
+            "toxicity": 1.0
+        },
+        "total_score": 0.57,
+        "flags": [
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_061",
+        "length": 102,
+        "scores": {
+            "absorption": 0.716,
+            "distribution": 0.6,
+            "metabolism": 0.431,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.566,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_044",
+        "length": 92,
+        "scores": {
+            "absorption": 0.712,
+            "distribution": 0.6,
+            "metabolism": 0.424,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.563,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_021",
+        "length": 98,
+        "scores": {
+            "absorption": 0.709,
+            "distribution": 0.6,
+            "metabolism": 0.418,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.561,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_065",
+        "length": 113,
+        "scores": {
+            "absorption": 0.708,
+            "distribution": 0.6,
+            "metabolism": 0.416,
+            "excretion": 0.9,
+            "toxicity": 0.3
+        },
+        "total_score": 0.561,
+        "flags": [
+            "high_CpG_risk"
+        ]
+    },
+    {
+        "aptamer_id": "mock_063",
+        "length": 22,
+        "scores": {
+            "absorption": 1.0,
+            "distribution": 0.3,
+            "metabolism": 0.5,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.555,
+        "flags": [
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_040",
+        "length": 29,
+        "scores": {
+            "absorption": 0.991,
+            "distribution": 0.3,
+            "metabolism": 0.483,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.549,
+        "flags": [
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_093",
+        "length": 23,
+        "scores": {
+            "absorption": 0.989,
+            "distribution": 0.3,
+            "metabolism": 0.478,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.547,
+        "flags": [
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_003",
+        "length": 16,
+        "scores": {
+            "absorption": 0.688,
+            "distribution": 0.3,
+            "metabolism": 0.625,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.524,
+        "flags": [
+            "rapid_renal_clearance",
+            "too_short"
+        ]
+    },
+    {
+        "aptamer_id": "mock_081",
+        "length": 30,
+        "scores": {
+            "absorption": 0.95,
+            "distribution": 0.3,
+            "metabolism": 0.4,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.52,
+        "flags": [
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_035",
+        "length": 19,
+        "scores": {
+            "absorption": 0.658,
+            "distribution": 0.3,
+            "metabolism": 0.316,
+            "excretion": 0.2,
+            "toxicity": 1.0
+        },
+        "total_score": 0.501,
+        "flags": [
+            "rapid_renal_clearance",
+            "too_short"
+        ]
+    },
+    {
+        "aptamer_id": "mock_007",
+        "length": 25,
+        "scores": {
+            "absorption": 0.91,
+            "distribution": 0.3,
+            "metabolism": 0.32,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.492,
+        "flags": [
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_032",
+        "length": 30,
+        "scores": {
+            "absorption": 1.0,
+            "distribution": 0.3,
+            "metabolism": 0.5,
+            "excretion": 0.2,
+            "toxicity": 0.3
+        },
+        "total_score": 0.475,
+        "flags": [
+            "high_CpG_risk",
+            "rapid_renal_clearance"
+        ]
+    },
+    {
+        "aptamer_id": "mock_028",
+        "length": 17,
+        "scores": {
+            "absorption": 0.706,
+            "distribution": 0.3,
+            "metabolism": 0.412,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.474,
+        "flags": [
+            "rapid_renal_clearance",
+            "too_short"
+        ]
+    },
+    {
+        "aptamer_id": "mock_022",
+        "length": 16,
+        "scores": {
+            "absorption": 0.688,
+            "distribution": 0.3,
+            "metabolism": 0.375,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.461,
+        "flags": [
+            "rapid_renal_clearance",
+            "too_short"
+        ]
+    },
+    {
+        "aptamer_id": "mock_006",
+        "length": 17,
+        "scores": {
+            "absorption": 0.676,
+            "distribution": 0.3,
+            "metabolism": 0.353,
+            "excretion": 0.2,
+            "toxicity": 0.7
+        },
+        "total_score": 0.453,
+        "flags": [
+            "rapid_renal_clearance",
+            "too_short"
+        ]
+    }
+]
