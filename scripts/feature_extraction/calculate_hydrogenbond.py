@@ -47,45 +47,50 @@ def parse_pqr_line(line: str) -> Dict:
     
     try:
         import re
+
+        def parse_resseq_token(token: str):
+            """
+            Parse residue sequence token robustly:
+            - "133" -> (133, "")
+            - "133A" -> (133, "A")
+            - "-1B" -> (-1, "B")
+            """
+            tok = token.strip()
+            m = re.match(r"^(-?\d+)([A-Za-z]?)$", tok)
+            if not m:
+                raise ValueError(f"invalid_resseq_token:{tok}")
+            return int(m.group(1)), (m.group(2) or "")
+
         parts = line.split()
         # PQR format with chain: ATOM Serial AtomName ResName ChainID ResSeq X Y Z Charge Radius
         # PQR format without chain: ATOM Serial AtomName ResName ResSeq X Y Z Charge Radius
-        
-        # We used --keep-chain, so we expect ChainID.
-        # However, let's be robust.
-        # Standard PQR has 10 fields (no chain) or 11 fields (with chain).
-        
+        # Also observed: insertion-code suffixed residue index like "133A".
         if len(parts) < 10:
             return None
-            
+
         record_type = parts[0]
         atom_serial = int(parts[1])
         atom_name = parts[2]
         residue_name = parts[3]
-        
-        # Heuristic to detect if ChainID is present
-        # If parts[4] is a single letter and parts[5] is an integer, likely ChainID is present.
-        # But sometimes ChainID and ResSeq are concatenated like "A2678"
-        
+        residue_icode = ""
+
         if len(parts) >= 11:
-            # Standard case with separate chain
+            # Standard case with separate chain + residue token
             chain_id = parts[4]
-            residue_seq = int(parts[5])
+            residue_seq, residue_icode = parse_resseq_token(parts[5])
             x = float(parts[6])
             y = float(parts[7])
             z = float(parts[8])
             charge = float(parts[9])
             radius = float(parts[10])
         elif len(parts) == 10:
-            # Could be: no chain OR concatenated chain+resseq
-            # Try to detect if parts[4] is like "A2678" (chain+number)
+            # Could be no chain OR concatenated chain+resseq(+icode), e.g. A2678 / A133A
             chain_res = parts[4]
-            match = re.match(r'^([A-Za-z])(\d+)$', chain_res)
-            
+            match = re.match(r"^([A-Za-z0-9]+?)(-?\d+)([A-Za-z]?)$", chain_res)
             if match:
-                # Concatenated format: A2678
                 chain_id = match.group(1)
                 residue_seq = int(match.group(2))
+                residue_icode = match.group(3) or ""
                 x = float(parts[5])
                 y = float(parts[6])
                 z = float(parts[7])
@@ -93,8 +98,8 @@ def parse_pqr_line(line: str) -> Dict:
                 radius = float(parts[9])
             else:
                 # No chain ID
-                chain_id = ''
-                residue_seq = int(parts[4])
+                chain_id = ""
+                residue_seq, residue_icode = parse_resseq_token(parts[4])
                 x = float(parts[5])
                 y = float(parts[6])
                 z = float(parts[7])
@@ -110,6 +115,7 @@ def parse_pqr_line(line: str) -> Dict:
             'residue_name': residue_name,
             'chain_id': chain_id,
             'residue_seq': residue_seq,
+            'residue_icode': residue_icode,
             'x': x,
             'y': y,
             'z': z,

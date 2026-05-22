@@ -6,6 +6,11 @@ from Bio.PDB import PDBParser, PDBIO, MMCIFParser, MMCIFIO
 from Bio.PDB.SASA import ShrakeRupley
 
 # Add the utils directory to the path - use absolute path to ensure it works from any working directory
+def _vprint(msg, verbose=True):
+    if verbose:
+        print(msg)
+
+
 try:
     script_dir = os.path.dirname(os.path.abspath(__file__))
 except NameError:
@@ -28,16 +33,15 @@ except ImportError:
         sys.path.insert(0, utils_dir)
         from pdb_io_fix import FixedPDBIO
     else:
-        print("Warning: Could not import FixedPDBIO, falling back to standard PDBIO")
         FixedPDBIO = PDBIO
 
-def calculate_sasa_biopython(input_pdb, output_pdb):
+def calculate_sasa_biopython(input_pdb, output_pdb, verbose=True):
     """
     Calculate SASA using BioPython's ShrakeRupley algorithm as fallback.
     Supports both PDB and CIF formats.
     """
     try:
-        print(f"Using BioPython SASA calculation for {input_pdb}...")
+        _vprint(f"Using BioPython SASA calculation for {input_pdb}...", verbose)
         
         is_cif = str(input_pdb).endswith('.cif')
         
@@ -71,24 +75,27 @@ def calculate_sasa_biopython(input_pdb, output_pdb):
             io.set_structure(structure)
             io.save(str(output_pdb))
         
-        print(f"BioPython SASA calculation complete. Output saved to {output_pdb}")
+        _vprint(f"BioPython SASA calculation complete. Output saved to {output_pdb}", verbose)
         
         # Calculate some statistics
         sasa_values = [atom.get_bfactor() for atom in structure.get_atoms()]
         if sasa_values:
-            print(f"SASA statistics: min={min(sasa_values):.2f}, max={max(sasa_values):.2f}, mean={np.mean(sasa_values):.2f}")
+            _vprint(
+                f"SASA statistics: min={min(sasa_values):.2f}, max={max(sasa_values):.2f}, mean={np.mean(sasa_values):.2f}",
+                verbose,
+            )
         
     except Exception as e:
         sys.stderr.write(f"BioPython SASA calculation failed: {e}\n")
         sys.exit(1)
 
-def run_freesasa(input_pdb, output_pdb):
+def run_freesasa(input_pdb, output_pdb, verbose=True):
     """
     Uses the freesasa command-line tool to calculate SASA and
     generate a new PDB file with SASA values in the B-factor column.
     """
     try:
-        print(f"Starting SASA calculation for {input_pdb} using FreeSASA...")
+        _vprint(f"Starting SASA calculation for {input_pdb} using FreeSASA...", verbose)
         
         # Command: freesasa --pdb-output=<output_file> <input_file>
         # This command directly creates the desired output PDB with SASA in B-factors.
@@ -96,8 +103,8 @@ def run_freesasa(input_pdb, output_pdb):
         # Check if input is CIF. FreeSASA supports CIF input, but its output format control is limited.
         # If we want CIF output, we might need to use BioPython.
         if str(input_pdb).endswith('.cif') or str(output_pdb).endswith('.cif'):
-             print(f"Input/Output is CIF, using BioPython for SASA to ensure correct format handling.")
-             calculate_sasa_biopython(input_pdb, output_pdb)
+             _vprint("Input/Output is CIF, using BioPython for SASA to ensure correct format handling.", verbose)
+             calculate_sasa_biopython(input_pdb, output_pdb, verbose=verbose)
              return
 
         command = ["freesasa", f"--pdb-output={output_pdb}", input_pdb]
@@ -111,26 +118,26 @@ def run_freesasa(input_pdb, output_pdb):
             timeout=None
         )
         
-        print(f"FreeSASA calculation complete. Output saved to {output_pdb}")
+        _vprint(f"FreeSASA calculation complete. Output saved to {output_pdb}", verbose)
         if process.stdout:
             # FreeSASA outputs results to stdout, which can be useful for logging.
-            print("FreeSASA stdout:\n", process.stdout)
+            _vprint(f"FreeSASA stdout:\n{process.stdout}", verbose)
         if process.stderr:
             # Log any messages from stderr, just in case.
-            print("FreeSASA stderr:\n", process.stderr)
+            _vprint(f"FreeSASA stderr:\n{process.stderr}", verbose)
 
     except FileNotFoundError:
-        print("FreeSASA command not found. Falling back to BioPython SASA calculation...")
-        calculate_sasa_biopython(input_pdb, output_pdb)
+        _vprint("FreeSASA command not found. Falling back to BioPython SASA calculation...", verbose)
+        calculate_sasa_biopython(input_pdb, output_pdb, verbose=verbose)
     except subprocess.CalledProcessError as e:
-        print(f"FreeSASA failed with error: {e.stderr}. Falling back to BioPython...")
-        calculate_sasa_biopython(input_pdb, output_pdb)
+        _vprint(f"FreeSASA failed with error: {e.stderr}. Falling back to BioPython...", verbose)
+        calculate_sasa_biopython(input_pdb, output_pdb, verbose=verbose)
     except subprocess.TimeoutExpired:
-        print(f"FreeSASA timed out for {input_pdb}. Falling back to BioPython...")
-        calculate_sasa_biopython(input_pdb, output_pdb)
+        _vprint(f"FreeSASA timed out for {input_pdb}. Falling back to BioPython...", verbose)
+        calculate_sasa_biopython(input_pdb, output_pdb, verbose=verbose)
     except Exception as e:
-        print(f"FreeSASA unexpected error: {e}. Falling back to BioPython...")
-        calculate_sasa_biopython(input_pdb, output_pdb)
+        _vprint(f"FreeSASA unexpected error: {e}. Falling back to BioPython...", verbose)
+        calculate_sasa_biopython(input_pdb, output_pdb, verbose=verbose)
 
 def process_directory(input_dir, output_dir):
     """Batch process directory"""

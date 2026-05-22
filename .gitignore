@@ -24,3 +24,6 @@ tmp/
 .env
 venv/
 env/
+
+# Temp UI Uploads
+temp_ui_uploads/
