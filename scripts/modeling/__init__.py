@@ -1,34 +1,14 @@
 """
-AptaGen-3D Modeling Module
+scripts/modeling
+================
+Dual-tower protein-site ↔ aptamer matching system.
 
-Contains:
-- config.py: Model and training configurations
-- core_models.py: AptaGen3D model architecture (Dual-Encoder + Decoder)
-- dataset.py: Data loading for pretraining
+Stage A: Site–Aptamer Matching (production backbone)
+Stage B: Site-Conditioned Generator (future, interfaces prepared)
+
+Inference contract:
+    Input  → pure protein site graph + aptamer sequence
+    Output → compatibility score
+    dna_* tensors are supervision targets only, never inference inputs.
 """
-
-from .config import ModelConfig, PretrainConfig, FinetuneConfig, get_config
-from .config import NUCLEIC_ACID_VOCAB, ID_TO_NUCLEIC
-from .core_models import AptaGen3D, ProteinEncoder, SequenceDecoder, build_model
-from .dataset import PretrainDataset, create_dataloader, collate_fn
-
-__all__ = [
-    # Config
-    'ModelConfig',
-    'PretrainConfig', 
-    'FinetuneConfig',
-    'get_config',
-    'NUCLEIC_ACID_VOCAB',
-    'ID_TO_NUCLEIC',
-    
-    # Models
-    'AptaGen3D',
-    'ProteinEncoder',
-    'SequenceDecoder',
-    'build_model',
-    
-    # Dataset
-    'PretrainDataset',
-    'create_dataloader',
-    'collate_fn',
-]
+__version__ = "0.1.0"

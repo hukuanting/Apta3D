@@ -1,7 +1,9 @@
 # System Technical Overview
 
-  Project root: C:\Users\User\Desktop\mLab\code\project
-  Main system path: sandbox/new_model
+  Project root: C:/Users/User/Desktop/mLab/code/project
+  Main system path: scripts/modeling
+
+![alt text](image.png)
 
   This system addresses aptamer design as a structure-conditioned protein-DNA modeling problem. Biologically, the target
   is not only to learn DNA sequence patterns, but to learn how protein surface geometry, electrostatics, residue
@@ -15,33 +17,36 @@
 
   Main raw and intermediate data sources:
 
-  - Literature / AF3-derived aptamer complexes: sandbox/finetune_dataset_pass
-  - Large pretraining protein-DNA complex dataset: sandbox/full_pretrain_dataset_work
-  - Protein-only structures: sandbox/protein_structures
-  - RCSB apo structures: sandbox/rcsb_apo_structures
-  - RCSB protein-DNA complexes: sandbox/rcsb_complexes
-  - Curated aptamer table: sandbox/unified_aptamers_with_uniprot_verified_updated.csv
+  Literature aptamer data
+  - Literature / AF3-derived aptamer complexes: data/finetune_dataset_pass
+  - Large pretraining protein-DNA complex dataset: data/full_pretrain_dataset_work
+  - Protein-only structures: data/protein_structures
   - Raw aptamer sequence CSVs: data/finetune/raw/*.csv
+  - Curated aptamer table: data/unified_aptamers_with_uniprot_verified_updated.csv
 
+  RCSB aptamer data
+  - RCSB apo structures: data/rcsb_apo_structures
+  - RCSB protein-aptamer complexes: data/rcsb_complexes
+  
   Important generated artifacts:
 
-  - Master finetune metadata: sandbox/new_model/artifacts/generated/finetune_master_metadata.parquet
-  - Site mapping table: sandbox/new_model/artifacts/generated/finetune_site_mapping.parquet
-  - Per-site graph dataset: sandbox/new_model/artifacts/generated/finetune_feature_dataset_per_site
-  - Pretrain metadata: sandbox/full_pretrain_dataset_work/metadata.parquet
-  - Pretrain graphs: sandbox/full_pretrain_dataset_work/graphs
+  - Master finetune metadata: data/artifacts/generated/finetune_master_metadata.parquet
+  - Site mapping table: data/artifacts/generated/finetune_site_mapping.parquet
+  - Per-site graph dataset: data/artifacts/generated/finetune_feature_dataset_per_site
+  - Pretrain metadata: data/full_pretrain_dataset_work/metadata.parquet
+  - Pretrain graphs: data/full_pretrain_dataset_work/graphs
 
   Preprocessing Scripts
 
   Core build scripts:
 
-  - sandbox/build_finetune_master_metadata.py: merges literature AF3 and RCSB real complexes into one finetune metadata
+  - scripts/data_prep/build_finetune_master_metadata.py: merges literature AF3 and RCSB real complexes into one finetune metadata
     table.
-  - sandbox/build_finetune_site_mapping.py: maps complex contact residues back to pure protein structures.
-  - sandbox/build_finetune_feature_dataset.py: builds per-site protein graphs and supervision tensors.
-  - sandbox/build_finetune_hard_negatives.py: creates hard negative pairs, including adsorption-surface negatives and
+  - scripts/data_prep/build_finetune_site_mapping.py: maps complex contact residues back to pure protein structures.
+  - scripts/data_prep/build_finetune_feature_dataset.py: builds per-site protein graphs and supervision tensors.
+  - scripts/data_prep/build_finetune_hard_negatives.py: creates hard negative pairs, including adsorption-surface negatives and
     same-complex other-DNA-site negatives.
-  - sandbox/build_lock_feature_dataset.py: shared protein graph and LOCK feature generation utilities.
+  - scripts/data_prep/build_lock_feature_dataset.py: shared protein graph and LOCK feature generation utilities.
 
   Feature Construction
 
@@ -65,17 +70,60 @@
 
   Example graph tensor schema from one finetune graph:
 
-  x:                  [67, 33]
-  x_lock:             [67, 33]
-  x_esm:              [67, 64]
-  pos:                [67, 3]
-  edge_index:         [2, 966]
-  edge_attr:          [966, 45]
-  local_frames:       [67, 3, 3]
-  dna_backbone_pos:   [80, 3]
-  dna_base_onehot:    [80, 5]
-  node_contact_mask:  [67]
-  dna_contact_mask:   [80]
+  x:                  [a, 33]
+  x_lock:             [a, 33]
+  x_esm:              [a, 64]
+  pos:                [a, 3]
+  edge_index:         [2, b]
+  edge_attr:          [b, 45]
+  local_frames:       [a, 3, 3]
+  dna_backbone_pos:   [c, 3]
+  dna_base_onehot:    [c, 5]
+  node_contact_mask:  [a]
+  dna_contact_mask:   [c]
+
+  node count = a
+  edge count = b
+  dna length = c
+
+  Detailed Feature Breakdown
+
+  x_lock (33-dim Node Features):
+  - [0:20] One-hot Amino Acid: ALA, ARG, ASN, ASP, CYS, GLN, GLU, GLY, HIS, ILE, LEU, LYS, MET, PHE, PRO, SER, THR,
+    TRP, TYR, VAL.
+  - [20] Charge: Normalized electric charge.
+  - [21] Hydrophobicity: Normalized hydrophobicity index.
+  - [22] H-bond Donor: Fraction of atoms acting as H-bond donors.
+  - [23] H-bond Acceptor: Fraction of atoms acting as H-bond acceptors.
+  - [24] Aromaticity: Binary indicator for aromatic side chains.
+  - [25] Normalized SASA: Solvent Accessible Surface Area divided by 250.
+  - [26] Surface Exposure: Binary mask (SASA > 5 Å²).
+  - [27] Normalized B-factor: Average residue B-factor divided by 80.
+  - [28] Pocketness: Inverse of local neighborhood density (proxy for surface curvature/pocket depth).
+  - [29:33] Local Geometry (PCA-based):
+      - [29] Planarity: Degree to which local neighborhood is planar.
+      - [30] Linearity: Degree to which local neighborhood is linear.
+      - [31] Curvature: Local surface curvature estimate.
+      - [32] Density: Count of residues within 8 Å.
+
+  edge_attr (45-dim Edge Features):
+  - [0:32] Distance RBF: Radial Basis Function encoding of Euclidean distance (32 bins).
+  - [32:35] Local Direction: Unit vector from source to target in the source node's local frame.
+  - [35:44] Relative Rotation: Flattened 3x3 rotation matrix representing the orientation shift from source to target
+    frame.
+  - [44] Normalized Distance: Distance divided by the graph cutoff (typically 10 Å).
+
+  dna_base_onehot (5-dim DNA Features):
+  - [0] A (Adenine)
+  - [1] C (Cytosine)
+  - [2] G (Guanine)
+  - [3] T (Thymine)
+  - [4] N (Unknown / Other)
+
+  x_esm (64-dim Node Features):
+  - [0:64] ESM-2 Representation: Protein sequence-contextual embedding, projected from 640d or 1280d to 64d.
+
+
 
   Overall Data Flow
 
@@ -135,7 +183,7 @@
 
   Current finetune master metadata:
 
-  path: sandbox/new_model/artifacts/generated/finetune_master_metadata.parquet
+  path: data/finetune/finetune_master_metadata.parquet
   rows: 543
   columns: 33
 
@@ -162,7 +210,7 @@
 
   Current mapping table:
 
-  path: sandbox/new_model/artifacts/generated/finetune_site_mapping.parquet
+  path: data/finetune/finetune_site_mapping.parquet
   rows: 543
   columns: 18
 
@@ -185,7 +233,7 @@
 
   Current per-site dataset:
 
-  path: sandbox/new_model/artifacts/generated/finetune_feature_dataset_per_site/metadata.parquet
+  path: data/finetune/finetune_feature_dataset_per_site/metadata.parquet
   rows: 958
   columns: 60
 
@@ -214,7 +262,7 @@
 
   Current pretrain metadata:
 
-  path: sandbox/full_pretrain_dataset_work/metadata.parquet
+  path: data/pretrain/metadata.parquet
   rows: 173577
   columns: 67
 
@@ -252,8 +300,8 @@
 
   Main implementation:
 
-  - sandbox/new_model/models/dual_tower.py
-  - Config: sandbox/new_model/config/model_config.py
+  - scripts/modeling/models/dual_tower.py
+  - Config: scripts/modeling/config/model_config.py
 
   Roles:
 
@@ -275,9 +323,9 @@
 
   Main implementation:
 
-  - sandbox/new_model/models/generator_model.py
-  - Inference wrapper: sandbox/new_model/inference/generator_inference.py
-  - Config: sandbox/new_model/config/generator_config.py
+  - scripts/modeling/models/generator_model.py
+  - Inference wrapper: scripts/modeling/inference/generator_inference.py
+  - Config: scripts/modeling/config/generator_config.py
 
   Roles:
 
@@ -309,18 +357,18 @@
 
   Discriminative model:
 
-  - sandbox/train_pretrain.py
-  - sandbox/train_finetune.py
+  - scripts/training/train_pretrain.py
+  - scripts/training/train_finetune.py
 
   Generator model:
 
-  - sandbox/train_generator_pretrain.py
-  - sandbox/train_generator_finetune.py
-  - sandbox/train_generator_dpo.py
+  - scripts/training/train_generator_pretrain.py
+  - scripts/training/train_generator_finetune.py
+  - scripts/training/train_generator_dpo.py
 
   Presets:
 
-  - sandbox/experiment_settings.py
+  - scripts/core/experiment_settings.py
 
   Discriminative Training
 
@@ -353,10 +401,7 @@
 
   Current discriminative checkpoints:
 
-  sandbox/new_model/artifacts/checkpoints/pretrain_official_v2
-  sandbox/new_model/artifacts/checkpoints/pretrain_official_v2_continue
-  sandbox/new_model/artifacts/checkpoints/finetune_stage1_official_v6
-  sandbox/new_model/artifacts/checkpoints/finetune_all_official_v6
+  checkpoints/finetune_all_official_v6
 
   Generator Training
 
@@ -373,9 +418,9 @@
 
   Current generator checkpoints:
 
-  sandbox/new_model/artifacts/checkpoints/generator_lm_official_v2
-  sandbox/new_model/artifacts/checkpoints/generator_conditional_official_v2
-  sandbox/new_model/artifacts/checkpoints/generator_dpo_official_v2
+  checkpoints/generator_lm_official_v3
+  checkpoints/generator_conditional_official_v3
+  checkpoints/generator_dpo_official_v4
 
   Why this solves the biomedical problem:
 
@@ -452,16 +497,16 @@
 
   Main script:
 
-  - sandbox/new_model/inference/design_pipeline.py
+  - scripts/modeling/inference/design_pipeline.py
 
   Example command:
 
-  python -m sandbox.new_model.inference.design_pipeline `
-    --checkpoint_path sandbox\new_model\artifacts\checkpoints\finetune_all_official_v6\best.pt `
-    --generator_ckpt sandbox\new_model\artifacts\checkpoints\generator_dpo_official_v2\best.pt `
-    --complex_path sandbox\new_model\inference\hd1_ans.cif `
-    --pure_path sandbox\new_model\inference\thrombin.cif `
-    --output_dir sandbox\new_model\artifacts\inference\hd1_thrombin_all_sites_creative_v1 `
+  python -m scripts.modeling.inference.design_pipeline `
+    --checkpoint_path checkpoints/finetune_all_official_v6/best.pt `
+    --generator_ckpt checkpoints/generator_dpo_official_v4/best.pt `
+    --complex_path temp_ui_uploads/hd1_ans.cif `
+    --pure_path temp_ui_uploads/thrombin.cif `
+    --output_dir results/ui_design/ALL_SITES `
     --candidate_mode generator_only `
     --site_scope all `
     --target_min_len 15 `
@@ -514,10 +559,10 @@
 
   For all-site inference:
 
-  sandbox/new_model/artifacts/inference/<run_name>/design_summary.json
-  sandbox/new_model/artifacts/inference/<run_name>/ALL_SITES/all_site_summary.json
-  sandbox/new_model/artifacts/inference/<run_name>/ALL_SITES/ranked_candidates_all_sites.csv
-  sandbox/new_model/artifacts/inference/<run_name>/ALL_SITES/top_candidates_all_sites.csv
+  results/ui_design/design_summary.json
+  results/ui_design/ALL_SITES/all_site_summary.json
+  results/ui_design/ALL_SITES/ranked_candidates_all_sites.csv
+  results/ui_design/ALL_SITES/top_candidates_all_sites.csv
 
   Important columns in ranked_candidates_all_sites.csv:
 
@@ -559,7 +604,7 @@
 
   Current tests live under:
 
-  - sandbox/new_model/tests
+  - scripts/modeling/tests
 
   Covered areas include:
 

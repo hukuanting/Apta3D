@@ -1,8 +1,0 @@
-{
-  "anchors_total": 10014,
-  "anchors_with_negatives": 4362,
-  "pairs_total": 20625,
-  "coverage": 0.4355901737567406,
-  "mean_negatives_per_anchor": 4.728335625859698,
-  "fallback_used": 4362
-}

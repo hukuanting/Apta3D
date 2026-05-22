@@ -88,6 +88,101 @@ def _find_binding_site_residues(complex_top, complex_pos, cutoff_nm=0.8):
     site_center = lig_pos.mean(axis=0)
     return binding_res, site_center
 
+def _is_dna_residue(res_name):
+    return res_name.strip().upper() in {
+        'DA', 'DC', 'DG', 'DT', 'DU',
+        'DA5', 'DC5', 'DG5', 'DT5', 'DU5',
+        'DA3', 'DC3', 'DG3', 'DT3', 'DU3',
+        'A', 'C', 'G', 'T', 'U',
+        'ADE', 'CYT', 'GUA', 'THY', 'URA'
+    }
+
+def _atom_element(atom):
+    element = getattr(atom.element, "symbol", None)
+    if element:
+        return element.upper()
+    name = atom.name.strip().upper()
+    return name[0] if name else ""
+
+def _residue_key(atom):
+    res = atom.residue
+    chain_id = res.chain.id or "?"
+    return f"{chain_id}:{res.id}:{res.name}"
+
+def _analyze_interface_contacts(topology, positions, contact_cutoff_nm=0.45, hbond_cutoff_nm=0.35):
+    """
+    Count protein-DNA close contacts and potential hydrogen bonds from final coordinates.
+    H-bonds are geometry-lite heavy atom contacts: N/O/S pairs within hbond_cutoff_nm.
+    """
+    atoms = list(topology.atoms())
+    pos_nm = np.array(positions.value_in_unit(unit.nanometers))
+
+    protein_indices = []
+    dna_indices = []
+    for atom in atoms:
+        element = _atom_element(atom)
+        if element == "H":
+            continue
+        if _is_dna_residue(atom.residue.name):
+            dna_indices.append(atom.index)
+        else:
+            protein_indices.append(atom.index)
+
+    if not protein_indices or not dna_indices:
+        return {
+            "contacts": 0,
+            "hbond_count": 0,
+            "contact_cutoff_angstrom": round(contact_cutoff_nm * 10.0, 2),
+            "hbond_cutoff_angstrom": round(hbond_cutoff_nm * 10.0, 2),
+            "min_interface_distance_angstrom": None,
+            "contact_residue_pairs": [],
+            "top_contact_residues": [],
+        }
+
+    prot_pos = pos_nm[protein_indices]
+    dna_pos = pos_nm[dna_indices]
+    diff = prot_pos[:, None, :] - dna_pos[None, :, :]
+    dist_nm = np.sqrt(np.sum(diff * diff, axis=-1))
+    min_dist = float(dist_nm.min())
+
+    contact_pairs = np.argwhere(dist_nm <= contact_cutoff_nm)
+    contact_residue_pairs = {}
+    residue_contact_counts = {}
+    hbond_pairs = set()
+    hbond_elements = {"N", "O", "S"}
+
+    for pi, di in contact_pairs:
+        prot_atom = atoms[protein_indices[int(pi)]]
+        dna_atom = atoms[dna_indices[int(di)]]
+        d = float(dist_nm[int(pi), int(di)])
+        p_key = _residue_key(prot_atom)
+        d_key = _residue_key(dna_atom)
+        pair_key = f"{p_key} -- {d_key}"
+        contact_residue_pairs[pair_key] = min(d, contact_residue_pairs.get(pair_key, d))
+        residue_contact_counts[p_key] = residue_contact_counts.get(p_key, 0) + 1
+
+        if d <= hbond_cutoff_nm and _atom_element(prot_atom) in hbond_elements and _atom_element(dna_atom) in hbond_elements:
+            hbond_pairs.add((prot_atom.index, dna_atom.index))
+
+    sorted_pairs = sorted(contact_residue_pairs.items(), key=lambda x: x[1])
+    sorted_residues = sorted(residue_contact_counts.items(), key=lambda x: x[1], reverse=True)
+
+    return {
+        "contacts": int(len(contact_pairs)),
+        "hbond_count": int(len(hbond_pairs)),
+        "contact_cutoff_angstrom": round(contact_cutoff_nm * 10.0, 2),
+        "hbond_cutoff_angstrom": round(hbond_cutoff_nm * 10.0, 2),
+        "min_interface_distance_angstrom": round(min_dist * 10.0, 2),
+        "contact_residue_pairs": [
+            {"pair": pair, "min_distance_angstrom": round(d * 10.0, 2)}
+            for pair, d in sorted_pairs[:25]
+        ],
+        "top_contact_residues": [
+            {"protein_residue": res, "contact_count": int(count)}
+            for res, count in sorted_residues[:15]
+        ],
+    }
+
 def _extract_ca_positions(topology, positions):
     ca_pos = []
     for atom in topology.atoms():
@@ -482,6 +577,7 @@ def run_fast_guided_docking(receptor_cif, sequence, output_dir, tether_mode='non
 
     n_protein_atoms = rec_topology.getNumAtoms()
     n_ligand_atoms = pdb_lig.topology.getNumAtoms()
+    receptor_all_indices = list(range(n_protein_atoms))
     ligand_indices = list(range(n_protein_atoms, n_protein_atoms + n_ligand_atoms))
     print(f"     Protein indices: 0-{n_protein_atoms-1} ({n_protein_atoms} atoms)")
     print(f"     Ligand indices: {n_protein_atoms}-{n_protein_atoms + n_ligand_atoms - 1} ({n_ligand_atoms} atoms)")
@@ -587,7 +683,7 @@ def run_fast_guided_docking(receptor_cif, sequence, output_dir, tether_mode='non
         e_complex = final_state.getPotentialEnergy().value_in_unit(unit.kilocalories_per_mole)
         
         # Verify atom counts
-        n_protein = len(protein_indices)
+        n_protein = len(receptor_all_indices)
         n_ligand = len(ligand_indices)
         n_total = len(list(modeller.topology.atoms()))
         print(f"     Total atoms: {n_total}, Protein: {n_protein}, Ligand: {n_ligand}")
@@ -597,7 +693,7 @@ def run_fast_guided_docking(receptor_cif, sequence, output_dir, tether_mode='non
         
         # Step 2a: Receptor Energy
         # Extract protein positions from the full array
-        rec_pos_array = all_positions[protein_indices]  # NumPy slicing preserves units
+        rec_pos_array = all_positions[receptor_all_indices]  # NumPy slicing preserves units
         rec_system = create_system_resolved(
             rec_topology,
             rec_pos_array,
@@ -649,6 +745,26 @@ def run_fast_guided_docking(receptor_cif, sequence, output_dir, tether_mode='non
         traceback.print_exc()
         delta_g = 0.0
         e_complex, e_receptor, e_ligand = 0.0, 0.0, 0.0
+
+    print("  -> Phase 5: Analyzing protein-DNA interface contacts...")
+    try:
+        final_state = simulation.context.getState(getPositions=True)
+        contact_stats = _analyze_interface_contacts(modeller.topology, final_state.getPositions())
+        print(f"     Close contacts <= {contact_stats['contact_cutoff_angstrom']:.2f} A: {contact_stats['contacts']}")
+        print(f"     Potential H-bonds <= {contact_stats['hbond_cutoff_angstrom']:.2f} A: {contact_stats['hbond_count']}")
+        if contact_stats.get("min_interface_distance_angstrom") is not None:
+            print(f"     Min interface distance: {contact_stats['min_interface_distance_angstrom']:.2f} A")
+    except Exception as e:
+        print(f"  [WARNING] Interface contact analysis failed: {e}")
+        contact_stats = {
+            "contacts": 0,
+            "hbond_count": 0,
+            "contact_cutoff_angstrom": 4.5,
+            "hbond_cutoff_angstrom": 3.5,
+            "min_interface_distance_angstrom": None,
+            "contact_residue_pairs": [],
+            "top_contact_residues": [],
+        }
     
     # Save stats to JSON
     stats = {
@@ -658,7 +774,8 @@ def run_fast_guided_docking(receptor_cif, sequence, output_dir, tether_mode='non
         'e_ligand': round(e_ligand, 2),
         'sim_steps': sim_steps,
         'tether_mode': tether_mode,
-        'salt_molar': salt_molar
+        'salt_molar': salt_molar,
+        **contact_stats,
     }
     with open(output_dir / 'sim_stats.json', 'w') as f:
         json.dump(stats, f, indent=2)

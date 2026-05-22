@@ -1,7 +1,0 @@
-seq_id,sequence_length,molecular_weight_Da,gc_content,net_charge_pH74,delta_G_kcal_mol,hydrodynamic_radius_nm,nuclease_stability_score,is_peg,is_fluoro_2,is_lna,is_ps,is_ome,is_galnac,is_cholesterol,purine_fraction,pyrimidine_fraction,au_content
-SGC8,42,15501.4,0.5,-41.0,-13.6,1.327,0.3,False,False,False,False,False,False,False,0.5238,0.4762,0.5
-AS1411,26,29859.2,0.6538,-25.0,-7.6,1.651,0.4308,True,False,False,False,False,False,False,0.6538,0.3462,0.3462
-Thrombin_G4,15,5912.0,0.6,-12.9,0.4,0.963,0.87,False,True,False,True,False,False,False,0.6,0.4,0.4
-VEGF165,35,13462.0,0.5714,-34.0,-8.6,1.266,0.4143,False,False,False,False,False,True,False,0.5143,0.4857,0.4286
-SYN_0001,22,8103.4,0.5909,-21.0,-4.6,1.069,0.3182,False,False,False,False,False,False,False,0.5455,0.4545,0.4091
-SYN_0002,66,44273.2,0.5,-65.0,-20.6,1.882,0.4,True,False,False,False,False,False,False,0.4394,0.5606,0.5

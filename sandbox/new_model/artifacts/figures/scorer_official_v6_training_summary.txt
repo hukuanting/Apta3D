@@ -1,5 +1,0 @@
-best val_loss=1.7341 at epoch 44
-best val_pair_acc=0.8333
-best val_kd_r=0.5745
-best adsorption_surface_acc=0.8333
-best same_pdb_other_dna_site_acc=0.8750
