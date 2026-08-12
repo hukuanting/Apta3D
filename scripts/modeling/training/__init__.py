@@ -9,6 +9,10 @@ from .generator_trainer import (
     build_dpo_preference_dataframe,
     build_and_save_dpo_preferences,
 )
+from .diffusion_generator_trainer import (
+    DiffusionGeneratorTrainer,
+    build_diffusion_generator_metadata,
+)
 
 __all__ = [
     "MemoryBank",
@@ -20,4 +24,6 @@ __all__ = [
     "DPOTrainer",
     "build_dpo_preference_dataframe",
     "build_and_save_dpo_preferences",
+    "DiffusionGeneratorTrainer",
+    "build_diffusion_generator_metadata",
 ]

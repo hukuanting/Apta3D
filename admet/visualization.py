@@ -6,11 +6,15 @@ from typing import Dict
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import PowerNorm
+from matplotlib.colors import Normalize
 import numpy as np
 
 from compartments import CONFUSION_MATRIX_ORGANS, EXTENSION_ORGANS, REPORT_ORGAN_ORDER
 from normalization import amount_fraction_curve
+
+MATRIX_SCALE_LOWER_PERCENTILE = 2.0
+MATRIX_SCALE_UPPER_PERCENTILE = 98.0
+MATRIX_CMAP = "magma"
 
 
 ORGAN_COLORS = {
@@ -43,6 +47,60 @@ class PBPKVisualizer:
         self.plot_focus_percentile = plot_focus_percentile
         self.out_dir.mkdir(parents=True, exist_ok=True)
 
+    @staticmethod
+    def _auc_pivot(auc_df):
+        pivot = auc_df.pivot(index="seq_id", columns="organ", values="auc_value")
+        pivot = pivot.reindex(columns=[o for o in CONFUSION_MATRIX_ORGANS if o in pivot.columns])
+        return pivot.fillna(0.0)
+
+    @staticmethod
+    def _format_auc_value(value: float) -> str:
+        if value >= 100.0:
+            return f"{value:.0f}"
+        if value >= 10.0:
+            return f"{value:.1f}"
+        if value >= 1.0:
+            return f"{value:.2f}"
+        if value >= 0.01:
+            return f"{value:.3f}"
+        return f"{value:.1e}"
+
+    @classmethod
+    def _scale_values_from_reference(cls, values: np.ndarray, scale_reference=None) -> np.ndarray:
+        if scale_reference is None:
+            return values.reshape(-1)
+
+        references = scale_reference if isinstance(scale_reference, (list, tuple)) else [scale_reference]
+        arrays = []
+        for ref in references:
+            if hasattr(ref, "empty"):
+                if ref.empty:
+                    continue
+                arrays.append(cls._auc_pivot(ref).to_numpy(dtype=float).reshape(-1))
+            else:
+                arrays.append(np.asarray(ref, dtype=float).reshape(-1))
+        return np.concatenate(arrays) if arrays else values.reshape(-1)
+
+    @classmethod
+    def _log_auc_display(cls, values: np.ndarray, scale_reference=None) -> tuple[np.ndarray, float, float]:
+        raw_values = np.nan_to_num(np.asarray(values, dtype=float), nan=0.0, posinf=0.0, neginf=0.0)
+        display_values = np.log1p(np.clip(raw_values, 0.0, None))
+
+        reference_values = cls._scale_values_from_reference(raw_values, scale_reference)
+        reference_display = np.log1p(np.clip(np.asarray(reference_values, dtype=float), 0.0, None))
+        reference_display = reference_display[np.isfinite(reference_display)]
+        if reference_display.size == 0:
+            return display_values, 0.0, 1.0
+
+        vmin = float(np.percentile(reference_display, MATRIX_SCALE_LOWER_PERCENTILE))
+        vmax = float(np.percentile(reference_display, MATRIX_SCALE_UPPER_PERCENTILE))
+        if np.isclose(vmin, vmax):
+            vmin = float(np.min(reference_display))
+            vmax = float(np.max(reference_display))
+        if np.isclose(vmin, vmax):
+            vmax = vmin + 1e-6
+        return display_values, vmin, vmax
+
     def plot_sequence_windows(
         self,
         seq_id: str,
@@ -53,30 +111,37 @@ class PBPKVisualizer:
         early = self._plot(seq_id, suv_curves, amount_states_nmol, dose_nmol, 0.0, 1.0, f"pk_{seq_id}_early.png")
         return {"early": early}
 
-    def plot_auc_confusion_matrix(self, auc_df) -> Path:
+    def plot_auc_confusion_matrix(
+        self,
+        auc_df,
+        *,
+        title: str = "13-Organ AUC Confusion Matrix",
+        filename: str = "organ_auc_confusion_matrix.png",
+        scale_reference=None,
+    ) -> Path:
         if auc_df.empty:
-            return self.out_dir / "organ_auc_confusion_matrix.png"
+            return self.out_dir / filename
 
-        pivot = auc_df.pivot(index="seq_id", columns="organ", values="auc_value")
-        pivot = pivot.reindex(columns=[o for o in CONFUSION_MATRIX_ORGANS if o in pivot.columns])
-        pivot = pivot.fillna(0.0)
+        pivot = self._auc_pivot(auc_df)
 
         values = pivot.to_numpy(dtype=float)
-        # Compress the dynamic range first so a few large cells do not flatten the rest.
-        values_display = np.log1p(values)
-        col_max = values_display.max(axis=0, keepdims=True)
-        col_max[col_max == 0.0] = 1.0
-        normalized = values_display / col_max
+        display_values, vmin, vmax = self._log_auc_display(values, scale_reference)
 
-        fig, ax = plt.subplots(figsize=(max(12, 0.9 * normalized.shape[1] + 4), max(4, 0.55 * normalized.shape[0] + 3)))
+        fig, ax = plt.subplots(figsize=(max(12, 0.9 * display_values.shape[1] + 4), max(4, 0.55 * display_values.shape[0] + 3)))
+        fig.patch.set_facecolor("#111827")
+        ax.set_facecolor("#111827")
+        cmap = plt.get_cmap(MATRIX_CMAP)
+        norm = Normalize(vmin=vmin, vmax=vmax, clip=True)
         im = ax.imshow(
-            normalized,
+            display_values,
             aspect="auto",
-            cmap="turbo",
-            norm=PowerNorm(gamma=0.65, vmin=0.0, vmax=1.0),
+            cmap=cmap,
+            norm=norm,
+            interpolation="nearest",
         )
         cbar = plt.colorbar(im, ax=ax)
-        cbar.set_label("Normalized color scale by organ (0-1)", fontsize=12)
+        cbar.set_label("log1p(raw AUC), shared robust scale", fontsize=12, color="#e5e7eb")
+        cbar.ax.tick_params(labelsize=10, colors="#e5e7eb")
 
         xlabels = []
         for organ in pivot.columns:
@@ -87,19 +152,26 @@ class PBPKVisualizer:
             else:
                 xlabels.append(organ)
         ax.set_xticks(np.arange(len(pivot.columns)))
-        ax.set_xticklabels(xlabels, rotation=30, ha="right", fontsize=10)
+        ax.set_xticklabels(xlabels, rotation=30, ha="right", fontsize=10, color="#e5e7eb")
         ax.set_yticks(np.arange(len(pivot.index)))
-        ax.set_yticklabels(list(pivot.index), fontsize=10)
-        ax.set_title("13-Organ AUC Confusion Matrix", fontsize=14)
+        ax.set_yticklabels(list(pivot.index), fontsize=10, color="#e5e7eb")
+        ax.set_title(title, fontsize=14, color="#f8fafc", pad=14)
+        ax.set_xticks(np.arange(-0.5, len(pivot.columns), 1), minor=True)
+        ax.set_yticks(np.arange(-0.5, len(pivot.index), 1), minor=True)
+        ax.grid(which="minor", color="#f8fafc", alpha=0.20, linewidth=0.5)
+        ax.tick_params(which="minor", bottom=False, left=False)
+        ax.tick_params(axis="both", colors="#e5e7eb")
 
-        for i in range(normalized.shape[0]):
-            for j in range(normalized.shape[1]):
-                norm_val = normalized[i, j]
-                text_color = "white" if normalized[i, j] > 0.60 else "black"
-                ax.text(j, i, f"{norm_val:.2f}", ha="center", va="center", fontsize=7, color=text_color)
+        for i in range(display_values.shape[0]):
+            for j in range(display_values.shape[1]):
+                raw_value = float(values[i, j])
+                rgba = cmap(norm(float(display_values[i, j])))
+                luminance = 0.2126 * rgba[0] + 0.7152 * rgba[1] + 0.0722 * rgba[2]
+                text_color = "black" if luminance > 0.55 else "white"
+                ax.text(j, i, self._format_auc_value(raw_value), ha="center", va="center", fontsize=7, fontweight="bold", color=text_color)
 
         plt.tight_layout()
-        out = self.out_dir / "organ_auc_confusion_matrix.png"
+        out = self.out_dir / filename
         plt.savefig(out, dpi=self.dpi, bbox_inches="tight")
         plt.close(fig)
         return out

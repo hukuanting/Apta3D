@@ -228,6 +228,63 @@ def _load_candidate_library(
     return all_seqs
 
 
+def _manual_residue_site_components(
+    ctx: dict[str, Any],
+    pure_keys: set[tuple[str, int]],
+    min_cluster_size: int = 2,
+    seed_expand_radius: float = 5.0,
+    merge_cutoff: float = 10.0,
+) -> list[set[tuple[str, int]]]:
+    """Cluster manually supplied residues with the same 3D surface logic used for complex-derived sites."""
+    lookup = ctx.get("lookup", {})
+    all_residue_centers = ctx.get("all_residue_centers", {})
+    filtered = {k for k in pure_keys if k in lookup and k in all_residue_centers}
+    if not filtered:
+        return []
+
+    allowed_chains = {ch for ch, _ in filtered}
+    expanded_keys = bffd._expand_seed_residues(
+        filtered,
+        all_residue_centers,
+        allowed_chains=allowed_chains,
+        radius=float(seed_expand_radius),
+    )
+    surface_keys = {
+        k
+        for k, r in lookup.items()
+        if k[0] in allowed_chains and float(getattr(r, "sasa", 0.0)) > 5.0
+    }
+    clusters = blfd._site_clusters_3d_surface(
+        contact_res_keys=expanded_keys,
+        all_residue_centers=all_residue_centers,
+        surface_keys=surface_keys,
+        link_cutoff=8.0,
+    )
+    clusters = bffd._merge_tiny_clusters(
+        clusters,
+        all_residue_centers,
+        min_cluster_size=int(min_cluster_size),
+        merge_cutoff=float(merge_cutoff),
+    )
+    clusters = bffd._filter_complex_site_clusters(
+        clusters,
+        min_cluster_size=int(min_cluster_size),
+    )
+
+    out = []
+    seen = set()
+    for comp in clusters:
+        comp = {k for k in comp if k in lookup and k in all_residue_centers}
+        if not comp:
+            continue
+        sig = tuple(sorted(comp))
+        if sig in seen:
+            continue
+        seen.add(sig)
+        out.append(comp)
+    return out or [filtered]
+
+
 def _build_site_graphs(
     complex_path: Path,
     pure_path: Path,
@@ -268,27 +325,38 @@ def _build_site_graphs(
         pure_keys = bffd._parse_residue_keys(str(residue_keys))
         if not pure_keys:
             raise ValueError(f"Failed to parse residue_keys: {residue_keys}")
-        
-        built = bffd._build_graph_from_site(
+
+        manual_components = _manual_residue_site_components(
             ctx,
             pure_keys,
-            site_name="ManualSite",
-            dna_length=0,
-            complex_sup=None,
-            allowed_patch_chains={ch for ch, _ in pure_keys},
+            min_cluster_size=2,
+            seed_expand_radius=5.0,
+            merge_cutoff=10.0,
         )
-        if built is not None:
-            sites.append({
-                "dna_chain_id": "M",
-                "site_cluster_index": 1,
-                "site_id": "ManualSite",
-                "pure_contact_residues": bffd._stringify_residue_keys(set(pure_keys)),
-                "complex_contact_residues": "",
-                "dna_length_chain": 0,
-                "graph": built["graph"],
-                "graph_meta": built["meta"],
-            })
-            _dbg("Built graph for ManualSite")
+        _dbg(f"Manual residues split into {len(manual_components)} site component(s).")
+        for cidx, comp in enumerate(manual_components, start=1):
+            site_id = f"ManualSite_S{cidx}" if len(manual_components) > 1 else "ManualSite"
+            _dbg(f"Building graph for {site_id}: {len(comp)} pure contact residues")
+            built = bffd._build_graph_from_site(
+                ctx,
+                comp,
+                site_name=site_id,
+                dna_length=0,
+                complex_sup=None,
+                allowed_patch_chains={ch for ch, _ in comp},
+            )
+            if built is not None:
+                sites.append({
+                    "dna_chain_id": "M",
+                    "site_cluster_index": int(cidx),
+                    "site_id": site_id,
+                    "pure_contact_residues": bffd._stringify_residue_keys(set(comp)),
+                    "complex_contact_residues": "",
+                    "dna_length_chain": 0,
+                    "graph": built["graph"],
+                    "graph_meta": built["meta"],
+                })
+                _dbg(f"Built graph for {site_id}")
     else:
         _dbg("Loading chain-specific sites from complex...")
         row = {
@@ -418,6 +486,137 @@ def _rank_all_site_candidates(
     return merged
 
 
+def _rank_unscored_candidates(
+    candidates: list[str],
+    developability_gc_min: float = 0.35,
+    developability_gc_max: float = 0.75,
+    max_homopolymer: int = 5,
+    developability_weight: float = 0.0,
+    generator_scores: dict[str, dict[str, Any]] | None = None,
+) -> pd.DataFrame:
+    """Rank generated candidates without learned DNA scoring.
+
+    This mode intentionally avoids predictor.predict(), so no DNA tower,
+    compatibility head, or KD head is used for candidate ordering. When
+    generator_scores are supplied, candidates are ranked by the generator's own
+    conditional sequence likelihood first.
+    """
+    if not candidates:
+        return pd.DataFrame()
+    unique = list(dict.fromkeys(_clean_dna(seq) for seq in candidates if _clean_dna(seq)))
+    generator_scores = generator_scores or {}
+    rows = []
+    for rank_input_order, seq in enumerate(unique):
+        dev = _sequence_developability(
+            seq,
+            gc_soft_min=developability_gc_min,
+            gc_soft_max=developability_gc_max,
+            max_homopolymer=max_homopolymer,
+        )
+        row = {
+            "sequence": seq,
+            "candidate_length": int(len(seq)),
+            "input_order": int(rank_input_order),
+            **dev,
+        }
+        if seq in generator_scores:
+            row.update(generator_scores[seq])
+            generator_rank_log_prob = float(row.get("generator_rank_log_prob", row["generator_mean_log_prob"]))
+            row["unscored_rank_score"] = generator_rank_log_prob - float(developability_weight) * float(row["developability_penalty"])
+        else:
+            row["unscored_rank_score"] = -float(row["developability_penalty"])
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    if "generator_mean_log_prob" in df.columns:
+        return df.sort_values(
+            [
+                "unscored_rank_score",
+                "generator_mean_log_prob",
+                "generator_perplexity",
+                "developability_penalty",
+                "g4_motif_count",
+                "max_homopolymer_run",
+                "input_order",
+            ],
+            ascending=[False, False, True, True, True, True, True],
+        ).reset_index(drop=True)
+    return df.sort_values(
+        ["developability_penalty", "g4_motif_count", "max_homopolymer_run", "candidate_length", "input_order"],
+        ascending=[True, True, True, True, True],
+    ).reset_index(drop=True)
+
+
+def _generator_confidence_scores_for_site(
+    generator: AptamerGenerator | None,
+    site: dict[str, Any],
+    candidates: list[str],
+    candidate_batch_size: int,
+) -> dict[str, dict[str, Any]]:
+    if generator is None or not candidates:
+        return {}
+    site_emb, site_mask = generator.encode_site(site["graph"], return_mask=True)
+    scores = generator.score_sequences(
+        site_emb=site_emb,
+        sequences=candidates,
+        site_mask=site_mask,
+        batch_size=candidate_batch_size,
+    )
+    return {str(row["sequence"]): dict(row) for row in scores}
+
+
+def _generator_confidence_scores_all_sites(
+    generator: AptamerGenerator | None,
+    sites: list[dict[str, Any]],
+    candidates: list[str],
+    candidate_batch_size: int,
+) -> dict[str, dict[str, Any]]:
+    if generator is None or not sites or not candidates:
+        return {}
+    per_site: list[tuple[str, dict[str, dict[str, Any]]]] = []
+    for site in sites:
+        per_site.append(
+            (
+                str(site["site_id"]),
+                _generator_confidence_scores_for_site(generator, site, candidates, candidate_batch_size),
+            )
+        )
+    out: dict[str, dict[str, Any]] = {}
+    for seq in candidates:
+        seq = _clean_dna(seq)
+        vals = [float(scores[seq]["generator_mean_log_prob"]) for _site_id, scores in per_site if seq in scores]
+        ppls = [float(scores[seq]["generator_perplexity"]) for _site_id, scores in per_site if seq in scores]
+        if not vals:
+            continue
+        mean_lp = sum(vals) / float(len(vals))
+        min_lp = min(vals)
+        out[seq] = {
+            "generator_mean_log_prob": mean_lp,
+            "generator_min_site_mean_log_prob": min_lp,
+            "generator_all_site_confidence": 0.7 * min_lp + 0.3 * mean_lp,
+            "generator_rank_log_prob": 0.7 * min_lp + 0.3 * mean_lp,
+            "generator_perplexity": sum(ppls) / float(len(ppls)) if ppls else float("nan"),
+            "generator_scored_site_count": int(len(vals)),
+        }
+        out[seq]["generator_log_prob"] = out[seq]["generator_all_site_confidence"]
+        out[seq]["generator_nll_per_token"] = -float(out[seq]["generator_mean_log_prob"])
+    return out
+
+
+def _generator_confidence_summary(row: pd.Series) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for col in (
+        "generator_mean_log_prob",
+        "generator_min_site_mean_log_prob",
+        "generator_all_site_confidence",
+        "generator_nll_per_token",
+        "generator_perplexity",
+        "generator_scored_site_count",
+    ):
+        if col in row and pd.notna(row[col]):
+            out[f"top_{col}"] = float(row[col])
+    return out
+
+
 def _rank_single_site_candidates(
     predictor: AptamerPredictor,
     target_site: dict[str, Any],
@@ -503,6 +702,7 @@ def run_design(
     metadata_path: Path,
     generator_ckpt: Path | None = None,
     candidate_mode: str = "generator_only",
+    ranking_mode: str = "scorer",
     candidate_batch_size: int = 128,
     max_mutants_per_seed: int = 64,
     num_generated_candidates: int = 256,
@@ -531,9 +731,12 @@ def run_design(
     predictor = AptamerPredictor(checkpoint_path, device=device)
     _dbg(f"Predictor ready on device={predictor.device}")
     candidate_mode = str(candidate_mode).strip().lower()
+    ranking_mode = str(ranking_mode).strip().lower()
     site_scope = str(site_scope).strip().lower()
     if candidate_mode not in {"generator_only", "library_mutation"}:
         raise ValueError(f"Unsupported candidate_mode: {candidate_mode}")
+    if ranking_mode not in {"scorer", "unscored"}:
+        raise ValueError(f"Unsupported ranking_mode: {ranking_mode}")
     if site_scope not in {"single", "all"}:
         raise ValueError(f"Unsupported site_scope: {site_scope}")
     generator = AptamerGenerator(generator_ckpt, scorer_checkpoint_path=checkpoint_path, device=device) if generator_ckpt else None
@@ -617,26 +820,59 @@ def run_design(
             )
         deduped_candidates = list(dict.fromkeys(_clean_dna(seq) for seq in combined_candidates if _clean_dna(seq)))
         _dbg(f"All-site candidate pool: raw={len(combined_candidates)} deduped={len(deduped_candidates)}")
-        _ui_step("Ranking Candidates (Final Step)")
-        ranked_all = _rank_all_site_candidates(
-            predictor=predictor,
-            sites=sites,
-            candidates=deduped_candidates,
-            candidate_batch_size=candidate_batch_size,
-            target_min_len=target_min_len,
-            target_max_len=target_max_len,
-            developability_weight=developability_weight,
-            gc_soft_min=developability_gc_min,
-            gc_soft_max=developability_gc_max,
-            max_homopolymer=max_homopolymer_run,
-        )
+        if ranking_mode == "unscored":
+            _ui_step("Ranking Candidates (No Scorer)")
+            _dbg("Ranking all-site candidate pool with generator confidence; learned DNA scorer is not used")
+            generator_scores = {}
+            if candidate_mode == "generator_only":
+                generator_scores = _generator_confidence_scores_all_sites(
+                    generator=generator,
+                    sites=sites,
+                    candidates=deduped_candidates,
+                    candidate_batch_size=candidate_batch_size,
+                )
+            ranked_all = _rank_unscored_candidates(
+                candidates=deduped_candidates,
+                developability_gc_min=developability_gc_min,
+                developability_gc_max=developability_gc_max,
+                max_homopolymer=max_homopolymer_run,
+                developability_weight=developability_weight,
+                generator_scores=generator_scores,
+            )
+        else:
+            _ui_step("Ranking Candidates (Final Step)")
+            ranked_all = _rank_all_site_candidates(
+                predictor=predictor,
+                sites=sites,
+                candidates=deduped_candidates,
+                candidate_batch_size=candidate_batch_size,
+                target_min_len=target_min_len,
+                target_max_len=target_max_len,
+                developability_weight=developability_weight,
+                gc_soft_min=developability_gc_min,
+                gc_soft_max=developability_gc_max,
+                max_homopolymer=max_homopolymer_run,
+            )
         if ranked_all.empty:
             raise RuntimeError("All-site mode produced an empty ranked candidate table.")
         ranked_all.to_csv(all_site_dir / "ranked_candidates_all_sites.csv", index=False, encoding="utf-8-sig")
         top_rows = ranked_all.head(max(1, int(top_k))).copy()
         top_rows.to_csv(all_site_dir / "top_candidates_all_sites.csv", index=False, encoding="utf-8-sig")
+        if ranking_mode == "unscored":
+            top_score_summary = {
+                "top_unscored_rank_score": float(ranked_all.iloc[0]["unscored_rank_score"]),
+                "top_developability_penalty": float(ranked_all.iloc[0]["developability_penalty"]),
+                **_generator_confidence_summary(ranked_all.iloc[0]),
+            }
+        else:
+            top_score_summary = {
+                "top_all_site_score": float(ranked_all.iloc[0]["all_site_score"]),
+                "top_min_compatibility_score": float(ranked_all.iloc[0]["min_compatibility_score"]),
+                "top_mean_compatibility_score": float(ranked_all.iloc[0]["mean_compatibility_score"]),
+            }
         all_summary = {
             "mode": "all",
+            "ranking_mode": ranking_mode,
             "num_sites": int(len(sites)),
             "site_ids": [str(site["site_id"]) for site in sites],
             "target_min_len": int(target_min_len),
@@ -646,10 +882,8 @@ def run_design(
             "deduped_candidate_count": int(len(deduped_candidates)),
             "top_sequence": str(ranked_all.iloc[0]["sequence"]),
             "top_length": int(ranked_all.iloc[0]["candidate_length"]),
-            "top_all_site_score": float(ranked_all.iloc[0]["all_site_score"]),
-            "top_min_compatibility_score": float(ranked_all.iloc[0]["min_compatibility_score"]),
-            "top_mean_compatibility_score": float(ranked_all.iloc[0]["mean_compatibility_score"]),
             "per_site_generation": per_site_generation_summary,
+            **top_score_summary,
         }
         (all_site_dir / "all_site_summary.json").write_text(json.dumps(all_summary, indent=2), encoding="utf-8")
         summary = {
@@ -658,6 +892,7 @@ def run_design(
             "complex_path": str(complex_path),
             "pure_path": str(pure_path),
             "mode": "all",
+            "ranking_mode": ranking_mode,
             "candidate_mode": candidate_mode,
             "target_min_len": int(target_min_len),
             "target_max_len": int(target_max_len),
@@ -674,9 +909,7 @@ def run_design(
             ],
             "all_site_output_dir": str(all_site_dir.resolve()),
             "top_sequence": str(ranked_all.iloc[0]["sequence"]),
-            "top_all_site_score": float(ranked_all.iloc[0]["all_site_score"]),
-            "top_min_compatibility_score": float(ranked_all.iloc[0]["min_compatibility_score"]),
-            "top_mean_compatibility_score": float(ranked_all.iloc[0]["mean_compatibility_score"]),
+            **top_score_summary,
         }
         (output_dir / "design_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         _dbg(f"All-site design completed. Top sequence length={int(ranked_all.iloc[0]['candidate_length'])}")
@@ -757,28 +990,66 @@ def run_design(
             encoding="utf-8",
         )
 
-        _ui_step(f"Scoring Site {i+1}/{len(sites)}")
-        _dbg(f"Scoring {len(candidates)} candidates for {site['site_id']} with batch_size={candidate_batch_size}")
-        off_target_sites = [other for other in sites if str(other["site_id"]) != str(site["site_id"])]
-        _dbg(f"Scoring finished for {site['site_id']}; ranking candidates")
-        df = _rank_single_site_candidates(
-            predictor=predictor,
-            target_site=site,
-            off_target_sites=off_target_sites,
-            candidates=candidates,
-            candidate_batch_size=candidate_batch_size,
-            developability_weight=developability_weight,
-            gc_soft_min=developability_gc_min,
-            gc_soft_max=developability_gc_max,
-            max_homopolymer=max_homopolymer_run,
-        )
+        if ranking_mode == "unscored":
+            _ui_step(f"Ranking Site {i+1}/{len(sites)} (No Scorer)")
+            _dbg(f"Ranking {len(candidates)} candidates for {site['site_id']} with generator confidence; learned DNA scorer is not used")
+            generator_scores = {}
+            if candidate_mode == "generator_only":
+                generator_scores = _generator_confidence_scores_for_site(
+                    generator=generator,
+                    site=site,
+                    candidates=candidates,
+                    candidate_batch_size=candidate_batch_size,
+                )
+            df = _rank_unscored_candidates(
+                candidates=candidates,
+                developability_gc_min=developability_gc_min,
+                developability_gc_max=developability_gc_max,
+                max_homopolymer=max_homopolymer_run,
+                developability_weight=developability_weight,
+                generator_scores=generator_scores,
+            )
+        else:
+            _ui_step(f"Scoring Site {i+1}/{len(sites)}")
+            _dbg(f"Scoring {len(candidates)} candidates for {site['site_id']} with batch_size={candidate_batch_size}")
+            off_target_sites = [other for other in sites if str(other["site_id"]) != str(site["site_id"])]
+            _dbg(f"Scoring finished for {site['site_id']}; ranking candidates")
+            df = _rank_single_site_candidates(
+                predictor=predictor,
+                target_site=site,
+                off_target_sites=off_target_sites,
+                candidates=candidates,
+                candidate_batch_size=candidate_batch_size,
+                developability_weight=developability_weight,
+                gc_soft_min=developability_gc_min,
+                gc_soft_max=developability_gc_max,
+                max_homopolymer=max_homopolymer_run,
+            )
         df.to_csv(site_dir / "ranked_candidates.csv", index=False, encoding="utf-8-sig")
-        _dbg(
-            f"{site['site_id']} top sequence={str(df.iloc[0]['sequence'])} "
-            f"compat={float(df.iloc[0]['compatibility_score']):.4f} "
-            f"spec_margin={float(df.iloc[0].get('specificity_margin', 0.0)):.4f} "
-            f"kd={float(df.iloc[0]['kd_proxy']):.4f}"
-        )
+        if ranking_mode == "unscored":
+            _dbg(
+                f"{site['site_id']} top sequence={str(df.iloc[0]['sequence'])} "
+                f"unscored_rank={float(df.iloc[0]['unscored_rank_score']):.4f} "
+                f"dev_penalty={float(df.iloc[0]['developability_penalty']):.4f}"
+            )
+            top_site_scores = {
+                "top_unscored_rank_score": float(df.iloc[0]["unscored_rank_score"]),
+                "top_developability_penalty": float(df.iloc[0]["developability_penalty"]),
+                **_generator_confidence_summary(df.iloc[0]),
+            }
+        else:
+            _dbg(
+                f"{site['site_id']} top sequence={str(df.iloc[0]['sequence'])} "
+                f"compat={float(df.iloc[0]['compatibility_score']):.4f} "
+                f"spec_margin={float(df.iloc[0].get('specificity_margin', 0.0)):.4f} "
+                f"kd={float(df.iloc[0]['kd_proxy']):.4f}"
+            )
+            top_site_scores = {
+                "top_compatibility_score": float(df.iloc[0]["compatibility_score"]),
+                "top_specificity_margin": float(df.iloc[0].get("specificity_margin", 0.0)),
+                "top_ranking_score": float(df.iloc[0].get("ranking_score", float(df.iloc[0]["compatibility_score"]))),
+                "top_kd_proxy": float(df.iloc[0]["kd_proxy"]),
+            }
 
         meta = {
             "site_id": site["site_id"],
@@ -790,6 +1061,7 @@ def run_design(
             "complex_contact_residues": site["complex_contact_residues"],
             "graph_path": str(graph_path.resolve()),
             "candidate_mode": candidate_mode,
+            "ranking_mode": ranking_mode,
             "generator_length_targets": [int(x) for x in length_targets],
             "length_filter_min": int(min_len),
             "length_filter_max": int(max_len),
@@ -797,11 +1069,8 @@ def run_design(
             "length_filtered_count": int(length_filtered_count),
             "length_filter_fallback": bool(length_filter_fallback),
             "top_sequence": str(df.iloc[0]["sequence"]),
-            "top_compatibility_score": float(df.iloc[0]["compatibility_score"]),
-            "top_specificity_margin": float(df.iloc[0].get("specificity_margin", 0.0)),
-            "top_ranking_score": float(df.iloc[0].get("ranking_score", float(df.iloc[0]["compatibility_score"]))),
-            "top_kd_proxy": float(df.iloc[0]["kd_proxy"]),
             "num_candidates": int(len(df)),
+            **top_site_scores,
         }
         (site_dir / "site_summary.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
         summary_sites.append(meta)
@@ -812,6 +1081,7 @@ def run_design(
         "generator_ckpt": str(generator_ckpt) if generator_ckpt else "",
         "complex_path": str(complex_path),
         "pure_path": str(pure_path),
+        "ranking_mode": ranking_mode,
         "num_detected_dna_chains": len(dna_chain_ids),
         "num_sites_built": len(summary_sites),
         "sites": summary_sites,
@@ -826,10 +1096,11 @@ def main() -> None:
     ap.add_argument("--checkpoint_path", required=True)
     ap.add_argument("--complex_path", required=True)
     ap.add_argument("--pure_path", required=True)
-    ap.add_argument("--output_dir", default="sandbox/new_model/artifacts/inference/design_run")
-    ap.add_argument("--metadata_path", default="sandbox/new_model/artifacts/generated/finetune_feature_dataset_per_site/metadata.parquet")
+    ap.add_argument("--output_dir", default="results/inference/design_run")
+    ap.add_argument("--metadata_path", default="data/finetune/finetune_feature_dataset_per_site/metadata.parquet")
     ap.add_argument("--generator_ckpt", default="")
     ap.add_argument("--candidate_mode", default="generator_only", choices=["generator_only", "library_mutation"])
+    ap.add_argument("--ranking_mode", default="scorer", choices=["scorer", "unscored"])
     ap.add_argument("--site_scope", default="single", choices=["single", "all"])
     ap.add_argument("--candidate_batch_size", type=int, default=128)
     ap.add_argument("--max_mutants_per_seed", type=int, default=64)
@@ -861,6 +1132,7 @@ def main() -> None:
         metadata_path=Path(args.metadata_path),
         generator_ckpt=Path(args.generator_ckpt) if str(args.generator_ckpt).strip() else None,
         candidate_mode=str(args.candidate_mode),
+        ranking_mode=str(args.ranking_mode),
         site_scope=str(args.site_scope),
         candidate_batch_size=int(args.candidate_batch_size),
         max_mutants_per_seed=int(args.max_mutants_per_seed),

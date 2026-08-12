@@ -96,6 +96,12 @@ def invert_kd(standardized_kd):
     # log10_kd = log10(kd)
     return np.log10(np.clip(kd_nm, 1e-3, 1e6))
 
+
+def invert_kd_nm(standardized_kd):
+    """Convert standardized model output back to Kd in nM."""
+    log1p_kd = standardized_kd * CFG.kd_std + CFG.kd_mean
+    return np.clip(np.expm1(log1p_kd), 0.0, 1e6)
+
 def shuffle_sequence(seq: str) -> str:
     l = list(seq)
     random.shuffle(l)
@@ -214,16 +220,27 @@ def get_predictions(model, df, device, shuffle_dna=False):
 # Plotting Functions
 # ---------------------------------------------------------------------------
 
-def plot_pred_vs_actual(df_results, baselines, save_path):
+def plot_pred_vs_actual_legacy_log(df_results, baselines, save_path):
     plt.figure(figsize=(8, 7))
     
-    # Actual log10(Kd)
-    actual = np.log10(df_results["kd_nm"])
-    predicted = invert_kd(df_results["kd_pred_raw"])
+    # Plot linear Kd values in nM. A small number of weak-binding examples
+    # reach tens of thousands of nM, so the displayed axis is clipped.
+    actual = pd.to_numeric(df_results["kd_nm"], errors="coerce").astype(float)
+    predicted = pd.Series(invert_kd_nm(df_results["kd_pred_raw"]), index=df_results.index)
+    finite = actual.notna() & predicted.notna() & np.isfinite(actual) & np.isfinite(predicted)
+    actual = actual[finite]
+    predicted = predicted[finite]
     
     # Main model
     r, _ = pearsonr(actual, predicted)
     rho, _ = spearmanr(actual, predicted)
+    display_max = max(
+        600.0,
+        float(np.nanpercentile(actual, 95)),
+        float(np.nanpercentile(predicted, 99)),
+    )
+    display_max = float(np.ceil(display_max / 100.0) * 100.0)
+    clip_count = int(((actual > display_max) | (predicted > display_max)).sum())
     
     sns.scatterplot(x=actual, y=predicted, alpha=0.6, label=f"Model (r={r:.3f}, ρ={rho:.3f})")
     
@@ -247,6 +264,40 @@ def plot_pred_vs_actual(df_results, baselines, save_path):
     plt.tight_layout()
     plt.savefig(save_path)
     plt.close()
+
+
+def plot_pred_vs_actual(df_results, baselines, save_path):
+    """Scatter actual vs predicted Kd on log10(Kd/nM) axes."""
+    plt.figure(figsize=(8, 7))
+    actual = np.log10(pd.to_numeric(df_results["kd_nm"], errors="coerce").astype(float))
+    predicted = invert_kd(df_results["kd_pred_raw"])
+    finite = pd.Series(actual).notna() & pd.Series(predicted).notna() & np.isfinite(actual) & np.isfinite(predicted)
+    actual = actual[finite]
+    predicted = predicted[finite]
+
+    r, _ = pearsonr(actual, predicted)
+    rho, _ = spearmanr(actual, predicted)
+    sns.scatterplot(x=actual, y=predicted, alpha=0.6, label=f"Model (r={r:.3f}, rho={rho:.3f})")
+
+    for name, b_df in baselines.items():
+        b_pred = invert_kd(b_df["kd_pred_raw"])
+        b_pred = pd.Series(b_pred, index=df_results.index)[finite]
+        br, _ = pearsonr(actual, b_pred)
+        sns.scatterplot(x=actual, y=b_pred, alpha=0.3, marker=".", label=f"{name} (r={br:.3f})")
+
+    lims = [
+        min(plt.xlim()[0], plt.ylim()[0]),
+        max(plt.xlim()[1], plt.ylim()[1]),
+    ]
+    plt.plot(lims, lims, "k--", alpha=0.75, zorder=0)
+    plt.xlabel("Actual log10(Kd/nM)")
+    plt.ylabel("Predicted log10(Kd/nM)")
+    plt.title("Predicted vs Actual Binding Affinity")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(save_path)
+    plt.close()
+
 
 def plot_dim_reduction(coords, kd_vals, title, save_path):
     plt.figure(figsize=(10, 8))

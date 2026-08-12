@@ -11,17 +11,17 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-from sandbox.new_model.config.generator_config import DPOConfig, GeneratorConfig, GeneratorFinetuneConfig, GeneratorPretrainConfig
-from sandbox.new_model.config.model_config import PretrainRunConfig
-from sandbox.new_model.data.generator_data import ConditionalGeneratorDataset, collate_generator_conditional
-from sandbox.new_model.inference.design_pipeline import (
+from scripts.modeling.config.generator_config import DPOConfig, GeneratorConfig, GeneratorFinetuneConfig, GeneratorPretrainConfig
+from scripts.modeling.config.model_config import PretrainRunConfig
+from scripts.modeling.data.generator_data import ConditionalGeneratorDataset, collate_generator_conditional
+from scripts.modeling.inference.design_pipeline import (
     _length_sweep_targets,
     _rank_single_site_candidates,
 )
-from sandbox.new_model.inference.generator_inference import AptamerGenerator
-from sandbox.new_model.models.dual_tower import DualTowerModel
-from sandbox.new_model.models.generator_model import SiteConditionedGeneratorModel
-from sandbox.new_model.training.generator_trainer import (
+from scripts.modeling.inference.generator_inference import AptamerGenerator
+from scripts.modeling.models.dual_tower import DualTowerModel
+from scripts.modeling.models.generator_model import SiteConditionedGeneratorModel
+from scripts.modeling.training.generator_trainer import (
     ConditionalGeneratorTrainer,
     DPOTrainer,
     DNALanguageModelTrainer,
@@ -29,12 +29,12 @@ from sandbox.new_model.training.generator_trainer import (
     _build_conditional_generator_metadata,
     build_dpo_preference_dataframe,
 )
-from sandbox.new_model.utils.checkpoint import build_checkpoint
+from scripts.modeling.utils.checkpoint import build_checkpoint
 
 
 @contextmanager
 def _workspace_tempdir():
-    base = Path("sandbox/new_model/artifacts/test_tmp")
+    base = Path("results/test_tmp")
     base.mkdir(parents=True, exist_ok=True)
     path = base / f"case_{uuid.uuid4().hex}"
     path.mkdir(parents=True, exist_ok=True)
@@ -484,7 +484,7 @@ class GeneratorIntegrationTests(unittest.TestCase):
                 generator=GeneratorConfig(embed_dim=32, hidden_dim=64, num_layers=2, num_heads=4, dim_feedforward=96, max_seq_len=24),
             )
 
-            with patch("sandbox.new_model.training.generator_trainer.AptamerPredictor", _FakePredictor):
+            with patch("scripts.modeling.training.generator_trainer.AptamerPredictor", _FakePredictor):
                 with patch.object(AptamerGenerator, "generate_from_site_graph", return_value=["AAAA", "GGGG", "CCGG", "TTTT"]):
                     pref = build_dpo_preference_dataframe(cfg, device="cpu")
 
@@ -577,7 +577,7 @@ class GeneratorIntegrationTests(unittest.TestCase):
                 generator=GeneratorConfig(embed_dim=32, hidden_dim=64, num_layers=2, num_heads=4, dim_feedforward=96, max_seq_len=24),
             )
 
-            with patch("sandbox.new_model.training.generator_trainer.AptamerPredictor", _SpecificityAwareFakePredictor):
+            with patch("scripts.modeling.training.generator_trainer.AptamerPredictor", _SpecificityAwareFakePredictor):
                 with patch.object(AptamerGenerator, "generate_from_site_graph", return_value=["GGGG", "AGAG", "AAAA"]):
                     pref = build_dpo_preference_dataframe(cfg, device="cpu")
 
@@ -678,7 +678,7 @@ class GeneratorIntegrationTests(unittest.TestCase):
             trainer_soft.model.load_state_dict(trainer_hard.model.state_dict())
             trainer_soft.reference_model.load_state_dict(trainer_hard.reference_model.state_dict())
 
-            from sandbox.new_model.data.generator_data import DPOPreferenceDataset, collate_generator_dpo
+            from scripts.modeling.data.generator_data import DPOPreferenceDataset, collate_generator_dpo
             ds = DPOPreferenceDataset(pref)
             batch = collate_generator_dpo([ds[0], ds[1]])
 
@@ -725,7 +725,7 @@ class GeneratorIntegrationTests(unittest.TestCase):
                 p.data.add_(torch.randn_like(p) * 0.1)
             trainer_base.model.load_state_dict(trainer_kl.model.state_dict())
 
-            from sandbox.new_model.data.generator_data import DPOPreferenceDataset, collate_generator_dpo
+            from scripts.modeling.data.generator_data import DPOPreferenceDataset, collate_generator_dpo
             ds = DPOPreferenceDataset(pref)
             batch = collate_generator_dpo([ds[0]])
 
@@ -846,7 +846,7 @@ class GeneratorIntegrationTests(unittest.TestCase):
             batch = collate_generator_conditional([ds[0]])
 
             loss_base = trainer_base.training_step(batch)
-            with patch("sandbox.new_model.training.generator_trainer.structural_regularization_loss", return_value=torch.tensor(1.0)):
+            with patch("scripts.modeling.training.generator_trainer.structural_regularization_loss", return_value=torch.tensor(1.0)):
                 loss_reg = trainer_reg.training_step(batch)
 
             self.assertTrue(torch.isfinite(loss_base).item())

@@ -5,17 +5,17 @@ import json
 from pathlib import Path
 import sys
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from sandbox.experiment_settings import (
+from scripts.core.experiment_settings import (
     ACTIVE_FINETUNE_PRESET,
     ACTIVE_PRETRAIN_PRESET,
     build_finetune_config,
     build_pretrain_config,
 )
-from sandbox.new_model.data.schema_validator import validate_finetune_data, validate_pretrain_data
+from scripts.modeling.data.schema_validator import validate_finetune_data, validate_pretrain_data
 
 
 def main() -> None:

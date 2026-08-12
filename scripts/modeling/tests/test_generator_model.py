@@ -4,8 +4,8 @@ import unittest
 
 import torch
 
-from sandbox.new_model.config.generator_config import GeneratorConfig
-from sandbox.new_model.models.generator_model import SiteConditionedGeneratorModel, _build_causal_mask
+from scripts.modeling.config.generator_config import GeneratorConfig
+from scripts.modeling.models.generator_model import SiteConditionedGeneratorModel, _build_causal_mask
 
 
 class GeneratorModelTests(unittest.TestCase):

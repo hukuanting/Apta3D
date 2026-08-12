@@ -177,7 +177,7 @@
   - DPO-style refinement: aligns generation toward scorer-preferred sequences, but risks mode collapse if scorer reward
     is narrow.
 
-  ## 3. Generated Dataset Description
+  ## 3. Dataset Description
 
   Master Metadata
 

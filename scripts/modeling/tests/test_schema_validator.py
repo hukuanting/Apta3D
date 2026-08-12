@@ -7,12 +7,12 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from sandbox.new_model.data.schema_validator import validate_finetune_data
+from scripts.modeling.data.schema_validator import validate_finetune_data
 
 
 class SchemaValidatorTests(unittest.TestCase):
     def test_finetune_validator_audits_split_and_negative_contracts(self):
-        test_root = Path("sandbox/new_model/artifacts/test_tmp")
+        test_root = Path("results/test_tmp")
         test_root.mkdir(parents=True, exist_ok=True)
         root = test_root / "schema_validator_case"
         if root.exists():

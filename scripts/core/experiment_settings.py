@@ -8,6 +8,7 @@ from scripts.modeling.config.generator_config import (
     GeneratorFinetuneConfig,
     DPOConfig,
 )
+from scripts.modeling.config.diffusion_config import DiffusionGeneratorTrainingConfig
 
 
 # Edit this file for official runs instead of passing long CLI flags.
@@ -18,6 +19,7 @@ ACTIVE_FINETUNE_PRESET = "official_all_v3"
 ACTIVE_GEN_PRETRAIN_PRESET = "official_v2"
 ACTIVE_GEN_FINETUNE_PRESET = "official_v2"
 ACTIVE_GEN_DPO_PRESET = "official_v4"
+ACTIVE_GEN_DIFFUSION_PRESET = "smoke_raw"
 
 
 PRETRAIN_PRESETS: dict[str, dict] = {
@@ -707,6 +709,7 @@ def build_finetune_config(preset_name: str | None = None) -> FinetuneRunConfig:
 
 _SCORER_CKPT = "data/artifacts/checkpoints/finetune_all_official_v6/best.pt"
 _SITE_ENCODER_CKPT = _SCORER_CKPT  # Use best discriminative model for site encoding
+_DIFFUSION_SCORER_CKPT = "checkpoints/finetune_all_official_v6/best.pt"
 
 GEN_PRETRAIN_PRESETS: dict[str, dict] = {
     "official_v3": {
@@ -805,6 +808,9 @@ GEN_PRETRAIN_PRESETS: dict[str, dict] = {
         "validation_num_generate": 8,
         "num_workers": 0,
         "use_amp": False,
+        "use_ema": False,
+        "curriculum_warmup_epochs": 1,
+        "augment_condition": False,
         "disable_tqdm": True,
     },
 }
@@ -1118,6 +1124,89 @@ GEN_DPO_PRESETS: dict[str, dict] = {
 }
 
 
+GEN_DIFFUSION_PRESETS: dict[str, dict] = {
+    "official_v1": {
+        "conditioning_mode": "frozen_scorer",
+        "site_encoder_ckpt": _DIFFUSION_SCORER_CKPT,
+        "scorer_ckpt": _DIFFUSION_SCORER_CKPT,
+        "feature_dir": "data/finetune/finetune_feature_dataset_per_site",
+        "pretrain_feature_dir": "data/pretrain",
+        "include_pretrain_graphs": True,
+        "exclude_blind_hotspots": True,
+        "pretrain_source_weight": 0.20,
+        "pretrain_source_weight_final": 0.05,
+        "finetune_only_last_epochs": 20,
+        "output_dir": "checkpoints/generator_diffusion_official_v1",
+        "epochs": 200,
+        "batch_size": 12,
+        "grad_accum_steps": 2,
+        "lr": 5e-5,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.08,
+        "min_lr_ratio": 0.08,
+        "validation_fraction": 0.10,
+        "validation_split_on": "sequence",
+        "validation_max_sites": 64,
+        "validation_num_generate": 64,
+        "selection_metric": "composite",
+        "early_stop_patience": 18,
+        "early_stop_start": 35,
+        "num_workers": 4,
+        "use_amp": True,
+        "use_ema": True,
+        "ema_decay": 0.999,
+        "curriculum_warmup_epochs": 30,
+        "curriculum_start_t_frac": 0.35,
+        "augment_condition": True,
+        "site_embedding_noise_std": 0.01,
+        "site_node_dropout_prob": 0.03,
+        "seed": 42,
+        "diffusion": {
+            "hidden_dim": 256,
+            "num_layers": 6,
+            "num_heads": 8,
+            "dim_feedforward": 1024,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "site_max_nodes": 128,
+            "num_diffusion_steps": 48,
+            "conditioning_dropout_prob": 0.10,
+            "default_guidance_scale": 1.4,
+            "sample_allow_n": False,
+        },
+    },
+    "smoke_raw": {
+        "conditioning_mode": "raw_site",
+        "feature_dir": "data/finetune/finetune_feature_dataset_per_site",
+        "pretrain_feature_dir": "data/pretrain",
+        "include_pretrain_graphs": False,
+        "output_dir": "checkpoints/generator_diffusion_smoke_raw",
+        "epochs": 2,
+        "batch_size": 2,
+        "grad_accum_steps": 1,
+        "max_train_rows": 16,
+        "max_val_rows": 4,
+        "max_pretrain_rows": 0,
+        "validation_max_sites": 4,
+        "validation_num_generate": 4,
+        "num_workers": 0,
+        "use_amp": False,
+        "disable_tqdm": True,
+        "diffusion": {
+            "hidden_dim": 128,
+            "site_emb_dim": 128,
+            "num_layers": 2,
+            "num_heads": 4,
+            "dim_feedforward": 512,
+            "site_max_nodes": 64,
+            "num_diffusion_steps": 12,
+            "conditioning_dropout_prob": 0.05,
+            "default_guidance_scale": 1.1,
+        },
+    },
+}
+
+
 def build_gen_pretrain_config(preset_name: str | None = None) -> GeneratorPretrainConfig:
     name = preset_name or ACTIVE_GEN_PRETRAIN_PRESET
     if name not in GEN_PRETRAIN_PRESETS:
@@ -1143,3 +1232,12 @@ def build_gen_dpo_config(preset_name: str | None = None) -> DPOConfig:
     cfg = DPOConfig()
     merged = _deep_update(cfg.to_dict(), deepcopy(GEN_DPO_PRESETS[name]))
     return DPOConfig.from_dict(merged)
+
+
+def build_gen_diffusion_config(preset_name: str | None = None) -> DiffusionGeneratorTrainingConfig:
+    name = preset_name or ACTIVE_GEN_DIFFUSION_PRESET
+    if name not in GEN_DIFFUSION_PRESETS:
+        raise KeyError(f"Unknown generator diffusion preset: {name}")
+    cfg = DiffusionGeneratorTrainingConfig()
+    merged = _deep_update(cfg.to_dict(), deepcopy(GEN_DIFFUSION_PRESETS[name]))
+    return DiffusionGeneratorTrainingConfig.from_dict(merged)

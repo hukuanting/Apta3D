@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 import shutil
 
-from sandbox import build_finetune_feature_dataset as bffd
-from sandbox.new_model.inference.design_pipeline import _extract_complex_dna_sequences
+from scripts.data_prep import build_finetune_feature_dataset as bffd
+from scripts.modeling.inference.design_pipeline import _extract_complex_dna_sequences
 
 
 PDB_TEXT = """\

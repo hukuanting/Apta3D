@@ -9,8 +9,12 @@ import numpy as np
 import pandas as pd
 import torch
 
-import build_finetune_feature_dataset as bffd
-import build_finetune_site_mapping as sm
+try:
+    from scripts.data_prep import build_finetune_feature_dataset as bffd
+    from scripts.data_prep import build_finetune_site_mapping as sm
+except ModuleNotFoundError:  # Direct execution from scripts/data_prep.
+    import build_finetune_feature_dataset as bffd
+    import build_finetune_site_mapping as sm
 
 
 def _log(msg: str, verbose: bool = True) -> None:
@@ -204,8 +208,8 @@ def _pick_adsorption_candidates(anchor: dict[str, Any], ctx: dict[str, Any], max
 
 def main() -> None:
     ap = argparse.ArgumentParser(description='Build finetune hard negatives aligned to evidence-level finetune graphs.')
-    ap.add_argument('--feature_dir', default='sandbox/new_model/artifacts/generated/finetune_feature_dataset_per_site')
-    ap.add_argument('--output_dir', default='sandbox/new_model/artifacts/generated/finetune_feature_dataset_per_site/negatives')
+    ap.add_argument('--feature_dir', default='data/finetune/finetune_feature_dataset_per_site')
+    ap.add_argument('--output_dir', default='data/finetune/finetune_feature_dataset_per_site/negatives')
     ap.add_argument('--min_neg_per_anchor', type=int, default=5)
     ap.add_argument('--max_neg_per_anchor', type=int, default=6)
     ap.add_argument('--max_adsorption_per_anchor', type=int, default=3)

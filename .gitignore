@@ -1,19 +1,35 @@
 # Data and Models
-data/
-checkpoints/
-results/
+/data/
+/checkpoints/
+/results/
 *.pt
 *.pth
 *.pdb
 *.cif
 
+# Keep Python source under scripts/modeling/data trackable.  Generated datasets
+# remain covered by the root /data/ rule above.
+
+# Small, deterministic fixtures used by the offline Streamlit demo and tests.
+!inference_data/*.cif
+!paper/paper_*/fold_paper_*_model_0.cif
+
+# Large research inputs are reproducible outputs, not repository source.
+paper/**/msas/
+paper/**/fold_*_full_data_*.json
+inference_data/**/results/
+/tmp_data/
+/fpocket-master/data/
+
 # Logs and Temporary Files
 *.log
 __pycache__/
+.pytest_cache/
 *.pyc
 .DS_Store
 wandb/
 tmp/
+**/_tmp_*/
 .ipynb_checkpoints/
 
 # IDE Settings
@@ -27,3 +43,7 @@ env/
 
 # Temp UI Uploads
 temp_ui_uploads/
+
+# Local presentation exports; publication figures inside tracked folders remain allowed.
+/*.pdf
+/*.pptx

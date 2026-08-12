@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-df = pd.read_parquet('sandbox/new_model/artifacts/generated/finetune_feature_dataset_per_site/metadata.parquet')
+df = pd.read_parquet('data/finetune/finetune_feature_dataset_per_site/metadata.parquet')
 print('Shape:', df.shape)
 print('Columns:', list(df.columns))
 print()

@@ -3,6 +3,10 @@ from .dna_tower import TransformerDNAEncoder
 from .heads import CompatibilityHead, KDRegressionHead, StructProxyHead, SeqMapProjection
 from .dual_tower import DualTowerModel
 from .generator_model import SiteConditionedGeneratorModel
+from .diffusion_generator_model import (
+    SiteConditionedDiffusionGeneratorModel,
+    corrupt_diffusion_tokens,
+)
 
 __all__ = [
     "ProteinTower",
@@ -14,4 +18,6 @@ __all__ = [
     "SeqMapProjection",
     "DualTowerModel",
     "SiteConditionedGeneratorModel",
+    "SiteConditionedDiffusionGeneratorModel",
+    "corrupt_diffusion_tokens",
 ]

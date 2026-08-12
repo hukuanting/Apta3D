@@ -19,12 +19,12 @@ from typing import Dict, List
 import numpy as np
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from sandbox.build_lock_feature_dataset import build_dataset  # noqa: E402
-from sandbox.build_pretrain_hard_negatives import build_negatives_by_dna_key  # noqa: E402
+from scripts.data_prep.build_lock_feature_dataset import build_dataset  # noqa: E402
+from scripts.data_prep.build_pretrain_hard_negatives import build_negatives_by_dna_key  # noqa: E402
 
 
 def _to_object_list(value):

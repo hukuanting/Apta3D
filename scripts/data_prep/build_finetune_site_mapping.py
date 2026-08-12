@@ -222,9 +222,9 @@ def _stringify_residue_keys(keys: set[tuple[str, int]]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build complex->pure-protein site mapping manifest for finetune.")
-    ap.add_argument("--master_metadata", default="sandbox/new_model/artifacts/generated/finetune_master_metadata.parquet")
+    ap.add_argument("--master_metadata", default="data/finetune/finetune_master_metadata.parquet")
     ap.add_argument("--rcsb_mapping_csv", default="sandbox/rcsb_apo_mapping.csv")
-    ap.add_argument("--output_csv", default="sandbox/new_model/artifacts/generated/finetune_site_mapping.csv")
+    ap.add_argument("--output_csv", default="data/finetune/finetune_site_mapping.csv")
     ap.add_argument("--contact_cutoff", type=float, default=5.0)
     args = ap.parse_args()
 

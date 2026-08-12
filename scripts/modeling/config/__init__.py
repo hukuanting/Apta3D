@@ -12,6 +12,10 @@ from .generator_config import (
     GeneratorFinetuneConfig,
     DPOConfig,
 )
+from .diffusion_config import (
+    DiffusionGeneratorConfig,
+    DiffusionGeneratorTrainingConfig,
+)
 
 __all__ = [
     "ProteinTowerConfig",
@@ -24,4 +28,6 @@ __all__ = [
     "GeneratorPretrainConfig",
     "GeneratorFinetuneConfig",
     "DPOConfig",
+    "DiffusionGeneratorConfig",
+    "DiffusionGeneratorTrainingConfig",
 ]

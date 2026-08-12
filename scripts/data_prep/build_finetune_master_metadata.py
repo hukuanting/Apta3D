@@ -276,7 +276,7 @@ def main() -> None:
     ap.add_argument("--rcsb_complex_dir", default="sandbox/rcsb_complexes")
     ap.add_argument("--rcsb_apo_dir", default="sandbox/rcsb_apo_structures")
     ap.add_argument("--unified_csv", default="sandbox/unified_aptamers_with_uniprot_verified_updated.csv")
-    ap.add_argument("--output_csv", default="sandbox/new_model/artifacts/generated/finetune_master_metadata.csv")
+    ap.add_argument("--output_csv", default="data/finetune/finetune_master_metadata.csv")
     args = ap.parse_args()
 
     lit_csv = Path(args.literature_csv)

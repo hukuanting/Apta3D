@@ -8,7 +8,7 @@ import pandas as pd
 import torch
 import shutil
 
-from sandbox.new_model.data.generator_data import (
+from scripts.modeling.data.generator_data import (
     ConditionalGeneratorDataset,
     DNALanguageModelDataset,
     DPOPreferenceDataset,
@@ -18,7 +18,7 @@ from sandbox.new_model.data.generator_data import (
     encode_generator_sequence,
     reverse_complement,
 )
-from sandbox.new_model.utils.generator_metrics import compute_sequence_metrics, is_valid_dna_sequence
+from scripts.modeling.utils.generator_metrics import compute_sequence_metrics, is_valid_dna_sequence
 
 
 class GeneratorDataTests(unittest.TestCase):
@@ -44,7 +44,7 @@ class GeneratorDataTests(unittest.TestCase):
         self.assertEqual(out, "CCGGTTA")
 
     def test_conditional_dataset_full_view_disables_crop(self):
-        test_root = Path("sandbox/new_model/artifacts/test_tmp")
+        test_root = Path("results/test_tmp")
         test_root.mkdir(parents=True, exist_ok=True)
         root = test_root / "generator_data_contract_case"
         if root.exists():
@@ -82,7 +82,7 @@ class GeneratorDataTests(unittest.TestCase):
                 shutil.rmtree(root)
 
     def test_lm_dataset_crop_respects_min_seq_len(self):
-        test_root = Path("sandbox/new_model/artifacts/test_tmp")
+        test_root = Path("results/test_tmp")
         test_root.mkdir(parents=True, exist_ok=True)
         root = test_root / "generator_lm_crop_case"
         if root.exists():
@@ -110,7 +110,7 @@ class GeneratorDataTests(unittest.TestCase):
                 shutil.rmtree(root)
 
     def test_lm_dataset_ingests_raw_sequence_csvs(self):
-        test_root = Path("sandbox/new_model/artifacts/test_tmp")
+        test_root = Path("results/test_tmp")
         test_root.mkdir(parents=True, exist_ok=True)
         root = test_root / "generator_lm_raw_csv_case"
         if root.exists():
